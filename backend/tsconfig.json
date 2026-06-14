@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "commonjs",
+
+    "strict": true,
+
+    "esModuleInterop": true,
+
+    "types": ["node"],
+
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    "isolatedModules": true,
+
+    "moduleDetection": "force",
+
+    "skipLibCheck": true
+  },
+
+  "include": [
+    "src/**/*",
+    "*.ts"
+  ],
+
+  "exclude": [
+    "node_modules"
+  ]
+}
