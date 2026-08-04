@@ -1,6 +1,6 @@
 # BUYWISE deployment architecture
 
-Milestone 17A provides provider-neutral release packaging. No cloud deployment has occurred.
+Milestone 17A provides provider-neutral release packaging. Render is the selected initial staging provider; production deployment remains out of scope.
 
 ```text
 Browser -> static frontend (Nginx)
@@ -36,6 +36,6 @@ Rollback is provider-neutral: retain the previous image/artifact pair, stop the 
 
 Known follow-up debt remains `TD-SEC-001`, `TD-SEC-002`, and `TD-E2E-WIN-001`. Docker validation is local-only; no image is published and no cloud provider is configured.
 
-Render is the selected initial staging provider: a Singapore Docker web service for the API and a Render Static Site for the frontend. `render.yaml` uses cross-service URL references, deterministic mocks, disabled automatic deploys, and no Redis. This is provider-specific staging preparation, not a change to the provider-neutral architecture or a remote deployment.
+Render is the selected initial staging provider: a Singapore Docker web service for the API and a Render Static Site for the frontend. The staging services are live for validation, use cross-service URL references, deterministic mocks, disabled automatic deploys, and no Redis. This is provider-specific staging, not a change to the provider-neutral architecture.
 
-Milestone 17A container runtime validation remains deferred under `TD-REL-001` because the single Docker build attempt encountered transient registry connectivity; the Dockerfiles were not classified as defective.
+`TD-REL-001` is closed for staging release validation: the single local registry-dependent attempt remains unverified because of transient connectivity, but Render subsequently built the backend image, the initial runtime dependency-layout defect was corrected, and the replacement image passed startup, readiness, and full deterministic release smoke validation.

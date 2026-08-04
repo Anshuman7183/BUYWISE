@@ -4,7 +4,7 @@ BUYWISE helps people narrow down product choices without jumping between dozens 
 
 Purchases happen outside BUYWISE. Prices, availability, and source coverage depend on the providers that are configured.
 
-**Status:** active local development; staging configuration prepared; no remote production deployment yet.
+**Status:** active local development; deterministic Render staging is validated; no remote production deployment yet.
 
 ## Why it exists
 
@@ -143,7 +143,7 @@ The recorded test layers are **212 backend tests**, **46 frontend tests**, and *
 
 Docker packaging is available for the compiled backend and static frontend, and `compose.release.yml` provides a local production-like stack without requiring Redis. `scripts/release-smoke.mjs` checks health, readiness, recommendation, comparison, and cited advisor responses using deterministic providers.
 
-The Render Blueprint is prepared for two staging services, but nothing has been created remotely. Local container validation is deferred under `TD-REL-001` because registry/image preparation timed out. Release verification outside containers passes.
+The Render Blueprint is running two deterministic mock-backed staging services for validation. The backend image builds and passes readiness; the frontend static site is live. `TD-REL-001` is closed for staging release validation after the corrected Render image passed startup and smoke checks; the original local registry-dependent build remains unverified.
 
 ## Security and privacy
 
@@ -156,9 +156,9 @@ See [docs/production_runtime.md](docs/production_runtime.md) and [docs/dependenc
 - `TD-E2E-WIN-001`: Windows npm/cmd development-server descendants can keep the custom E2E runner alive after assertions finish.
 - `TD-SEC-001`: backend optional product/LLM dependency chain with runtime-conditional exposure.
 - `TD-SEC-002`: frontend/build-tool transitive advisories with build-time exposure.
-- `TD-REL-001`: local Docker release build validation deferred because of transient registry connectivity.
+- `TD-REL-001`: closed for staging release validation after Render image build and runtime checks passed; the original local registry-dependent build remains unverified.
 - Live providers require credentials, and their source data can change.
-- There are no user accounts, persistent cloud history, or purchase processing. Staging is not remotely deployed.
+- There are no user accounts, persistent cloud history, or purchase processing. Staging is validation-only and not production.
 
 ## Further reading
 
