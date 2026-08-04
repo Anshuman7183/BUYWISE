@@ -1,0 +1,2 @@
+import type { AdvisorCitation } from "@buywise/contracts";
+export function AdvisorCitationCard({ citation }: { citation: AdvisorCitation }) { return <li className="bw-citation"><details><summary>{citation.sectionHeading} — {citation.documentTitle}</summary><div className="bw-citation-body space-y-2"><p className="break-words whitespace-pre-wrap">{citation.excerpt}</p><p className="bw-muted break-words text-[11px]">{citation.source.label} internal guidance · document version {citation.documentVersion} · corpus version {citation.corpusVersion}</p></div></details></li>; }

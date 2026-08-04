@@ -1,0 +1,7 @@
+{
+  "organic_results": [
+    {"asin":"B0VALID01","title":"Valid Sample","link":"https://example.com/amazon/valid","extracted_price":29990,"rating":4.2,"reviews":12},
+    {"asin":"B0MISSING01","title":"Missing Facts","link":"not-a-url","thumbnail":"javascript:bad"},
+    {"asin":"B0BAD01","link":"https://example.com/amazon/bad","extracted_price":"unknown"}
+  ]
+}

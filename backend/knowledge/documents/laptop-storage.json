@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "documentId": "laptop-storage",
+  "version": "1.0.0",
+  "category": "laptop",
+  "title": "Laptop SSD storage and expansion",
+  "summary": "How capacity, usable space, and expansion options shape storage suitability.",
+  "locale": "en-IN",
+  "tags": ["storage", "ssd", "capacity", "expansion"],
+  "source": { "type": "buywise_internal", "label": "BUYWISE laptop guidance", "url": null },
+  "sections": [
+    {
+      "sectionId": "usable-capacity",
+      "heading": "Capacity and usable space",
+      "content": "Advertised storage is not all available to personal files because the operating system, applications, recovery data, and updates consume space. Source code can be compact, but virtual machines, development toolchains, media projects, local datasets, and games can grow quickly. Capacity should be evaluated against the intended workload and expected growth.",
+      "tags": ["storage", "capacity", "workload"]
+    },
+    {
+      "sectionId": "interface-expansion",
+      "heading": "Drive type and expansion",
+      "content": "An SSD generally improves responsiveness compared with mechanical storage. Additional drive slots or a replaceable drive can make later expansion easier, but the specification must state this explicitly. If the drive interface, slot count, or replacement access is missing, performance and expansion capability remain unknown.",
+      "tags": ["ssd", "expansion", "upgradeability"]
+    }
+  ]
+}

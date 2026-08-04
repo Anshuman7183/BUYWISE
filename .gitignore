@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+ROADMAP.md
+.env
+.env.local
+backend/.env
+frontend/.env
+
+*.log
+e2e/test-results/
+e2e/playwright-report/
+.vscode/
+.idea
+__pycache__/

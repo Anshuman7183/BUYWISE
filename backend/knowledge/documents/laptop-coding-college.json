@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "documentId": "laptop-coding-college",
+  "version": "1.0.0",
+  "category": "laptop",
+  "title": "Balancing a laptop for coding and college",
+  "summary": "A workload-based framework for development, study, portability, and future needs.",
+  "locale": "en-IN",
+  "tags": ["coding", "college", "development", "portability", "battery"],
+  "source": { "type": "buywise_internal", "label": "BUYWISE laptop guidance", "url": null },
+  "sections": [
+    {
+      "sectionId": "balanced-choice",
+      "heading": "Balance daily study and development needs",
+      "content": "A coding and college laptop should balance processor capability, memory, SSD storage, battery information, carrying weight, keyboard comfort, display usability, and upgradeability. Web development and general programming can be less demanding than multiple virtual machines, large mobile builds, data science, or local machine-learning work. The best balance depends on the actual tools and how often the laptop is carried.",
+      "tags": ["coding", "college", "battery", "portability"]
+    },
+    {
+      "sectionId": "specialised-workloads",
+      "heading": "Specialised development workloads",
+      "content": "Mobile development can require substantial storage and memory for toolchains and emulators. Virtual machines and data science can increase processor and memory needs. A dedicated GPU may help explicitly supported graphics, compute, editing, or local machine-learning workloads, but it can add cost, weight, heat, and power use. Compatibility must be verified from the required software rather than fabricated from a product title.",
+      "tags": ["development", "virtual-machines", "data-science", "gpu"]
+    }
+  ]
+}

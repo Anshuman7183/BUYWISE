@@ -1,0 +1,109 @@
+{
+  "requestId": "sample-success-001",
+  "query": "Best laptop under 70000 for coding and gaming",
+  "requirements": {
+    "category": "laptop",
+    "budget": { "min": null, "max": 70000, "currency": "INR" },
+    "intendedUses": ["coding", "gaming"],
+    "priorities": ["performance", "battery life"],
+    "constraints": []
+  },
+  "products": [
+    {
+      "id": "sample-laptop-lenovo-loq",
+      "canonicalKey": "lenovo-loq-15irx9",
+      "title": "Lenovo LOQ 15IRX9 Gaming Laptop",
+      "brand": "Lenovo",
+      "model": "15IRX9",
+      "category": "laptop",
+      "source": "mock-shopping",
+      "merchant": "Sample Electronics",
+      "seller": "Sample Electronics Pvt Ltd",
+      "price": 67990,
+      "originalPrice": 74990,
+      "currency": "INR",
+      "rating": 4.4,
+      "reviewCount": 1280,
+      "availability": "In stock",
+      "imageUrl": null,
+      "productUrl": "https://example.com/products/lenovo-loq-15irx9",
+      "specifications": {
+        "processor": "Intel Core i7-13650HX",
+        "memory": "16 GB DDR5",
+        "storage": "512 GB SSD",
+        "graphics": "NVIDIA GeForce RTX 4050"
+      },
+      "fetchedAt": "2026-08-02T10:00:00Z",
+      "dataCompleteness": 1
+    },
+    {
+      "id": "sample-laptop-asus-tuf",
+      "canonicalKey": "asus-tuf-a15-fa566",
+      "title": "ASUS TUF Gaming A15 Laptop",
+      "brand": "ASUS",
+      "model": "FA566",
+      "category": "laptop",
+      "source": "mock-shopping",
+      "merchant": "Demo Market",
+      "seller": "Demo Market Retail",
+      "price": 62990,
+      "originalPrice": 69990,
+      "currency": "INR",
+      "rating": 4.3,
+      "reviewCount": 965,
+      "availability": "In stock",
+      "imageUrl": null,
+      "productUrl": "https://example.com/products/asus-tuf-a15-fa566",
+      "specifications": {
+        "processor": "AMD Ryzen 7 7735HS",
+        "memory": "16 GB DDR5",
+        "storage": "512 GB SSD",
+        "graphics": "NVIDIA GeForce RTX 4050"
+      },
+      "fetchedAt": "2026-08-02T10:00:00Z",
+      "dataCompleteness": 0.98
+    },
+    {
+      "id": "sample-laptop-acer-aspire",
+      "canonicalKey": "acer-aspire-7-a715",
+      "title": "Acer Aspire 7 Performance Laptop",
+      "brand": "Acer",
+      "model": "A715",
+      "category": "laptop",
+      "source": "mock-shopping",
+      "merchant": "Campus Tech Store",
+      "seller": null,
+      "price": 55990,
+      "originalPrice": null,
+      "currency": "INR",
+      "rating": 4.1,
+      "reviewCount": 642,
+      "availability": "In stock",
+      "imageUrl": null,
+      "productUrl": "https://example.com/products/acer-aspire-7-a715",
+      "specifications": {
+        "processor": "AMD Ryzen 5 5625U",
+        "memory": "16 GB DDR4",
+        "storage": "512 GB SSD",
+        "graphics": "NVIDIA GeForce RTX 2050"
+      },
+      "fetchedAt": "2026-08-02T10:00:00Z",
+      "dataCompleteness": 0.9
+    }
+  ],
+  "summary": "The Lenovo LOQ is the strongest sample match for coding and occasional gaming under the requested budget.",
+  "explanation": {
+    "overview": "These options match the requested coding and gaming use within the stated budget.",
+    "products": [
+      { "productId": "sample-laptop-lenovo-loq", "summary": "Ranked first with explicit 16 GB memory, SSD storage, and dedicated graphics.", "strengths": ["16 GB DDR5", "512 GB SSD", "Dedicated GPU"], "tradeoffs": [] },
+      { "productId": "sample-laptop-asus-tuf", "summary": "A balanced in-budget option with explicit memory, SSD storage, and dedicated graphics.", "strengths": ["16 GB DDR5", "512 GB SSD", "Dedicated GPU"], "tradeoffs": [] },
+      { "productId": "sample-laptop-acer-aspire", "summary": "The lowest-priced option with explicit memory, SSD storage, and dedicated graphics.", "strengths": ["16 GB DDR4", "512 GB SSD", "Dedicated GPU"], "tradeoffs": [] }
+    ]
+  },
+  "warnings": [],
+  "sources": [
+    { "name": "Sample Electronics", "status": "success", "productCount": 2, "message": null },
+    { "name": "Demo Market", "status": "success", "productCount": 1, "message": null }
+  ],
+  "generatedAt": "2026-08-02T10:00:05Z"
+}

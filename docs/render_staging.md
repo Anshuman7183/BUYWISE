@@ -1,0 +1,25 @@
+# Render staging readiness
+
+Milestone 17B prepares, but does not create, Render services. The reviewed Blueprint defines exactly two services in the Staging environment:
+
+- `buywise-api-staging`: Docker web service, Singapore region, free plan, `/ready` health check.
+- `buywise-web-staging`: static site built from `frontend/dist`.
+
+Both services use deterministic mocks, lexical retrieval, no Redis, and no credentials. Render `fromService` references provide the backend URL to the frontend and the frontend URL to backend `CORS_ALLOWED_ORIGINS`; no `onrender.com` hostname is committed.
+
+## Authorized deployment flow
+
+1. Review the local Blueprint and release verification output.
+2. Commit and push only after explicit approval.
+3. Create a Render Blueprint from the repository and select `render.yaml`.
+4. Review the two proposed staging services and confirm no secret is requested.
+5. Create the Blueprint and wait for backend readiness.
+6. Verify `/health`, `/ready`, and `/version`.
+7. Load the static frontend and confirm its build received the backend service URL.
+8. Confirm backend CORS received the frontend service URL.
+9. Run `BUYWISE_BACKEND_URL=<staging-api-url> BUYWISE_FRONTEND_URL=<staging-web-url> node scripts/release-smoke.mjs`.
+10. Exercise recommendation, comparison, advisor, and citations, then inspect logs for safe errors only.
+
+Do not commit staging URLs as application defaults. Free-tier backends may cold-start, and the server filesystem is not persistent. Suspend or delete both services from the Render dashboard when no longer needed. Rollback means selecting the prior known-good deployment/artifact. Promotion to paid infrastructure and switching to live providers require a separate review of secrets, CORS, budgets, and persistence.
+
+Staging is not production. No Render account, GitHub connection, service creation, API key, or remote deployment has been performed in this milestone.

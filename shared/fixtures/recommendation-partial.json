@@ -1,0 +1,73 @@
+{
+  "requestId": "sample-partial-001",
+  "query": "Laptop under 60000 for programming",
+  "requirements": {
+    "category": "laptop",
+    "budget": { "min": null, "max": 60000, "currency": "INR" },
+    "intendedUses": ["programming"],
+    "priorities": ["value"],
+    "constraints": []
+  },
+  "products": [
+    {
+      "id": "sample-partial-laptop-hp",
+      "canonicalKey": "hp-15s-fq",
+      "title": "HP 15s Programming Laptop",
+      "brand": "HP",
+      "model": "15s-fq",
+      "category": "laptop",
+      "source": "mock-shopping",
+      "merchant": "Sample Electronics",
+      "seller": null,
+      "price": 48990,
+      "originalPrice": null,
+      "currency": "INR",
+      "rating": null,
+      "reviewCount": null,
+      "availability": "Availability not provided",
+      "imageUrl": null,
+      "productUrl": "https://example.com/products/hp-15s-fq",
+      "specifications": {
+        "processor": "Intel Core i5-1235U",
+        "memory": "16 GB DDR4",
+        "storage": "512 GB SSD"
+      },
+      "fetchedAt": "2026-08-02T10:05:00Z",
+      "dataCompleteness": 0.7
+    },
+    {
+      "id": "sample-partial-laptop-dell",
+      "canonicalKey": "dell-inspiron-3530",
+      "title": "Dell Inspiron 3530 Laptop",
+      "brand": "Dell",
+      "model": "3530",
+      "category": "laptop",
+      "source": "mock-shopping",
+      "merchant": "Sample Electronics",
+      "seller": "Sample Electronics Pvt Ltd",
+      "price": 52990,
+      "originalPrice": 57990,
+      "currency": "INR",
+      "rating": 4.2,
+      "reviewCount": 311,
+      "availability": null,
+      "imageUrl": "https://example.com/images/dell-inspiron-3530.jpg",
+      "productUrl": "https://example.com/products/dell-inspiron-3530",
+      "specifications": {
+        "processor": "Intel Core i5-1335U",
+        "memory": "16 GB DDR4",
+        "storage": "512 GB SSD"
+      },
+      "fetchedAt": "2026-08-02T10:05:00Z",
+      "dataCompleteness": 0.86
+    }
+  ],
+  "summary": "Two sample products were found, but marketplace coverage is incomplete.",
+  "explanation": null,
+  "warnings": ["The secondary product source failed, so these recommendations may not include all available offers."],
+  "sources": [
+    { "name": "Sample Electronics", "status": "success", "productCount": 2, "message": null },
+    { "name": "Unavailable Sample Marketplace", "status": "failed", "productCount": 0, "message": "Source timed out during the sample request." }
+  ],
+  "generatedAt": "2026-08-02T10:05:05Z"
+}

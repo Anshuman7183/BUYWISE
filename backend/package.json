@@ -1,0 +1,55 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "nodemon --exec ts-node src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "diagnose:serpapi": "ts-node src/scripts/diagnoseSerpApi.ts",
+    "diagnose:serpapi-network": "ts-node src/scripts/diagnoseSerpApiNetwork.ts",
+    "diagnose:gemini-explanation": "ts-node src/scripts/diagnoseGeminiExplanation.ts",
+    "diagnose:advisor-memory": "ts-node src/scripts/diagnoseAdvisorMemory.ts",
+    "diagnose:knowledge-embedding": "ts-node src/scripts/diagnoseKnowledgeEmbedding.ts",
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@buywise/contracts": "file:../shared",
+    "@google/genai": "^2.15.0",
+    "@langchain/core": "^1.1.48",
+    "@langchain/langgraph": "^1.3.6",
+    "@langchain/langgraph-checkpoint": "^1.0.4",
+    "@langchain/ollama": "^1.2.7",
+    "@langchain/textsplitters": "^1.0.1",
+    "@supabase/supabase-js": "^2.106.2",
+    "axios": "1.18.0",
+    "cheerio": "^1.2.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "ollama": "^0.6.3",
+    "openai": "^6.39.1",
+    "playwright": "^1.60.0",
+    "redis": "^6.2.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.9.1",
+    "@types/supertest": "^6.0.3",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.1.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "vitest": "3.2.6"
+  },
+  "overrides": {
+    "form-data": "4.0.6"
+  }
+}

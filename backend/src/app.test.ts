@@ -1,0 +1,15 @@
+import request from "supertest";
+import { describe, expect, it } from "vitest";
+import { createApp } from "./app";
+import { resolveRuntimeConfiguration } from "./config/runtime";
+
+const config = resolveRuntimeConfiguration({ NODE_ENV: "test", CORS_ALLOWED_ORIGINS: "http://localhost:5173", PRODUCT_SOURCE_PROVIDERS: "mock", REQUIREMENT_LLM_PROVIDER: "mock", EXPLANATION_LLM_PROVIDER: "mock", ADVISOR_LLM_PROVIDER: "mock", ADVISOR_MEMORY_PROVIDER: "none", KNOWLEDGE_RETRIEVAL_MODE: "lexical", KNOWLEDGE_EMBEDDING_PROVIDER: "none", REQUEST_BODY_LIMIT: "1kb" });
+
+describe("runtime app", () => {
+  it("serves health and readiness without external work", async () => { const app = createApp(config); expect((await request(app).get("/health")).status).toBe(200); expect((await request(app).get("/ready")).status).toBe(200); });
+  it("exposes only safe release metadata", async () => { const response = await request(createApp(config)).get("/version"); expect(response.status).toBe(200); expect(response.body).toEqual({ version: "local", commit: "unknown", buildTime: "unknown" }); });
+  it("reports readiness failures safely and does not install signal handlers", async () => { const before = process.listenerCount("SIGINT"); const app = createApp(config, { ready: () => false }); expect(process.listenerCount("SIGINT")).toBe(before); const response = await request(app).get("/ready"); expect(response.status).toBe(503); expect(response.body.error.details).toBeNull(); });
+  it("rejects oversized JSON safely", async () => { const response = await request(createApp(config)).post("/api/advisor").send({ value: "x".repeat(2048) }); expect(response.status).toBe(413); expect(response.body.error.details).toBeNull(); });
+  it("enforces configured CORS origins in production", async () => { const production = resolveRuntimeConfiguration({ NODE_ENV: "production", CORS_ALLOWED_ORIGINS: "https://app.example.com", PRODUCT_SOURCE_PROVIDERS: "mock", REQUIREMENT_LLM_PROVIDER: "mock", EXPLANATION_LLM_PROVIDER: "mock", ADVISOR_LLM_PROVIDER: "mock", ADVISOR_MEMORY_PROVIDER: "none", KNOWLEDGE_RETRIEVAL_MODE: "lexical", KNOWLEDGE_EMBEDDING_PROVIDER: "none", ALLOW_MOCK_PROVIDERS_IN_PRODUCTION: "true" }); const response = await request(createApp(production)).get("/health").set("Origin", "https://other.example.com"); expect(response.status).toBe(403); expect(JSON.stringify(response.body)).not.toContain("stack"); });
+  it("allows configured CORS origins in production", async () => { const production = resolveRuntimeConfiguration({ NODE_ENV: "production", CORS_ALLOWED_ORIGINS: "https://app.example.com", PRODUCT_SOURCE_PROVIDERS: "mock", REQUIREMENT_LLM_PROVIDER: "mock", EXPLANATION_LLM_PROVIDER: "mock", ADVISOR_LLM_PROVIDER: "mock", ADVISOR_MEMORY_PROVIDER: "none", KNOWLEDGE_RETRIEVAL_MODE: "lexical", KNOWLEDGE_EMBEDDING_PROVIDER: "none", ALLOW_MOCK_PROVIDERS_IN_PRODUCTION: "true" }); const response = await request(createApp(production)).get("/health").set("Origin", "https://app.example.com"); expect(response.status).toBe(200); expect(response.headers["access-control-allow-origin"]).toBe("https://app.example.com"); });
+});

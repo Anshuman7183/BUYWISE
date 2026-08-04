@@ -1,0 +1,6 @@
+{
+  "organic_results": [
+    {"asin":"B0SAMPLE01","title":"SampleBook Pro 14","link":"https://example.com/amazon/samplebook","thumbnail":"https://example.com/images/samplebook.jpg","extracted_price":64990,"extracted_original_price":74990,"rating":4.4,"reviews":812,"availability":"In stock","delivery":"Sample delivery"},
+    {"asin":"B0SAMPLE02","title":"StudyMate Air 15","link":"https://example.com/amazon/studymate","thumbnail":"https://example.com/images/studymate.jpg","extracted_price":52990,"rating":4.1,"reviews":421,"delivery":"Sample delivery"}
+  ]
+}

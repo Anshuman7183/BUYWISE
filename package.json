@@ -1,0 +1,20 @@
+{
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "playwright": "1.62.1"
+  },
+  "scripts": {
+    "test:e2e": "node e2e/run.js",
+    "typecheck": "npm --prefix shared run typecheck && npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "build": "npm run build:shared && npm run build:backend && npm run build:frontend",
+    "build:shared": "npm --prefix shared run build",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "start:backend": "npm --prefix backend run start",
+    "preview:frontend": "npm --prefix frontend run preview",
+    "verify:production": "npm run typecheck && npm run build",
+    "verify:release": "npm run build && node scripts/verify-release.mjs",
+    "verify:render": "node scripts/verify-render-blueprint.mjs"
+  }
+}

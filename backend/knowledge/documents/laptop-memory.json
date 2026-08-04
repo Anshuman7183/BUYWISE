@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "documentId": "laptop-memory",
+  "version": "1.0.0",
+  "category": "laptop",
+  "title": "Laptop memory capacity and upgradeability",
+  "summary": "How RAM capacity, workload, and upgrade options affect a laptop decision.",
+  "locale": "en-IN",
+  "tags": ["memory", "ram", "upgradeability", "multitasking"],
+  "source": { "type": "buywise_internal", "label": "BUYWISE laptop guidance", "url": null },
+  "sections": [
+    {
+      "sectionId": "capacity-workloads",
+      "heading": "Capacity follows workload",
+      "content": "Memory capacity affects how many applications, browser tabs, development tools, and datasets can remain active without heavy storage swapping. Development environments, virtual machines, and larger data tasks can require more memory than basic office use. Higher capacity alone does not make every laptop better because processor performance, storage, battery, display, and portability still contribute to overall fit.",
+      "tags": ["memory", "multitasking", "coding"]
+    },
+    {
+      "sectionId": "upgradeability",
+      "heading": "Soldered and replaceable memory",
+      "content": "Some laptops use soldered memory, replaceable modules, or a mixture of both. Replaceable memory may extend useful life when workloads grow, while soldered designs can support thinner packaging. Missing upgradeability information must be treated as unknown; it does not prove that memory is replaceable or permanently fixed.",
+      "tags": ["ram", "upgradeability", "soldered"]
+    }
+  ]
+}

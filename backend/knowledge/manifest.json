@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "corpusId": "buywise-buying-guidance",
+  "corpusVersion": "2026.08.1",
+  "title": "BUYWISE Buying Knowledge",
+  "description": "Stable internal guidance for interpreting laptop specifications and trade-offs.",
+  "defaultLocale": "en-IN",
+  "documentFiles": [
+    "documents/laptop-cpu.json",
+    "documents/laptop-memory.json",
+    "documents/laptop-storage.json",
+    "documents/laptop-display.json",
+    "documents/laptop-battery-portability.json",
+    "documents/laptop-coding-college.json"
+  ]
+}

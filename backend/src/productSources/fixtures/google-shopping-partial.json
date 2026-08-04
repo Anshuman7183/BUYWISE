@@ -1,0 +1,7 @@
+{
+  "shopping_results": [
+    {"product_id":"valid-1","title":"Valid Sample Monitor","source":"Amazon","extracted_price":18990,"rating":4.0,"reviews":92,"link":"https://example.com/products/monitor"},
+    {"title":"Missing Price Sample","source":"Flipkart","link":"not-a-url","thumbnail":"javascript:bad"},
+    {"product_id":"bad-1","source":"Amazon","extracted_price":"unknown"}
+  ]
+}

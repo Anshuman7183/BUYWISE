@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "documentId": "laptop-cpu",
+  "version": "1.0.0",
+  "category": "laptop",
+  "title": "Understanding laptop processors",
+  "summary": "How to interpret processor information without treating a model label as a complete performance guarantee.",
+  "locale": "en-IN",
+  "tags": ["cpu", "processor", "performance", "thermals"],
+  "source": { "type": "buywise_internal", "label": "BUYWISE laptop guidance", "url": null },
+  "sections": [
+    {
+      "sectionId": "workload-fit",
+      "heading": "Match the processor to the workload",
+      "content": "Processor needs depend on the work being performed. General study and office work can be comfortable on modest modern processors, while software builds, virtual machines, data analysis, and sustained creative workloads benefit from stronger multi-core capability. A processor family or tier is only one input and should not be treated as a complete performance result.",
+      "tags": ["cpu", "workload", "coding"]
+    },
+    {
+      "sectionId": "sustained-performance",
+      "heading": "Sustained performance and cooling",
+      "content": "Short benchmark bursts do not describe performance during a long compile or render. Cooling capacity, power limits, chassis design, and ambient conditions can affect sustained speed. Core and thread counts are incomplete indicators because architecture, power behaviour, and software scaling also matter. When thermal or power information is absent, sustained performance should remain uncertain.",
+      "tags": ["performance", "thermals", "cooling"]
+    }
+  ]
+}

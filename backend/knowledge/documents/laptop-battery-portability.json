@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "documentId": "laptop-battery-portability",
+  "version": "1.0.0",
+  "category": "laptop",
+  "title": "Laptop battery and portability trade-offs",
+  "summary": "How to assess battery claims, carrying weight, ports, cooling, and repairability.",
+  "locale": "en-IN",
+  "tags": ["battery", "portability", "weight", "ports", "repairability"],
+  "source": { "type": "buywise_internal", "label": "BUYWISE laptop guidance", "url": null },
+  "sections": [
+    {
+      "sectionId": "capacity-runtime",
+      "heading": "Battery capacity is not measured runtime",
+      "content": "Battery capacity helps compare stored energy, but observed runtime also depends on display settings, processor load, wireless activity, software, battery condition, and power management. Manufacturer-style runtime claims and capacity figures are not interchangeable. When independent workload-specific runtime is unavailable, practical battery life remains uncertain.",
+      "tags": ["battery", "runtime", "power"]
+    },
+    {
+      "sectionId": "carrying-and-use",
+      "heading": "Portability includes the whole carry",
+      "content": "Laptop weight is only part of portability. Charger weight, size, build, port selection, and the need for adapters affect daily carrying and use. Thin designs may involve cooling, fan-noise, port, or repairability trade-offs. Missing repairability or thermal information should be treated as unknown rather than assumed from chassis thickness.",
+      "tags": ["portability", "weight", "charger", "ports", "thermals"]
+    }
+  ]
+}

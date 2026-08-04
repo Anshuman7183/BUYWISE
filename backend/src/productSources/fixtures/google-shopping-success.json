@@ -1,0 +1,6 @@
+{
+  "shopping_results": [
+    {"product_id":"sample-amazon-1","title":"SampleBook Pro 14","source":"Amazon","extracted_price":64990,"extracted_old_price":74990,"rating":4.4,"reviews":812,"link":"https://example.com/amazon/samplebook","product_link":"https://example.com/products/samplebook","thumbnail":"https://example.com/images/samplebook.jpg","delivery":"Sample delivery","snippet":"Fictional sample result"},
+    {"product_id":"sample-flipkart-1","title":"StudyMate Air 15","source":"Flipkart","extracted_price":52990,"rating":4.1,"reviews":421,"link":"https://example.com/flipkart/studymate","thumbnail":"https://example.com/images/studymate.jpg"}
+  ]
+}

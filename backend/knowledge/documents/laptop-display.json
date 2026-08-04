@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "documentId": "laptop-display",
+  "version": "1.0.0",
+  "category": "laptop",
+  "title": "Evaluating laptop displays",
+  "summary": "A factual framework for resolution, brightness, colour, panel quality, and refresh rate.",
+  "locale": "en-IN",
+  "tags": ["display", "screen", "resolution", "brightness", "colour"],
+  "source": { "type": "buywise_internal", "label": "BUYWISE laptop guidance", "url": null },
+  "sections": [
+    {
+      "sectionId": "clarity-visibility",
+      "heading": "Resolution and brightness",
+      "content": "Resolution affects workspace and image detail, but screen size and scaling affect how useful that resolution feels. Brightness influences visibility in strong indoor light or outdoors. When measured brightness is not supplied, outdoor usability should remain unknown rather than being inferred from panel type or price.",
+      "tags": ["display", "resolution", "brightness"]
+    },
+    {
+      "sectionId": "colour-refresh-tradeoffs",
+      "heading": "Colour, panel quality, and refresh rate",
+      "content": "Colour coverage and calibration matter for colour-sensitive creation, while refresh rate can improve motion clarity. Neither measurement alone establishes overall panel quality. Higher resolution, brightness, or refresh rate may increase power use and cost, so display quality should be balanced with battery and budget needs. Unspecified measurements remain unknown.",
+      "tags": ["colour", "refresh-rate", "battery", "tradeoffs"]
+    }
+  ]
+}
