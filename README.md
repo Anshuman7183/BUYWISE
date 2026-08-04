@@ -178,4 +178,4 @@ See [docs/production_runtime.md](docs/production_runtime.md) and [docs/dependenc
 
 ## License
 
-Made by Anshuman Anand Nayak 
+Built by Anshuman Anand Nayak as a engineering project for learning purpose.
