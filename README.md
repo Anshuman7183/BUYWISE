@@ -174,13 +174,8 @@ See [docs/production_runtime.md](docs/production_runtime.md) and [docs/dependenc
 - [Deployment architecture](docs/deployment_architecture.md)
 - [Render staging readiness](docs/render_staging.md)
 - [Root environment example](.env.example), [backend](backend/.env.example), and [frontend](frontend/.env.example)
-
-No reviewed screenshots are committed yet; screenshots will be added after final visual QA. No external image URLs are embedded here.
-
-## Contributing locally
-
-Use deterministic mocks for standard development and tests. Keep the shared contract boundary intact, run the relevant checks before submitting changes, keep frontend variables credential-free, and never call live providers from deterministic tests. Do not commit `.env` files or credentials.
+- No external image URLs are embedded here.
 
 ## License
 
-No open-source license has been added yet.
+Made by Anshuman Anand Nayak 
