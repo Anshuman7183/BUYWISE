@@ -5,7 +5,7 @@ Milestone 17B prepares, but does not create, Render services. The reviewed Bluep
 - `buywise-api-staging`: Docker web service, Singapore region, free plan, `/ready` health check.
 - `buywise-web-staging`: static site built from `frontend/dist`.
 
-Both services use deterministic mocks, lexical retrieval, no Redis, and no credentials. Render `fromService` references provide the backend URL to the frontend and the frontend URL to backend `CORS_ALLOWED_ORIGINS`; no `onrender.com` hostname is committed.
+Both services use deterministic mocks, lexical retrieval, no Redis, and no credentials. The Blueprint copies each service's platform-provided `RENDER_EXTERNAL_URL` through a cross-service `fromService.envVarKey` reference: the frontend receives the backend's public HTTPS URL at build time, while backend `CORS_ALLOWED_ORIGINS` receives the frontend's public HTTPS origin. Render's private `host` and `hostport` values are not suitable for browser traffic, and no generated `onrender.com` hostname is committed.
 
 ## Authorized deployment flow
 

@@ -37,7 +37,7 @@ services:
         fromService:
           type: web
           name: buywise-web-staging
-          property: url
+          envVarKey: RENDER_EXTERNAL_URL
       - key: BUYWISE_RELEASE_VERSION
         value: staging
       - key: BUYWISE_COMMIT_SHA
@@ -56,7 +56,7 @@ services:
         fromService:
           type: web
           name: buywise-api-staging
-          property: url
+          envVarKey: RENDER_EXTERNAL_URL
     routes:
       - type: rewrite
         source: /*
