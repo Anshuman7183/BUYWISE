@@ -14,28 +14,34 @@ The homepage includes a deterministic preview of that journey. Its Save and Comp
 
 ## How it works
 
-The frontend talks to an Express API through the shared `@buywise/contracts` Zod boundary. The backend parses requirements, gathers products from configured sources, normalizes and deduplicates them, ranks the result, and optionally generates grounded explanations. Comparison and advisor requests use the same product context; the advisor can also use optional Redis memory and the local buying-knowledge retriever.
+Describe a need in the frontend and BUYWISE turns it into structured requirements. The backend gathers candidate products, normalizes and deduplicates them, ranks the best matches, and shows the reasons and trade-offs behind the result.
+
+That product context carries into comparison and follow-up questions. General buying questions can use the local BUYWISE knowledge corpus and return public citations.
 
 ```mermaid
-flowchart TD
-  UI[React frontend] --> API[Express API]
-  API --> ORCH[Recommendation orchestration]
-  ORCH --> REQ[Requirement parsing]
-  ORCH --> SOURCES[Product-source providers]
-  ORCH --> NORM[Normalization and deduplication]
-  ORCH --> RANK[Deterministic ranking]
-  ORCH --> EXPL[Grounded explanations]
-  API --> COMP[Comparison]
-  API --> ADV[Advisor]
-  ADV --> REDIS[Optional Redis memory]
-  ADV --> KNOW[Buying knowledge retrieval and citations]
-  UI -. shared schemas .-> CONTRACTS[@buywise/contracts]
-  API -. shared schemas .-> CONTRACTS
+flowchart LR
+    USER["Natural-language request"] --> UI["React frontend"]
+    UI --> API["Express API"]
+
+    API --> PIPELINE["Recommendation pipeline"]
+    PIPELINE --> SOURCES["Product sources"]
+    PIPELINE --> RANKING["Normalize, deduplicate and rank"]
+    RANKING --> RESULTS["Ranked results with reasons and trade-offs"]
+
+    RESULTS --> COMPARE["Product comparison"]
+    RESULTS --> ADVISOR["Buying advisor"]
+    ADVISOR --> KNOWLEDGE["Buying knowledge and citations"]
+
+    CONTRACTS["Shared Zod contracts"] -. validates .-> UI
+    CONTRACTS -. validates .-> API
 ```
 
-The product-source layer has deterministic mocks plus optional Google Shopping and Amazon SerpAPI adapters. Live sources are not used unless their backend credentials are configured. Requirement parsing, explanations, and advisor responses likewise have mock, Gemini, and Ollama paths. Lexical retrieval works without an embedding service; the hybrid architecture is available when embeddings are enabled.
+- **Product sources:** deterministic mocks locally, with optional Google Shopping and Amazon SerpAPI adapters. Live sources require backend configuration.
+- **Ranking:** normalized product data is deduplicated and ranked against the user’s budget and priorities, with missing values kept visible.
+- **Comparison and advisor:** selected products stay in context for comparison and follow-up questions, with optional Redis memory for advisor sessions.
+- **Grounding:** general buying guidance can use the local corpus and return public citations without exposing retrieval metadata. Lexical retrieval works without embeddings.
 
-Requirement-aware ranking keeps product order stable and gives reasons rather than an unexplained score. Normalization makes comparison criteria consistent and keeps missing values visible instead of treating them as zero. Explanations are grounded in returned product facts, while advisor replies can reference current products or BUYWISE guidance; public citations omit retrieval internals. The backend also owns typed runtime configuration, provider safeguards, health/readiness checks, graceful shutdown, CORS validation, request limits, and safe public errors.
+The frontend and backend share validated request and response schemas through `@buywise/contracts`. The backend also owns provider safeguards, health/readiness checks, graceful shutdown, CORS validation, request limits, safe errors, and grounded recommendation explanations.
 
 ## Stack
 
