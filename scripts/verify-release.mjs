@@ -6,6 +6,15 @@ const root = process.cwd();
 const fail = (message) => { console.error(`release verification failed: ${message}`); process.exitCode = 1; };
 const required = ["shared/dist/index.js", "backend/dist/index.js", "backend/knowledge/manifest.json", "frontend/dist/index.html", "Dockerfile.backend", "Dockerfile.frontend", "compose.release.yml"];
 for (const relative of required) if (!fs.existsSync(path.join(root, relative))) fail(`missing ${relative}`);
+const backendDockerfile = fs.readFileSync(path.join(root, "Dockerfile.backend"), "utf8");
+const sharedPackage = JSON.parse(fs.readFileSync(path.join(root, "shared/package.json"), "utf8"));
+if (!/COPY --from=production-dependencies \/workspace\/shared\/node_modules \.\/node_modules\/@buywise\/contracts\/node_modules/.test(backendDockerfile)) fail("shared production dependencies must be packaged under @buywise/contracts");
+if (/\/app\/shared\/node_modules|\.\/shared\/node_modules/.test(backendDockerfile)) fail("unreachable shared node_modules runtime copy remains");
+if (!/COPY --from=build \/workspace\/shared\/package\.json \.\/node_modules\/@buywise\/contracts\/package\.json/.test(backendDockerfile)) fail("shared package metadata is missing from the runtime image");
+if (!/COPY --from=build \/workspace\/shared\/dist \.\/node_modules\/@buywise\/contracts\/dist/.test(backendDockerfile)) fail("shared compiled output is missing from the runtime image");
+if (Object.keys(sharedPackage.dependencies ?? {}).some((dependency) => !fs.existsSync(path.join(root, "shared/node_modules", dependency)))) fail("shared production dependencies are not installed locally");
+if (!fs.existsSync(path.join(root, "shared/node_modules/zod"))) fail("shared runtime dependency zod is missing");
+if (!/npm ci --omit=dev --prefix shared/.test(backendDockerfile) || !/npm ci --omit=dev --prefix backend/.test(backendDockerfile)) fail("production dependency stages must exclude dev dependencies");
 for (const directory of [".", "backend", "frontend", "shared"]) {
   const npmCommand = process.platform === "win32" ? (process.env.ComSpec ?? "cmd.exe") : "npm";
   const npmArgs = process.platform === "win32" ? ["/d", "/s", "/c", "npm.cmd ls --depth=0"] : ["ls", "--depth=0"];
