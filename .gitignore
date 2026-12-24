@@ -12,3 +12,4 @@ e2e/playwright-report/
 .vscode/
 .idea
 __pycache__/
+eval/*.local.md
