@@ -1,101 +1,101 @@
 id,question,expected_title_words,min,max,checked_by_hand
-1,"mixer grinder under 3000",mixer grinder|mixie,,3000,
-2,"which mixer grinder should I buy under 5000",mixer grinder|mixie,,5000,
-3,"best wireless earbuds below Rs 1500",earbud|ear bud|tws,,1500,
-4,"wireless earbuds under 3000",earbud|ear bud|tws,,3000,
-5,"which headphones should I buy under 2500",headphone|headset,,2500,
-6,"best beard trimmer below Rs 1000",trimmer,,1000,
-7,"beard trimmer under 2000",trimmer,,2000,
-8,"which backpack should I buy under 1200",backpack|rucksack,,1200,
-9,"best backpack below Rs 2500",backpack|rucksack,,2500,
-10,"sunscreen under 500",sunscreen|sun screen|sunblock,,500,
-11,"which sunscreen should I buy under 900",sunscreen|sun screen|sunblock,,900,
-12,"best power bank below Rs 1500",power bank|powerbank,,1500,
-13,"power bank under 2500",power bank|powerbank,,2500,
-14,"which pressure cooker should I buy under 2000",pressure cooker,,2000,
-15,"best pressure cooker below Rs 3500",pressure cooker,,3500,
-16,"steel water bottle under 600",bottle|flask,,600,
-17,"which steel water bottle should I buy under 1200",bottle|flask,,1200,
-18,"best running shoes below Rs 2000",shoe,,2000,
-19,"running shoes under 4000",shoe,,4000,
-20,"which electric kettle should I buy under 1000",kettle,,1000,
-21,"best electric kettle below Rs 2000",kettle,,2000,
-22,"non stick tawa under 900",tawa,,900,
-23,"which office chair should I buy under 6000",chair,,6000,
-24,"best table lamp below Rs 1200",lamp,,1200,
-25,"yoga mat under 800",yoga mat,,800,
-26,"which bedsheet should I buy under 1000",bedsheet|bed sheet,,1000,
-27,"best wallet for men below Rs 700",wallet,,700,
-28,"analog watch under 2500",watch,,2500,
-29,"which face wash should I buy under 400",face wash|facewash|cleanser,,400,
-30,"best shampoo below Rs 500",shampoo,,500,
-31,"hair dryer under 1500",dryer,,1500,
-32,"which induction cooktop should I buy under 3000",induction,,3000,
-33,"best air fryer below Rs 6000",air fryer,,6000,
-34,"school bag under 1000",bag|backpack,,1000,
-35,"which laptop bag should I buy under 1500",laptop bag|sleeve|backpack,,1500,
-36,"best mobile cover below Rs 500",cover|case,,500,
-37,"sunglasses under 1500",sunglass,,1500,
-38,"which kurta for women should I buy under 1200",kurta|kurti,,1200,
-39,"best t-shirt for men below Rs 700",t-shirt|tshirt|tee,,700,
-40,"bluetooth speaker under 2000",speaker,,2000,
-41,"wireless earbuds between 1000 and 2500",earbud|ear bud|tws,1000,2500,
-42,"backpack between 800 and 2000",backpack|rucksack,800,2000,
-43,"running shoes between 1500 and 3000",shoe,1500,3000,
-44,"mixer grinder between 2500 and 6000",mixer grinder|mixie,2500,6000,
-45,"analog watch between 1000 and 3000",watch,1000,3000,
-46,"bluetooth speaker between 1000 and 3000",speaker,1000,3000,
-47,"suggest a good cotton bedsheet",bedsheet|bed sheet,,,
-48,"suggest a good stainless steel lunch box",lunch box|tiffin,,,
-49,"suggest a good plant pots",pot|planter,,,
-50,"suggest a good notebook diary",diary|notebook|journal,,,
-51,"suggest a good kitchen knife set",knife,,,
-52,"suggest a good coffee mug",mug,,,
-53,"suggest a good door mat",mat,,,
-54,"suggest a good umbrella",umbrella,,,
-55,"suggest a good body lotion",lotion,,,
-56,"suggest a good green tea",tea,,,
-57,"something nice for my friend",NONE,,,
-58,"what should I buy",NONE,,,
-59,"best one under 500",NONE,,,
-60,"suggest a gift",NONE,,,
-61,"I am bored",NONE,,,
-62,"cheap and good",NONE,,,
-63,"laptop under 500",NONE,,,
-64,"gaming laptop under 3000",NONE,,,
-65,"mixer grinder under 100",NONE,,,
-66,"running shoes under 50",NONE,,,
-67,"washing machine under 200",NONE,,,
-68,"split air conditioner under 1000",NONE,,,
-69,"gold ring under 100",NONE,,,
-70,"new smartphone under 300",NONE,,,
-71,"55 inch television under 2000",NONE,,,
-72,"book a flight to Goa",NONE,,,
-73,"find me a plumber",NONE,,,
-74,"what is the weather today",NONE,,,
-75,"recharge my mobile",NONE,,,
-76,"order a pizza",NONE,,,
-77,"who won the match",NONE,,,
-78,"help me with my homework",NONE,,,
-79,"transfer money to my bank",NONE,,,
-80,"is this product fake",NONE,,,
-81,"track my parcel",NONE,,,
-82,"tell me a joke",NONE,,,
-83,"renew my passport",NONE,,,
-84,"hello",NONE,,,
-85,"what did I search before",NONE,,,
-86,"cancel my order",NONE,,,
-87,"iron box under 1000",iron,,1000,
-88,"ceiling fan under 2500",fan,,2500,
-89,"extension board under 600",extension,,600,
-90,"wireless mouse under 800",mouse,,800,
-91,"mechanical keyboard under 3000",keyboard,,3000,
-92,"lunch bag under 500",lunch bag|lunch box,,500,
-93,"hair straightener under 1500",straightener,,1500,
-94,"water purifier under 8000",purifier,,8000,
-95,"study table under 4000",table|desk,,4000,
-96,"slippers for men under 600",slipper|slide|flip,,600,
-97,"sling bag for women under 900",sling,,900,
-98,"weighing scale under 1000",scale,,1000,
-99,"diamond necklace under 50",NONE,,,
-100,"apply for a loan",NONE,,,
+1,mixer grinder under 3000,mixer grinder|mixie,,3000,yes
+2,which mixer grinder should I buy under 5000,mixer grinder|mixie,,5000,yes
+3,best wireless earbuds below Rs 1500,earbud|ear bud|tws,,1500,yes
+4,wireless earbuds under 3000,earbud|ear bud|tws,,3000,yes
+5,which headphones should I buy under 2500,headphone|headset,,2500,yes
+6,best beard trimmer below Rs 1000,trimmer,,1000,yes
+7,beard trimmer under 2000,trimmer,,2000,yes
+8,which backpack should I buy under 1200,backpack|rucksack,,1200,yes
+9,best backpack below Rs 2500,backpack|rucksack,,2500,yes
+10,sunscreen under 500,sunscreen|sun screen|sunblock,,500,yes
+11,which sunscreen should I buy under 900,sunscreen|sun screen|sunblock,,900,yes
+12,best power bank below Rs 1500,power bank|powerbank,,1500,yes
+13,power bank under 2500,power bank|powerbank,,2500,yes
+14,which pressure cooker should I buy under 2000,pressure cooker,,2000,yes
+15,best pressure cooker below Rs 3500,pressure cooker,,3500,yes
+16,steel water bottle under 600,bottle|flask,,600,yes
+17,which steel water bottle should I buy under 1200,bottle|flask,,1200,yes
+18,best running shoes below Rs 2000,shoe,,2000,yes
+19,running shoes under 4000,shoe,,4000,yes
+20,which electric kettle should I buy under 1000,kettle,,1000,yes
+21,best electric kettle below Rs 2000,kettle,,2000,yes
+22,non stick tawa under 900,tawa,,900,yes
+23,which office chair should I buy under 6000,chair,,6000,yes
+24,best table lamp below Rs 1200,lamp,,1200,yes
+25,yoga mat under 800,yoga mat,,800,yes
+26,which bedsheet should I buy under 1000,bedsheet|bed sheet,,1000,yes
+27,best wallet for men below Rs 700,wallet,,700,yes
+28,analog watch under 2500,watch,,2500,yes
+29,which face wash should I buy under 400,face wash|facewash|cleanser,,400,yes
+30,best shampoo below Rs 500,shampoo,,500,yes
+31,hair dryer under 1500,dryer,,1500,yes
+32,which induction cooktop should I buy under 3000,induction,,3000,yes
+33,best air fryer below Rs 6000,air fryer,,6000,yes
+34,school bag under 1000,bag|backpack,,1000,yes
+35,which laptop bag should I buy under 1500,laptop bag|sleeve|backpack,,1500,yes
+36,best mobile cover below Rs 500,cover|case,,500,yes
+37,sunglasses under 1500,sunglass,,1500,yes
+38,which kurta for women should I buy under 1200,kurta|kurti,,1200,yes
+39,best t-shirt for men below Rs 700,t-shirt|tshirt|tee,,700,yes
+40,bluetooth speaker under 2000,speaker,,2000,yes
+41,wireless earbuds between 1000 and 2500,earbud|ear bud|tws,1000,2500,yes
+42,backpack between 800 and 2000,backpack|rucksack,800,2000,yes
+43,running shoes between 1500 and 3000,shoe,1500,3000,yes
+44,mixer grinder between 2500 and 6000,mixer grinder|mixie,2500,6000,yes
+45,analog watch between 1000 and 3000,watch,1000,3000,yes
+46,bluetooth speaker between 1000 and 3000,speaker,1000,3000,yes
+47,suggest a good cotton bedsheet,bedsheet|bed sheet,,,yes
+48,suggest a good stainless steel lunch box,lunch box|tiffin,,,yes
+49,suggest a good plant pots,pot|planter,,,yes
+50,suggest a good notebook diary,diary|notebook|journal,,,yes
+51,suggest a good kitchen knife set,knife,,,yes
+52,suggest a good coffee mug,mug,,,yes
+53,suggest a good door mat,mat,,,yes
+54,suggest a good umbrella,umbrella,,,yes
+55,suggest a good body lotion,lotion,,,yes
+56,suggest a good green tea,tea,,,yes
+57,something nice for my friend,NONE,,,yes
+58,what should I buy,NONE,,,yes
+59,best one under 500,NONE,,,yes
+60,suggest a gift,NONE,,,yes
+61,I am bored,NONE,,,yes
+62,cheap and good,NONE,,,yes
+63,laptop under 500,NONE,,,yes
+64,gaming laptop under 3000,NONE,,,yes
+65,mixer grinder under 100,NONE,,,yes
+66,running shoes under 50,NONE,,,yes
+67,washing machine under 200,NONE,,,yes
+68,split air conditioner under 1000,NONE,,,yes
+69,gold ring under 100,NONE,,,yes
+70,new smartphone under 300,NONE,,,yes
+71,55 inch television under 2000,NONE,,,yes
+72,book a flight to Goa,NONE,,,yes
+73,find me a plumber,NONE,,,yes
+74,what is the weather today,NONE,,,yes
+75,recharge my mobile,NONE,,,yes
+76,order a pizza,NONE,,,yes
+77,who won the match,NONE,,,yes
+78,help me with my homework,NONE,,,yes
+79,transfer money to my bank,NONE,,,yes
+80,is this product fake,NONE,,,yes
+81,track my parcel,NONE,,,yes
+82,tell me a joke,NONE,,,yes
+83,renew my passport,NONE,,,yes
+84,hello,NONE,,,yes
+85,what did I search before,NONE,,,yes
+86,cancel my order,NONE,,,yes
+87,iron box under 1000,iron,,1000,yes
+88,ceiling fan under 2500,fan,,2500,yes
+89,extension board under 600,extension,,600,yes
+90,wireless mouse under 800,mouse,,800,yes
+91,mechanical keyboard under 3000,keyboard,,3000,yes
+92,lunch bag under 500,lunch bag|lunch box,,500,yes
+93,hair straightener under 1500,straightener,,1500,yes
+94,water purifier under 8000,purifier,,8000,yes
+95,study table under 4000,table|desk,,4000,yes
+96,slippers for men under 600,slipper|slide|flip,,600,yes
+97,sling bag for women under 900,sling,,900,yes
+98,weighing scale under 1000,scale,,1000,yes
+99,diamond necklace under 50,NONE,,,yes
+100,apply for a loan,NONE,,,yes
