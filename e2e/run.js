@@ -13,7 +13,7 @@ let frontendService;
 const ownedTimers = new Set();
 const execFileAsync = promisify(execFile);
 
-const backendEnv = { PRODUCT_SOURCE_PROVIDERS: "mock", REQUIREMENT_LLM_PROVIDER: "mock", EXPLANATION_LLM_PROVIDER: "mock", ADVISOR_LLM_PROVIDER: "mock", ADVISOR_MEMORY_PROVIDER: "none", KNOWLEDGE_RETRIEVAL_MODE: "lexical", KNOWLEDGE_EMBEDDING_PROVIDER: "none" };
+const backendEnv = { PRODUCT_SOURCE_PROVIDERS: "mock", REQUIREMENT_LLM_PROVIDER: "mock", EXPLANATION_LLM_PROVIDER: "mock", ADVISOR_LLM_PROVIDER: "mock", ADVISOR_MEMORY_PROVIDER: "none", KNOWLEDGE_RETRIEVAL_MODE: "lexical", KNOWLEDGE_EMBEDDING_PROVIDER: "none", RATE_LIMIT_PER_MINUTE: "1000" };
 const frontendEnv = { VITE_DATA_MODE: "api", VITE_BACKEND_URL: BACKEND };
 function startService(command, cwd, env, port, label) { const comSpec = process.env.ComSpec || process.env.COMSPEC || "cmd.exe"; const child = spawn(comSpec, ["/d", "/s", "/c", command], { cwd, env: { ...process.env, ...env }, shell: false, stdio: "ignore", windowsHide: true }); const service = { child, pid: child.pid, port, label, exited: false, failed: false }; child.once("error", () => { service.failed = true; }); child.once("exit", () => { service.exited = true; }); child.unref(); return service; }
 function delay(milliseconds) { return new Promise((resolve) => { const timer = setTimeout(() => { ownedTimers.delete(timer); resolve(); }, milliseconds); ownedTimers.add(timer); }); }

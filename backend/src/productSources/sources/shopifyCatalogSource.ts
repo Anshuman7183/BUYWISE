@@ -78,7 +78,7 @@ export class ShopifyCatalogSource implements ProductSource {
     if (!this.config.profileUrl) return done("failed", [], ["Shopify Catalog is not set up: SHOPIFY_AGENT_PROFILE_URL is missing."]);
     const { productTerms, constraints, budget } = request.requirements;
     if (productTerms?.length === 0) return done("success", [], ["I couldn't tell which product you're looking for, so nothing was searched."]);
-    const query = productTerms?.length ? [productTerms[0], ...constraints.slice(0, 2)].join(" ") : request.query;
+    const query = productTerms?.length ? [productTerms[0], ...constraints.filter((text) => !/\b(under|below|above|over|within|upto|budget|more than|less than)\b|₹/i.test(text)).slice(0, 2)].join(" ") : request.query;
 
     // The docs say the price filter is in USD, but the live API accepts paise with an INR context
     // and converts it. It only narrows the search: the budget is checked again on each INR price.

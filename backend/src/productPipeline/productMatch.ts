@@ -55,7 +55,10 @@ export function matchesProduct(title: string, productTerms: string[]): boolean {
   const all = words(title);
   const head = words(title.split(/\bwith\b|\bincluding\b|\||\(|,| - | – /i)[0] ?? title);
   const forIndex = all.findIndex((word) => word === "for" || word === "compatible");
-  const terms = productTerms.flatMap((term) => SYNONYMS[words(term).join("")] ?? [term]).map(words).filter((term) => term.length > 0);
+  // "bag" next to "laptop bag" is too broad: drop a term that is only part of a longer one.
+  const asked = productTerms.map(words).filter((term) => term.length > 0);
+  const specific = asked.filter((term) => !asked.some((other) => other.length > term.length && term.every((word) => other.includes(word))));
+  const terms = specific.flatMap((term) => SYNONYMS[term.join("")] ?? [term.join(" ")]).map(words);
   return terms.some((term) => {
     const position = find(all, term);
     if (position < 0) return false;

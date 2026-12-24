@@ -6,6 +6,8 @@ import recommendationsRoute from "./routes/recommendations";
 import comparisonsRoute from "./routes/comparisons";
 import advisorRoute from "./routes/advisor";
 import type { RuntimeConfiguration } from "./config/runtime";
+import { createRateLimit } from "./middlewares/rateLimit";
+import { parseBoundedInteger } from "./config/env";
 
 export type AppDependencies = { ready?: () => boolean };
 function sendError(res: Response, status: number, code: string, message: string) { res.status(status).json(ApiErrorSchema.parse({ error: { code, message, requestId: randomUUID(), details: null } })); }
@@ -19,6 +21,9 @@ export function createApp(config: RuntimeConfiguration, dependencies: AppDepende
   app.get("/health", (_req, res) => res.json({ status: "ok", service: "buywise-backend" }));
   app.get("/version", (_req, res) => res.json({ version: config.releaseVersion, commit: config.commitSha, buildTime: config.buildTime }));
   app.get("/ready", (_req, res) => dependencies.ready?.() === false ? sendError(res, 503, "NOT_READY", "Service is not ready.") : res.json({ status: "ready" }));
+  // Searches and advisor replies cost quota; one limiter covers both.
+  const limit = createRateLimit({ perMinute: parseBoundedInteger(process.env.RATE_LIMIT_PER_MINUTE, 10, 1, 1000), perDay: parseBoundedInteger(process.env.RATE_LIMIT_PER_DAY, 500, 1, 100000) });
+  app.use(["/api/recommendations", "/api/advisor", "/advisor"], limit);
   app.use("/api/recommendations", recommendationsRoute);
   app.use("/api/comparisons", comparisonsRoute);
   app.use("/api/advisor", advisorRoute);

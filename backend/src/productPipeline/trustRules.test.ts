@@ -55,6 +55,8 @@ describe("products must match the request", () => {
     [["mixer grinder"], ["500W Mixer Grinder with 4 Jars", "Juicer Mixer Grinder"], ["Replacement Jar for Mixer Grinder", "Mixer Grinder Cover", "Electric Kettle"]],
     [["earbuds"], ["Wireless Earbuds with Charging Case", "Boat TWS Earbuds, 40H"], ["Silicone Case for Earbuds", "Earbuds Cleaning Kit", "Bluetooth Speaker"]],
     [["laptop"], ["HP 15 Laptop 16GB"], ["Laptop Backpack 30L", "Aluminium Laptop Stand", "Sticker pack for laptop"]],
+    [["laptop bag", "bag"], ["Laptop Bag 15.6 inch"], ["Leather Hand Bag", "Gym Bag"]],
+    [["mixer grinder", "mixer", "grinder"], ["Mixer Grinder 750W"], ["Coffee Grinder", "Hand Mixer"]],
     [["backpack"], ["Laptop Backpack 30L", "Travel Backpacks Combo"], ["Backpack Rain Cover"]]
   ])("%s", async (terms, wanted, unwanted) => {
     const result = await run([...wanted, ...unwanted].map((title) => candidate(title, 500)), terms);

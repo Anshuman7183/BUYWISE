@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { SlowStartNotice } from "../components/recommendations/SlowStartNotice";
 import type { Product } from "@buywise/contracts";
 import { Header } from "../components/layout/Header";
 import { PageContainer } from "../components/layout/PageContainer";
@@ -44,7 +45,7 @@ export default function App() {
     <Header dataMode={dataMode} />
     <PageContainer>
       <div className="bw-home-hero"><SearchHero onSubmit={submitQuery} isLoading={recommendation.isFetching} /><HeroDecisionPreview /></div>
-      {recommendation.isFetching && <section aria-live="polite" className="bw-divider border-t py-10"><div className="mb-6 flex items-center gap-3"><span className="bw-skeleton h-2.5 w-2.5 rounded-full" /><p className="bw-secondary text-sm font-medium">Understanding your request · finding suitable products · preparing recommendations</p></div><ResultsSkeleton /></section>}
+      {recommendation.isFetching && <section aria-live="polite" className="bw-divider border-t py-10"><div className="mb-6 flex items-center gap-3"><span className="bw-skeleton h-2.5 w-2.5 rounded-full" /><p className="bw-secondary text-sm font-medium">Understanding your request · finding suitable products · preparing recommendations</p></div><SlowStartNotice /><ResultsSkeleton /></section>}
       {recommendation.isError && !recommendation.isFetching && <section role="alert" className="bw-notice bw-notice-error px-6 py-8"><h2 className="text-lg font-semibold">We couldn’t load recommendations</h2><p className="mt-2 text-sm leading-6">{getErrorMessage(recommendation.error, dataMode)}</p><button type="button" onClick={() => void recommendation.refetch()} className="bw-btn bw-btn-danger mt-5">Try again</button></section>}
       {recommendation.data && !recommendation.isFetching && !recommendation.isError && <section aria-labelledby="results-heading" className="bw-divider border-t py-10">
         {(dataMode === "mock" || recommendation.data.sources.some((source) => source.name === "mock")) && <p className="bw-notice bw-notice-info mb-6" role="note"><strong>Demo data.</strong> These products, prices and ratings are made up to show how BUYWISE works.</p>}

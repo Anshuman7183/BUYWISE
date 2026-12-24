@@ -21,6 +21,11 @@ describe("ShopifyCatalogSource", () => {
     expect(fake.post).toHaveBeenCalledTimes(2);
     expect((fake.post.mock.calls[1] as unknown as [any])[0].params.arguments.catalog.pagination).toEqual({ limit: 10, cursor: "abc==" });
   });
+  it("keeps budget wording out of the search text", async () => {
+    const fake = transport();
+    await new ShopifyCatalogSource(config, fake).search({ ...request, requirements: { ...request.requirements, constraints: ["under 3000", "budget around 800", "750 watt"] } });
+    expect((fake.post.mock.calls[0] as unknown as [any])[0].params.arguments.catalog.query).toBe("mixer grinder 750 watt");
+  });
   it("converts paise, keeps the link exactly and skips offers it cannot show", async () => {
     const result = await new ShopifyCatalogSource(config, transport()).search(request);
     expect(result.products).toHaveLength(1);
