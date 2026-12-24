@@ -64,3 +64,32 @@ describe("ShopifyCatalogSource", () => {
     expect(fake.post).not.toHaveBeenCalled();
   });
 });
+
+describe("ShopifyCatalogSource sign-in", () => {
+  const signedIn = { profileUrl: "https://example.com/agent.json", clientId: "test-id", clientSecret: "test-secret" };
+  const request = { query: "toaster under 2000", requirements: { category: null, productTerms: ["toaster"], budget: { min: null, max: 2000, currency: "INR" as const }, intendedUses: [], priorities: [], constraints: [] } };
+  const fake = (token: { status: number; data: unknown }) => ({ post: vi.fn(async (_body: Record<string, unknown>, _options: { token?: string | undefined }) => ({ status: 200, data: success as unknown })), signIn: vi.fn(async () => token) });
+
+  it("sends the access token and reuses it", async () => {
+    const transport = fake({ status: 200, data: { access_token: "abc" } });
+    const source = new ShopifyCatalogSource(signedIn, transport);
+    await source.search(request);
+    await source.search({ ...request, query: "other", requirements: { ...request.requirements, productTerms: ["kettle"] } });
+    expect(transport.signIn).toHaveBeenCalledTimes(1);
+    expect(transport.post.mock.calls[0]![1].token).toBe("abc");
+  });
+  it("fails clearly, without searching, when sign-in is rejected", async () => {
+    const transport = fake({ status: 401, data: {} });
+    const result = await new ShopifyCatalogSource(signedIn, transport).search(request);
+    expect(result).toMatchObject({ status: "failed", products: [] });
+    expect(result.warnings[0]).toContain("sign-in");
+    expect(result.warnings.join()).not.toContain("test-secret");
+    expect(transport.post).not.toHaveBeenCalled();
+  });
+  it("requires a client ID and secret when told to", async () => {
+    const transport = fake({ status: 200, data: {} });
+    const result = await new ShopifyCatalogSource({ profileUrl: signedIn.profileUrl, requireSignIn: true }, transport).search(request);
+    expect(result.status).toBe("failed");
+    expect(transport.post).not.toHaveBeenCalled();
+  });
+});

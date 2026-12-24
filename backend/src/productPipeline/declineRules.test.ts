@@ -18,3 +18,27 @@ describe("declining instead of guessing", () => {
     expect(tooLowBudgetWarning(await parse(query))).toBeNull();
   });
 });
+
+describe("polite openers", () => {
+  it.each([
+    ["I am looking for a laptop under 50000", "laptop"],
+    ["can you suggest a good phone under 20000", "phone"],
+    ["help me find a mixer grinder under 3000", "mixer grinder"],
+    ["tell me the best laptop for coding under 60000", "laptop"],
+    ["hi, need a laptop under 50000", "laptop"],
+    ["what is the best AC under 40000", "air conditioner"],
+    ["hello, I am looking for a toaster under 2000", "toaster"],
+    ["what laptop is good for coding", "laptop"]
+  ])("do not cause a refusal: %s", async (query, term) => {
+    expect((await parse(query)).productTerms).toEqual([term]);
+  });
+  it.each(["help me with my homework", "can you sing a song", "thanks a lot", "good morning", "I need a job"])("still declines %s", async (query) => {
+    expect((await parse(query)).productTerms).toEqual([]);
+  });
+});
+
+describe("questions and places are not products", () => {
+  it.each(["what's the weather", "best restaurant near me"])("declines %s", async (query) => {
+    expect((await parse(query)).productTerms).toEqual([]);
+  });
+});

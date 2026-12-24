@@ -19,14 +19,21 @@ const MAX_PAGES = 2;
 
 export type ShopifyHttpResponse = { status: number; data: unknown; retryAfter?: string | undefined };
 export interface ShopifyTransport {
-  post(body: Record<string, unknown>, options: { signal?: AbortSignal }): Promise<ShopifyHttpResponse>;
+  post(body: Record<string, unknown>, options: { signal?: AbortSignal; token?: string }): Promise<ShopifyHttpResponse>;
+  signIn?(body: Record<string, string>, options: { signal?: AbortSignal }): Promise<ShopifyHttpResponse>;
 }
+const SHOPIFY_TOKEN_URL = "https://api.shopify.com/auth/access_token";
+const TOKEN_MS = 55 * 60 * 1000; // Shopify's tokens last 60 minutes
 
 const defaultTransport = (timeoutMs: number): ShopifyTransport => ({
   async post(body, options) {
-    const response = await axios.post(SHOPIFY_CATALOG_URL, body, { timeout: timeoutMs, validateStatus: () => true, ...(options.signal ? { signal: options.signal } : {}) });
+    const response = await axios.post(SHOPIFY_CATALOG_URL, body, { timeout: timeoutMs, validateStatus: () => true, ...(options.token ? { headers: { Authorization: `Bearer ${options.token}` } } : {}), ...(options.signal ? { signal: options.signal } : {}) });
     const retryAfter = response.headers["retry-after"];
     return { status: response.status, data: response.data, retryAfter: typeof retryAfter === "string" ? retryAfter : undefined };
+  },
+  async signIn(body, options) {
+    const response = await axios.post(SHOPIFY_TOKEN_URL, body, { timeout: timeoutMs, validateStatus: () => true, ...(options.signal ? { signal: options.signal } : {}) });
+    return { status: response.status, data: response.data };
   }
 });
 
@@ -64,10 +71,24 @@ export class ShopifyCatalogSource implements ProductSource {
   readonly name = "shopify_catalog";
   private readonly cache = new Map<string, { at: number; products: ProductCandidate[] }>();
   private blockedUntil = 0;
+  private token: { value: string; at: number } | null = null;
   private readonly transport: ShopifyTransport;
 
-  constructor(private readonly config: { profileUrl?: string | undefined; timeoutMs?: number | undefined } = {}, transport?: ShopifyTransport, private readonly now: () => number = Date.now) {
+  constructor(private readonly config: { profileUrl?: string | undefined; timeoutMs?: number | undefined; clientId?: string | undefined; clientSecret?: string | undefined; requireSignIn?: boolean | undefined } = {}, transport?: ShopifyTransport, private readonly now: () => number = Date.now) {
     this.transport = transport ?? defaultTransport(config.timeoutMs ?? 12000);
+  }
+
+  /** null means "search without signing in"; a failed or missing sign-in throws. */
+  private async accessToken(signal?: AbortSignal): Promise<string | null> {
+    const { clientId, clientSecret, requireSignIn } = this.config;
+    if (!clientId && !clientSecret && !requireSignIn) return null;
+    if (this.token && this.now() - this.token.at < TOKEN_MS) return this.token.value;
+    if (!clientId || !clientSecret || !this.transport.signIn) throw new Error("sign-in not set up");
+    const response = await this.transport.signIn({ client_id: clientId, client_secret: clientSecret, grant_type: "client_credentials" }, signal ? { signal } : {});
+    const value = (response.data as { access_token?: unknown } | null)?.access_token;
+    if (response.status >= 400 || typeof value !== "string" || !value) throw new Error("sign-in rejected");
+    this.token = { value, at: this.now() };
+    return value;
   }
 
   async search(request: ProductSearchRequest, options: { signal?: AbortSignal } = {}): Promise<ProductSourceResult> {
@@ -97,14 +118,22 @@ export class ShopifyCatalogSource implements ProductSource {
     const limited = () => done("failed", [], [`Shopify Catalog's request limit was reached. Try again in ${Math.ceil((this.blockedUntil - this.now()) / 1000)} seconds.`]);
     if (started < this.blockedUntil) return limited();
 
+    let token: string | null;
+    try {
+      token = await this.accessToken(options.signal);
+    } catch {
+      return done("failed", [], ["Shopify Catalog sign-in failed, so no products can be shown right now."]);
+    }
+
     try {
       const items: unknown[] = [];
       let cursor: string | undefined;
       for (let page = 0; page < MAX_PAGES; page += 1) {
         const response = await this.transport.post(
           { jsonrpc: "2.0", id: page + 1, method: "tools/call", params: { name: "search_catalog", arguments: { meta: { "ucp-agent": { profile: this.config.profileUrl } }, catalog: cursor ? { ...catalog, pagination: { limit: PAGE_SIZE, cursor } } : catalog } } },
-          options
+          token ? { ...options, token } : options
         );
+        if (response.status === 401) this.token = null;
         if (response.status === 429) {
           const seconds = Number(response.retryAfter);
           this.blockedUntil = this.now() + (Number.isFinite(seconds) && seconds > 0 ? seconds : 30) * 1000;

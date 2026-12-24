@@ -13,6 +13,7 @@ import { ResultsHeader } from "../components/recommendations/ResultsHeader";
 import { ResultsSkeleton } from "../components/recommendations/ResultsSkeleton";
 import { ResultsWarning } from "../components/recommendations/ResultsWarning";
 import { RecommendationOverview } from "../components/explanations";
+import { emptyMessage } from "../components/recommendations/emptyMessage";
 import { getDataMode, RecommendationClientError } from "../services/recommendationClient";
 import { useRecommendations } from "../hooks/useRecommendations";
 import { toggleComparisonSelection } from "../components/comparison/selection";
@@ -54,7 +55,7 @@ export default function App() {
         <div className="mt-10">
           <ResultsHeader response={recommendation.data} />
           <ResultsWarning warnings={recommendation.data.warnings} />
-          {recommendation.data.products.length > 0 ? <RecommendationGrid products={recommendation.data.products} explanations={new Map((recommendation.data.explanation?.products ?? []).map((item) => [item.productId, item]))} selectedIds={selectedIds} onCompare={toggleComparison} /> : <EmptyResults message={slightlyOver.length ? "Nothing fits inside your budget. The closest options are below." : "We have nothing suitable for this request, so we are not recommending anything."} />}
+          {recommendation.data.products.length > 0 ? <RecommendationGrid products={recommendation.data.products} explanations={new Map((recommendation.data.explanation?.products ?? []).map((item) => [item.productId, item]))} selectedIds={selectedIds} onCompare={toggleComparison} /> : <EmptyResults message={emptyMessage(recommendation.data.sources, slightlyOver.length > 0)} />}
           {slightlyOver.length > 0 && <section aria-labelledby="over-budget-heading" className="mt-10"><h3 id="over-budget-heading" className="bw-section-title text-xl">A little over your budget</h3><p className="bw-muted mb-4 mt-1 text-sm">Up to 10% more than your maximum. Not part of the recommendations above.</p><RecommendationGrid products={slightlyOver} explanations={new Map()} selectedIds={selectedIds} onCompare={toggleComparison} /></section>}
           {comparisonRequest.isError && comparisonRequest.error.kind !== "aborted" && <div role="alert" className="bw-notice bw-notice-error mt-6">{comparisonRequest.error.message} <button type="button" onClick={compareSelected} className="ml-2 font-semibold underline">Try comparison again</button></div>}
           {comparisonRequest.isPending && <p className="bw-notice bw-notice-info mt-6" role="status">Preparing your comparison…</p>}

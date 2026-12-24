@@ -16,7 +16,14 @@ services:
       - key: ALLOW_MOCK_PROVIDERS_IN_PRODUCTION
         value: "true"
       - key: PRODUCT_SOURCE_PROVIDERS
-        value: mock
+        value: shopify_catalog
+      - key: SHOPIFY_AGENT_PROFILE_URL
+        value: https://cdn.jsdelivr.net/gh/Anshuman7183/BUYWISE@c64cd85fde6e4f0ebb39ef1cb24f951311a276ae/frontend/public/ucp-agent.json
+      # Typed into Render's dashboard when the Blueprint is created. Never commit them.
+      - key: SHOPIFY_CLIENT_ID
+        sync: false
+      - key: SHOPIFY_CLIENT_SECRET
+        sync: false
       - key: REQUIREMENT_LLM_PROVIDER
         value: mock
       - key: EXPLANATION_LLM_PROVIDER

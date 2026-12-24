@@ -5,7 +5,7 @@ export default defineConfig({
   test: {
     env: {
       GEMINI_API_KEY: "",
-      SERP_API_KEY: "",
+      SHOPIFY_CLIENT_ID: "", SHOPIFY_CLIENT_SECRET: "", SERP_API_KEY: "",
       SUPABASE_URL: "",
       SUPABASE_KEY: "",
       REDIS_URL: "",
