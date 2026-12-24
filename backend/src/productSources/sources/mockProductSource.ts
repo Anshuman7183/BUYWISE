@@ -15,8 +15,10 @@ export class MockProductSource implements ProductSource {
   readonly name = "mock";
   async search(request: ProductSearchRequest): Promise<ProductSourceResult> {
     const started = Date.now();
-    const category = request.requirements.category?.toLowerCase() ?? "laptop";
-    const products = (samples[category] ?? samples.laptop ?? []).slice(0, Math.max(0, request.limit ?? 10));
-    return { source: this.name, status: "success", products, warnings: [], durationMs: Date.now() - started };
+    // An unknown or missing category gets nothing: never another category's products.
+    const category = request.requirements.category?.toLowerCase() ?? "";
+    const products = (Object.hasOwn(samples, category) ? samples[category]! : []).slice(0, Math.max(0, request.limit ?? 10));
+    const warnings = products.length ? [] : ["Demo data has no products for this request."];
+    return { source: this.name, status: "success", products, warnings, durationMs: Date.now() - started };
   }
 }

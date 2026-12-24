@@ -17,7 +17,7 @@ export function normalizeCandidate(candidate: ProductCandidate, source: string, 
   const product: Product = {
     ...identity, title, brand: null, model: null, category: requirements.category ?? null, source: sourceName, merchant, seller: null,
     price: nonNegative(candidate.price), originalPrice: nonNegative(candidate.originalPrice), currency: "INR", rating: rating(candidate.rating), reviewCount: reviews(candidate.reviewCount), availability: candidate.availability ?? null,
-    imageUrl: url(candidate.imageUrl), productUrl, specifications: {}, fetchedAt, dataCompleteness: 0
+    imageUrl: url(candidate.imageUrl), productUrl, specifications: {}, fetchedAt: candidate.checkedAt ?? fetchedAt, dataCompleteness: 0
   };
   const warnings: string[] = [];
   if (product.originalPrice !== null && product.price !== null && product.originalPrice < product.price) warnings.push(`The ${sourceName} product${candidate.sourceId ? ` (${candidate.sourceId})` : ""} has an original price below its current price.`);

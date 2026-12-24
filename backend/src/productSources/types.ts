@@ -21,6 +21,8 @@ export interface ProductCandidate {
   delivery: string | null;
   availability?: string | null;
   snippet: string | null;
+  /** When the source was asked, if that was before now (a cached result). */
+  checkedAt?: string;
 }
 
 export interface ProductSourceResult {

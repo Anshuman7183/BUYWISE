@@ -13,6 +13,7 @@ function applies(input: { originalQuery: string; requirements: ParsedRequirement
   const productCategories = input.products.map((p) => clean(p.category ?? ""));
   if (unrelated.has(category) || productCategories.some((value) => value && unrelated.has(value))) return false;
   if (category.includes("laptop") || category.includes("notebook") || productCategories.some((value) => value.includes("laptop") || value.includes("notebook"))) return true;
+  if (category || input.requirements.productTerms?.length) return false; // the guide covers laptops only
   return laptopTerms.test(input.originalQuery);
 }
 function mapEvidence(result: KnowledgeRetrievalResult): AdvisorKnowledgeEvidence[] {

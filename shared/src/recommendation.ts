@@ -36,6 +36,8 @@ export const RecommendationResponseSchema = z.object({
   query: RequiredString,
   requirements: ParsedRequirementsSchema,
   products: z.array(ProductSchema),
+  /** Up to 10% above the maximum budget. Never mixed into `products`. */
+  slightlyOverBudget: z.array(ProductSchema).optional(),
   summary: NullableString,
   explanation: RecommendationExplanationSchema.nullable(),
   warnings: z.array(z.string().trim().min(1)),

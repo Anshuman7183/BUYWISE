@@ -31,9 +31,27 @@ export async function getMockRecommendation(
   const parsedRequest = RecommendationRequestSchema.parse({ query });
   await waitForMockDelay(signal);
 
+  const text = parsedRequest.query.toLowerCase();
+  // Demo data only has laptops: anything else gets nothing, not a laptop.
+  const isLaptop = /\b(laptop|notebook)s?\b(?!\s+(bag|sleeve|stand|case|cover|charger|table|cooler|backpack))/.test(text);
+  const amount = /(?:under|below|upto|up to|within)\s*(?:₹|rs\.?|inr)?\s*([\d,]+)(k)?/.exec(text);
+  const max = amount ? Number(amount[1]!.replace(/,/g, "")) * (amount[2] ? 1000 : 1) : null;
+
+  const base = RecommendationResponseSchema.parse(fixture);
+  const demo = isLaptop ? base.products.map((product) => ({ ...product, source: "mock" })) : [];
+  const products = demo.filter((product) => max === null || (product.price !== null && product.price <= max));
+  const shown = new Set(products.map((product) => product.id));
+  const explained = base.explanation?.products.filter((item) => shown.has(item.productId)) ?? [];
+
   return RecommendationResponseSchema.parse({
-    ...fixture,
+    ...base,
     query: parsedRequest.query,
-    requestId: `mock-${fixture.requestId}`
+    requestId: `mock-${base.requestId}`,
+    requirements: { ...base.requirements, budget: { ...base.requirements.budget, min: null, max: max ?? base.requirements.budget.max } },
+    products,
+    slightlyOverBudget: demo.filter((product) => max !== null && product.price !== null && product.price > max && product.price <= max * 1.1),
+    explanation: products.length && base.explanation ? { ...base.explanation, products: explained } : null,
+    warnings: isLaptop ? base.warnings : ["Demo data only covers laptops, so there is nothing to show for this request."],
+    sources: [{ name: "mock", status: "success", productCount: demo.length, message: null }]
   });
 }

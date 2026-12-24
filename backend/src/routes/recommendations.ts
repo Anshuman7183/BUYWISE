@@ -79,6 +79,7 @@ export function createRecommendationsRouter(parser: RequirementParsingService = 
       query,
       requirements: parsedRequirements.requirements,
       products: result.products,
+      slightlyOverBudget: result.slightlyOverBudget,
       summary: null,
       explanation: result.explanation,
       warnings: [...new Set(warnings)],

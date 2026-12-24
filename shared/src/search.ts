@@ -15,6 +15,8 @@ export type RecommendationRequest = z.infer<typeof RecommendationRequestSchema>;
 
 export const ParsedRequirementsSchema = z.object({
   category: NullableTrimmedString,
+  /** Names the product type goes by, for example ["mixer grinder", "mixie"]. */
+  productTerms: TrimmedStringArray.optional(),
   budget: z.object({
     min: NonNegativeNullableNumber,
     max: NonNegativeNullableNumber,

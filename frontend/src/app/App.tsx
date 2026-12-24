@@ -29,10 +29,12 @@ export default function App() {
   const recommendation = useRecommendations(submittedQuery);
   const visibleComparison = useMemo(() => {
     if (!recommendation.data) return comparison;
-    const available = new Set(recommendation.data.products.map((product) => product.id));
+    const available = new Set([...recommendation.data.products, ...(recommendation.data.slightlyOverBudget ?? [])].map((product) => product.id));
     return comparison.filter((item) => available.has(item.id));
   }, [comparison, recommendation.data]);
   const selectedIds = useMemo(() => new Set(visibleComparison.map((product) => product.id)), [visibleComparison]);
+
+  const slightlyOver = recommendation.data?.slightlyOverBudget ?? [];
 
   function submitQuery(query: string) { comparisonRequest.cancel(); setComparison([]); setSubmittedQuery(query.trim()); }
   function toggleComparison(product: Product) { comparisonRequest.cancel(); setComparison((current) => toggleComparisonSelection(current, product)); }
@@ -45,12 +47,14 @@ export default function App() {
       {recommendation.isFetching && <section aria-live="polite" className="bw-divider border-t py-10"><div className="mb-6 flex items-center gap-3"><span className="bw-skeleton h-2.5 w-2.5 rounded-full" /><p className="bw-secondary text-sm font-medium">Understanding your request · finding suitable products · preparing recommendations</p></div><ResultsSkeleton /></section>}
       {recommendation.isError && !recommendation.isFetching && <section role="alert" className="bw-notice bw-notice-error px-6 py-8"><h2 className="text-lg font-semibold">We couldn’t load recommendations</h2><p className="mt-2 text-sm leading-6">{getErrorMessage(recommendation.error, dataMode)}</p><button type="button" onClick={() => void recommendation.refetch()} className="bw-btn bw-btn-danger mt-5">Try again</button></section>}
       {recommendation.data && !recommendation.isFetching && !recommendation.isError && <section aria-labelledby="results-heading" className="bw-divider border-t py-10">
+        {(dataMode === "mock" || recommendation.data.sources.some((source) => source.name === "mock")) && <p className="bw-notice bw-notice-info mb-6" role="note"><strong>Demo data.</strong> These products, prices and ratings are made up to show how BUYWISE works.</p>}
         <RequirementSummary requirements={recommendation.data.requirements} />
         {recommendation.data.products.length > 0 && <RecommendationOverview explanation={recommendation.data.explanation} />}
         <div className="mt-10">
           <ResultsHeader response={recommendation.data} />
           <ResultsWarning warnings={recommendation.data.warnings} />
-          {recommendation.data.products.length > 0 ? <RecommendationGrid products={recommendation.data.products} explanations={new Map((recommendation.data.explanation?.products ?? []).map((item) => [item.productId, item]))} selectedIds={selectedIds} onCompare={toggleComparison} /> : <EmptyResults message="The response was valid, but no products were available for this request." />}
+          {recommendation.data.products.length > 0 ? <RecommendationGrid products={recommendation.data.products} explanations={new Map((recommendation.data.explanation?.products ?? []).map((item) => [item.productId, item]))} selectedIds={selectedIds} onCompare={toggleComparison} /> : <EmptyResults message={slightlyOver.length ? "Nothing fits inside your budget. The closest options are below." : "We have nothing suitable for this request, so we are not recommending anything."} />}
+          {slightlyOver.length > 0 && <section aria-labelledby="over-budget-heading" className="mt-10"><h3 id="over-budget-heading" className="bw-section-title text-xl">A little over your budget</h3><p className="bw-muted mb-4 mt-1 text-sm">Up to 10% more than your maximum. Not part of the recommendations above.</p><RecommendationGrid products={slightlyOver} explanations={new Map()} selectedIds={selectedIds} onCompare={toggleComparison} /></section>}
           {comparisonRequest.isError && comparisonRequest.error.kind !== "aborted" && <div role="alert" className="bw-notice bw-notice-error mt-6">{comparisonRequest.error.message} <button type="button" onClick={compareSelected} className="ml-2 font-semibold underline">Try comparison again</button></div>}
           {comparisonRequest.isPending && <p className="bw-notice bw-notice-info mt-6" role="status">Preparing your comparison…</p>}
           {comparisonRequest.data && <ComparisonResults response={comparisonRequest.data} />}

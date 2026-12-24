@@ -1,22 +1,41 @@
 import { ParsedRequirementsSchema, type ParsedRequirements } from "@buywise/contracts";
 import type { LLMProvider } from "../types";
 
-const categories: Array<[RegExp, string]> = [[/\b(laptop|notebook)\b/i, "laptop"], [/\b(smartphone|smart phone|mobile|phone)\b/i, "smartphone"], [/\b(headphones?|earbuds?)\b/i, "headphones"], [/\b(monitors?|display)\b/i, "monitor"], [/\b(keyboards?)\b/i, "keyboard"]];
+const categories: Array<[RegExp, string]> = [[/\b(laptop|notebook)\b/i, "laptop"], [/\b(smartphone|smart phone|mobile|phone)\b/i, "smartphone"], [/\b(headphones?|earbuds?)\b/i, "headphones"], [/\bmonitors?\b/i, "monitor"], [/\b(keyboards?)\b/i, "keyboard"]];
 const uses = ["coding", "gaming", "college", "editing", "travel", "office work"];
 const priorities = ["battery", "performance", "camera", "portability", "display", "comfort", "value"];
+const accessoryAfter = /^\s+(bag|sleeve|stand|case|cover|charger|table|cooler|cooling|skin|holder|strap|mount|pouch)\b/i;
+const filler = new Set("which what whats best good great top nice cheap budget new should shall can could would do does i we me my you a an the some any buy get want need looking find show suggest recommend please is are it of to in on and or something anything product products one option options".split(" "));
+const budgetPhrase = /(?:between|from)\s*(?:₹|rs\.?|inr)?\s*[\d,.]+k?\s*(?:and|to|-)\s*(?:₹|rs\.?|inr)?\s*[\d,.]+k?|(?:under|below|upto|up to|within|less than|around)\s*(?:₹|rs\.?|inr)?\s*[\d,.]+k?|₹\s*[\d,.]+k?/gi;
+
+/** The words naming the product, or "" when the request names none. */
+function productPhrase(query: string): string {
+  const text = query.toLowerCase().replace(budgetPhrase, " ").split(/\bfor\b|\bwith\b|[?.!,]/)[0] ?? "";
+  return text.split(/[^a-z0-9-]+/).filter((word) => word && !filler.has(word)).slice(0, 4).join(" ");
+}
+
 function amount(value: string): number { const v = value.replace(/,/g, "").toLowerCase(); return Math.round(Number.parseFloat(v.endsWith("k") ? v.slice(0, -1) + "000" : v)); }
 
 export class MockLLMProvider implements LLMProvider {
   readonly name = "mock" as const;
   async parseRequirements(query: string): Promise<ParsedRequirements> {
     const text = query.trim(); const lower = text.toLowerCase();
-    const category = categories.find(([pattern]) => pattern.test(text))?.[1] ?? null;
+    const match = categories.map(([pattern, name]) => ({ name, found: pattern.exec(text) })).find((entry) => entry.found);
+    const found = match?.found;
+    // "laptop bag" is a bag, not a laptop.
+    const category = found && !accessoryAfter.test(text.slice(found.index + found[0].length)) ? match.name : null;
+    const phrase = category ? found![0].toLowerCase() : productPhrase(text);
+    const productTerms = phrase ? [phrase] : [];
     const range = text.match(/(?:between|from)\s*₹?\s*([\d,]+(?:\.\d+)?)\s*(?:and|to|-)\s*₹?\s*([\d,]+(?:\.\d+)?)/i);
-    const upper = text.match(/(?:under|below|upto|up to|within)\s*₹?\s*([\d,]+(?:\.\d+)?k?)/i);
+    const upper = text.match(/(?:under|below|upto|up to|within|less than)\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d+)?k?)/i);
     const budget = { min: range?.[1] ? amount(range[1]) : null, max: range?.[2] ? amount(range[2]) : upper?.[1] ? amount(upper[1]) : null, currency: "INR" as const };
     const intendedUses = uses.filter((value) => lower.includes(value));
     const foundPriorities = priorities.filter((value) => lower.includes(value));
     const constraints = [lower.includes("lightweight") || lower.includes("light weight") ? "lightweight" : null, lower.includes("long battery life") || lower.includes("all-day battery") ? "long battery life" : null, lower.includes("wireless") ? "wireless" : null].filter((value): value is string => value !== null);
-    return ParsedRequirementsSchema.parse({ category, budget, intendedUses, priorities: foundPriorities, constraints });
+    const audience = /\bfor (men|women)\b/.exec(lower)?.[0];
+    if (audience) constraints.push(audience);
+    const used = /\b(refurbished|renewed|pre-?owned|second[- ]?hand|used)\b/.exec(lower)?.[0];
+    if (used) constraints.push(used);
+    return ParsedRequirementsSchema.parse({ category, productTerms, budget, intendedUses, priorities: foundPriorities, constraints });
   }
 }

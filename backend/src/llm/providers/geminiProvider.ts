@@ -13,10 +13,11 @@ const defaultFactory: GeminiTransportFactory = (apiKey) => new GoogleGenAI({ api
 const responseSchema = {
   type: "OBJECT", properties: {
     category: { type: "STRING", nullable: true },
+    productTerms: { type: "ARRAY", items: { type: "STRING" } },
     budget: { type: "OBJECT", properties: { min: { type: "NUMBER", nullable: true }, max: { type: "NUMBER", nullable: true }, currency: { type: "STRING", enum: ["INR"] } }, required: ["min", "max", "currency"] },
     intendedUses: { type: "ARRAY", items: { type: "STRING" } }, priorities: { type: "ARRAY", items: { type: "STRING" } }, constraints: { type: "ARRAY", items: { type: "STRING" }
     }
-  }, required: ["category", "budget", "intendedUses", "priorities", "constraints"]
+  }, required: ["category", "productTerms", "budget", "intendedUses", "priorities", "constraints"]
 };
 
 export class GeminiLLMProvider implements LLMProvider {
