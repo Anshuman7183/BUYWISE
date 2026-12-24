@@ -17,14 +17,19 @@ export function applyRequestRules(ranked: RankedProductRecord[], requirements: P
   if (terms?.length === 0 && ranked.length > matching.length) warnings.push("I couldn't tell which product you're looking for, so nothing is recommended. Try naming it.");
   else if (ranked.length > matching.length) warnings.push(count(ranked.length - matching.length, "that didn't match your request were left out."));
 
-  const max = requirements.budget.max;
-  if (max === null) return { records: matching, slightlyOver: [], warnings };
-  const records = matching.filter((record) => record.product.price !== null && record.product.price <= max);
-  const slightlyOver = matching.filter((record) => record.product.price !== null && record.product.price > max && record.product.price <= max * (1 + SLIGHTLY_OVER_RATIO) + 1e-6);
-  const unpriced = matching.filter((record) => record.product.price === null).length;
-  const farOver = matching.length - records.length - slightlyOver.length - unpriced;
-  if (farOver > 0) warnings.push(count(farOver, "far above your budget were left out."));
+  const { min, max } = requirements.budget;
+  if (max === null && min === null) return { records: matching, slightlyOver: [], warnings };
+  const priced = matching.filter((record) => record.product.price !== null);
+  const enough = priced.filter((record) => min === null || record.product.price! >= min);
+  const below = priced.length - enough.length;
+  if (below > 0) warnings.push(count(below, `below your minimum of ${rupees(min!)} were left out.`));
+  const unpriced = matching.length - priced.length;
   if (unpriced > 0) warnings.push(count(unpriced, "with no listed price were left out, because the budget couldn't be checked."));
+  if (max === null) return { records: enough, slightlyOver: [], warnings };
+  const records = enough.filter((record) => record.product.price! <= max);
+  const slightlyOver = enough.filter((record) => record.product.price! > max && record.product.price! <= max * (1 + SLIGHTLY_OVER_RATIO) + 1e-6);
+  const farOver = enough.length - records.length - slightlyOver.length;
+  if (farOver > 0) warnings.push(count(farOver, "far above your budget were left out."));
   if (matching.length > 0 && records.length === 0) warnings.push(`Nothing matching your request was found within ${rupees(max)}.`);
   return { records, slightlyOver, warnings };
 }

@@ -12,8 +12,8 @@ const ask = async (query: string) => (await request(app).post("/api/recommendati
 
 const candidate = (title: string, price: number | null): ProductCandidate => ({ sourceId: title, title, merchant: "Shop", price, originalPrice: null, currency: "INR", rating: 4, reviewCount: 10, merchantUrl: null, productPageUrl: `https://example.com/${encodeURIComponent(title)}`, imageUrl: null, delivery: null, snippet: null });
 const liveSource = (products: ProductCandidate[]): ProductSource => ({ name: "shopify_catalog", search: async () => ({ source: "shopify_catalog", status: "success", products, warnings: [], durationMs: 1 }) });
-const run = (products: ProductCandidate[], productTerms: string[], max: number | null = null) =>
-  new ProductPipelineService({ orchestrator: new ProductSourceOrchestrator([liveSource(products)]) }).process({ query: productTerms[0] ?? "something", requirements: { category: null, productTerms, budget: { min: null, max, currency: "INR" }, intendedUses: [], priorities: [], constraints: [] } });
+const run = (products: ProductCandidate[], productTerms: string[], max: number | null = null, min: number | null = null) =>
+  new ProductPipelineService({ orchestrator: new ProductSourceOrchestrator([liveSource(products)]) }).process({ query: productTerms[0] ?? "something", requirements: { category: null, productTerms, budget: { min, max, currency: "INR" }, intendedUses: [], priorities: [], constraints: [] } });
 
 describe("unknown category", () => {
   it.each(["Which mixer grinder should I buy under 3000", "Suggest something nice", "laptop bag under 2000"])("returns no products instead of laptops: %s", async (query) => {
@@ -36,6 +36,17 @@ describe("budget is a limit", () => {
     expect(result.slightlyOverRecords!.map((r) => r.product.title)).toEqual(["Power Bank B"]);
     expect(result.warnings.join(" ")).toMatch(/above your budget/i);
     expect(result.warnings.join(" ")).toMatch(/no listed price/i);
+  });
+});
+
+describe("minimum budget is a limit", () => {
+  it("leaves out cheaper products and says how many", async () => {
+    const result = await run([candidate("Power Bank A", 400), candidate("Power Bank B", 499), candidate("Power Bank C", 500), candidate("Power Bank D", 900)], ["power bank"], 1000, 500);
+    expect(result.records.map((r) => r.product.title).sort()).toEqual(["Power Bank C", "Power Bank D"]);
+    expect(result.warnings.join(" ")).toMatch(/2 results below your minimum of ₹500 were left out/);
+  });
+  it.each(["earbuds above 1500", "earbuds over Rs 1.5k", "earbuds at least ₹1,500", "earbuds between 1500 and 3000"])("is read from: %s", async (query) => {
+    expect((await new MockLLMProvider().parseRequirements(query)).budget.min).toBe(1500);
   });
 });
 
