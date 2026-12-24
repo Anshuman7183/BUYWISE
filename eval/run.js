@@ -1,5 +1,5 @@
 // Scores BUYWISE on eval/questions.csv. Build first: npm run build.
-// Usage: node eval/run.js [how many]. Saves scores only, never catalog data.
+// Usage: node eval/run.js [how many], or node eval/run.js 20 new for the second set. Saves scores only, never catalog data.
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -10,7 +10,8 @@ const { ProductPipelineService } = require(dist + "productPipeline");
 const { createConfiguredProductSources, ProductSourceOrchestrator } = require(dist + "productSources");
 const { MockLLMProvider } = require(dist + "llm/providers/mockProvider");
 
-const rows = fs.readFileSync(path.join(__dirname, "questions.csv"), "utf8").trim().split(/\r?\n/).slice(1).map((line) => {
+const suffix = process.argv[3] === "new" ? "-new" : "";
+const rows = fs.readFileSync(path.join(__dirname, `questions${suffix}.csv`), "utf8").trim().split(/\r?\n/).slice(1).map((line) => {
   const [, id, question, words, min, max, checked] = /^(\d+),"?(.*?)"?,([^,]*),([^,]*),([^,]*),([^,]*)$/.exec(line);
   return { id: Number(id), question, words: words === "NONE" ? null : words.split("|"), min: min ? Number(min) : null, max: max ? Number(max) : null, checked: Boolean(checked.trim()) };
 });
@@ -77,7 +78,7 @@ const percent = (good, total) => (total ? `${((good / total) * 100).toFixed(1)}%
     `| Gave an answer when it could | ${percent(...score.answered)} |`,
     "", "## Failures", "", ...(failures.length ? failures : ["None."]), ""
   ].join("\n");
-  const file = path.join(__dirname, selected.length === rows.length ? "RESULTS.md" : "sample-results.local.md");
+  const file = path.join(__dirname, selected.length === rows.length ? `RESULTS${suffix}.md` : "sample-results.local.md");
   fs.writeFileSync(file, report);
   console.log("\n" + report);
 })();

@@ -1,5 +1,6 @@
 import type { ParsedRequirements } from "@buywise/contracts";
 import type { RankedProductRecord } from "../productRanking";
+import { tooLowBudgetWarning } from "./declineRules";
 import { isUsedGoods, matchesAudience, matchesProduct, wantsUsedGoods } from "./productMatch";
 
 /** How far over the maximum a product may be and still be shown, separately. */
@@ -10,6 +11,8 @@ const count = (value: number, text: string): string => `${value} ${value === 1 ?
 
 export function applyRequestRules(ranked: RankedProductRecord[], requirements: ParsedRequirements): { records: RankedProductRecord[]; slightlyOver: RankedProductRecord[]; warnings: string[] } {
   const warnings: string[] = [];
+  const tooLow = tooLowBudgetWarning(requirements);
+  if (tooLow) return { records: [], slightlyOver: [], warnings: [tooLow] };
   const terms = requirements.productTerms;
   // Demo products are already chosen by exact category, so title matching is for real sources.
   const matching = ranked.filter((record) => record.product.source === "mock" || terms === undefined || (matchesProduct(record.product.title, terms)

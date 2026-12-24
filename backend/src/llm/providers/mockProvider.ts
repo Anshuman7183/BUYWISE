@@ -9,6 +9,15 @@ const filler = new Set("which what whats best good great top nice cheap budget n
 const minimumPhrase = /(?:above|over|at least|more than|minimum|min)\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d+)?k?)\b(?!\s*(?:gb|tb|hz|mah|w\b|inch|star|hour))/i;
 const budgetPhrase = /(?:between|from)\s*(?:₹|rs\.?|inr)?\s*[\d,.]+k?\s*(?:and|to|-)\s*(?:₹|rs\.?|inr)?\s*[\d,.]+k?|(?:under|below|upto|up to|within|less than|around|above|over|at least|more than|minimum)\s*(?:₹|rs\.?|inr)?\s*[\d,.]+k?|₹\s*[\d,.]+k?/gi;
 
+// Chat, services and account actions that the local parser must not treat as a product.
+const notShopping = [
+  /^(hi|hello|hey|thanks|thank you|good (morning|afternoon|evening|night))\b/,
+  /^(i am|i'm|tell me|help me|can you|how (do|to|can)|who|what is|what did|is this|call)\b/,
+  /^(book|order|cancel|track|renew|recharge|transfer|apply|pay) (a|an|my|for|money)\b/,
+  /\b(find me a (plumber|electrician|carpenter|doctor|job)|need a job)\b/,
+  /^(suggest|recommend|give me)? ?(a |some )?gifts?( ideas?)?$/
+];
+
 /** The words naming the product, or "" when the request names none. */
 function productPhrase(query: string): string {
   const text = query.toLowerCase().replace(budgetPhrase, " ").split(/\bfor\b|\bwith\b|[?.!,]/)[0] ?? "";
@@ -25,7 +34,8 @@ export class MockLLMProvider implements LLMProvider {
     const found = match?.found;
     // "laptop bag" is a bag, not a laptop.
     const category = found && !accessoryAfter.test(text.slice(found.index + found[0].length)) ? match.name : null;
-    const phrase = category ? found![0].toLowerCase() : productPhrase(text);
+    const chat = notShopping.some((pattern) => pattern.test(lower));
+    const phrase = chat ? "" : category ? found![0].toLowerCase() : productPhrase(text);
     const productTerms = phrase ? [phrase] : [];
     const range = text.match(/(?:between|from)\s*₹?\s*([\d,]+(?:\.\d+)?)\s*(?:and|to|-)\s*₹?\s*([\d,]+(?:\.\d+)?)/i);
     const upper = text.match(/(?:under|below|upto|up to|within|less than)\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d+)?k?)/i);
