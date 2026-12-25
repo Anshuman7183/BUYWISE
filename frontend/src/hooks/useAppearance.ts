@@ -28,15 +28,16 @@ export function applyInitialAppearance(): void {
 
 export function useAppearance() {
   const [mode, setMode] = useState<AppearanceMode>(() => readAppearancePreference());
+  const [prefersDark, setPrefersDark] = useState(() => window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-color-scheme: dark)");
-    const update = () => applyAppearance(mode, query.matches);
-    update();
+    const update = () => { applyAppearance(mode, query.matches); setPrefersDark(query.matches); };
+    applyAppearance(mode, query.matches);
     localStorage.setItem(APPEARANCE_STORAGE_KEY, mode);
     if (mode === "system") query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, [mode]);
 
-  return { mode, setMode } as const;
+  return { mode, resolved: resolvedAppearance(mode, prefersDark), setMode } as const;
 }

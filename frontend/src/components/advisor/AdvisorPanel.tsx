@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import type { AdvisorResponse, ComparisonResponse, Product, RecommendationResponse } from "@buywise/contracts";
-import { AdvisorRequestSchema } from "@buywise/contracts";
+import { ADVISOR_MAX_PRODUCTS, AdvisorRequestSchema } from "@buywise/contracts";
 import { useAdvisor } from "../../hooks/useAdvisor";
 import { AdvisorAction } from "./AdvisorAction";
 import { AdvisorComposer } from "./AdvisorComposer";
@@ -41,12 +41,15 @@ export function AdvisorPanel({ response, selectedProducts, comparison, onSearch,
     if (!trimmed || advisor.isPending) return;
     const resetForRequest = resetSessionOnNextRequest;
     const token = ++localSequence.current;
+    // Everything on the page, so "which is cheapest" can't miss one. A selected near miss isn't in the ranked list.
+    const products = [...new Map([...response.products.slice(0, ADVISOR_MAX_PRODUCTS - 4), ...selectedProducts].map((product) => [product.id, product])).values()];
+    const sent = new Set(products.map((product) => product.id));
     const request = {
       originalQuery: response.query,
       requirements: response.requirements,
-      products: response.products.slice(0, 5),
+      products,
       selectedProductIds: selectedProducts.map((product) => product.id).slice(0, 4),
-      recommendationExplanation: response.explanation,
+      recommendationExplanation: response.explanation && { ...response.explanation, products: response.explanation.products.filter((item) => sent.has(item.productId)) },
       comparison,
       history: messages.slice(-6).map(({ role, content }) => ({ role, content })),
       message: trimmed,
@@ -71,16 +74,16 @@ export function AdvisorPanel({ response, selectedProducts, comparison, onSearch,
   const error = advisor.error;
   const showReset = messages.length > 0 || Boolean(activeSessionId);
 
-  return <section aria-labelledby="advisor-heading" className="bw-advisor glass-standard mt-8">
+  return <section aria-labelledby="advisor-heading" className="bw-advisor mt-8">
     <div className="flex flex-wrap items-start justify-between gap-3">
-      <div><p className="bw-eyebrow">Grounded follow-up</p><h2 id="advisor-heading" className="bw-section-title mt-1 text-2xl">Ask about these recommendations</h2></div>
-      <div className="flex max-w-sm flex-wrap items-start justify-end gap-3"><p className="bw-muted text-sm leading-6">Answers use only the products and facts in this search.</p>{showReset && <button type="button" onClick={resetAdvisor} className="bw-btn bw-btn-secondary glass-control glass-control-secondary text-xs">Start new conversation</button>}</div>
+      <div><h2 id="advisor-heading" className="bw-section-title mt-1 text-2xl">Ask about these recommendations</h2></div>
+      <div className="flex max-w-sm flex-wrap items-start justify-end gap-3"><p className="bw-muted text-sm leading-6">Answers use only the products and facts in this search.</p>{showReset && <button type="button" onClick={resetAdvisor} className="bw-btn bw-btn-secondary text-xs">Start new conversation</button>}</div>
     </div>
-    {messages.length === 0 && !advisorResponse && <div className="mt-5 flex flex-wrap gap-2" aria-label="Suggested advisor questions">{starterQuestions.map((question) => <button key={question} type="button" onClick={() => { setDraft(question); void submit(question); }} className="bw-chip glass-control glass-control-chip">{question}</button>)}</div>}
+    {messages.length === 0 && !advisorResponse && <div className="mt-5 flex flex-wrap gap-2" aria-label="Suggested advisor questions">{starterQuestions.filter((question) => !/rating/.test(question) || response.products.some((product) => product.rating !== null)).map((question) => <button key={question} type="button" onClick={() => { setDraft(question); void submit(question); }} className="bw-chip">{question}</button>)}</div>}
     <div className="mt-5"><AdvisorMessageList messages={messages} products={response.products} /></div>
     {advisorResponse?.warning && <p role="status" className="bw-notice bw-notice-warning mt-4">{advisorResponse.warning}</p>}
     {error && error.kind !== "aborted" && <p role="alert" className="bw-notice bw-notice-error mt-4">{error.message} <button type="button" onClick={() => void submit()} className="ml-2 font-semibold underline">Try again</button></p>}
-    {advisor.isPending && <p role="status" className="bw-notice bw-notice-info mt-4">Thinking about the supplied facts…</p>}
+    {advisor.isPending && <p role="status" className="bw-notice bw-notice-info mt-4">Writing an answer…</p>}
     {advisorResponse?.reply && <AdvisorAction reply={advisorResponse.reply} selectedCount={selectedProducts.length} onSearch={(query) => { advisor.cancel(); localSequence.current += 1; setMessages([]); setAdvisorResponse(null); setActiveSessionId(null); setResetSessionOnNextRequest(false); onSearch(query); }} onCompare={onCompare} />}
     <AdvisorComposer value={draft} onChange={setDraft} onSubmit={() => void submit()} onCancel={advisor.cancel} isLoading={advisor.isPending} />
   </section>;

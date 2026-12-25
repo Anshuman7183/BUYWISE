@@ -40,7 +40,6 @@ describe("ProductCard", () => {
     render(<ProductCard product={product} selected={false} compareDisabled={false} onCompare={() => undefined} />);
     const add = screen.getByRole("button", { name: "Add Product with missing facts to wishlist" });
     expect(add.getAttribute("aria-pressed")).toBe("false");
-    expect(add.className).toContain("glass-control");
     fireEvent.click(add);
     expect(screen.getByRole("button", { name: "Remove Product with missing facts from wishlist" }).getAttribute("aria-pressed")).toBe("true");
   });

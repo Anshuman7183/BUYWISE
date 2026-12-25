@@ -1,32 +1,19 @@
-import { ShoppingBag, Sparkles } from "lucide-react";
-import { ThemeSelector } from "./ThemeSelector";
+import { ArrowUpRight } from "lucide-react";
+import { REPOSITORY } from "../../config/links";
+import { ThemeToggle } from "./ThemeToggle";
 
-interface HeaderProps {
-  dataMode: "mock" | "api";
-}
-
-export function Header({ dataMode }: HeaderProps) {
-  return (
-    <header className="bw-header" aria-label="BUYWISE navigation">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
-          <div className="bw-brand-mark">
-            <ShoppingBag size={19} aria-hidden="true" />
-          </div>
-          <div>
-            <p className="bw-text text-lg font-semibold tracking-tight">BUYWISE</p>
-            <p className="bw-muted hidden text-xs sm:block">Clearer product decisions</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 sm:gap-3">
-          <span className="bw-status-pill hidden sm:inline-flex">
-            <Sparkles size={13} className="bw-accent" aria-hidden="true" />
-            {dataMode === "mock" ? "Local demo" : "Connected mode"}
-          </span>
-          <ThemeSelector />
-        </div>
+export function Header({ onHome, demo }: { onHome: () => void; demo: boolean }) {
+  return <header className="bw-header" aria-label="BUYWISE navigation">
+    <div className="bw-header-inner">
+      <button type="button" className="bw-brand" onClick={onHome} aria-label="BUYWISE home">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--bw-accent)" /><path d="M9 16.5l5 5L23.5 11" fill="none" stroke="var(--bw-on-accent)" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        BUYWISE
+      </button>
+      {demo && <span className="bw-tag">Demo</span>}
+      <div className="ml-auto flex items-center gap-1">
+        <a className="bw-text-link" href={REPOSITORY} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <ThemeToggle />
       </div>
-    </header>
-  );
+    </div>
+  </header>;
 }
