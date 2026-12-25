@@ -8,7 +8,8 @@ const crypto = require("node:crypto");
 const args = process.argv.slice(2);
 const set = args.find((arg) => !arg.startsWith("--")) ?? "main";
 const useGemini = args.includes("--gemini");
-const limit = Number(args.find((arg) => arg.startsWith("--limit="))?.slice(8) ?? Infinity);
+const ids = args.find((arg) => arg.startsWith("--ids="))?.slice(6).split(",").map(Number); // a few questions only
+const limit = ids ? ids.length : Number(args.find((arg) => arg.startsWith("--limit="))?.slice(8) ?? Infinity);
 const suffix = set === "main" ? "" : `-${set}`;
 const model = "gemini-3.5-flash-lite";
 const GEMINI_GAP_MS = 5000;
@@ -25,7 +26,7 @@ const { buildRequirementPrompt } = require(dist + "llm/requirementPrompt");
 const rows = fs.readFileSync(path.join(__dirname, `questions${suffix}.csv`), "utf8").trim().split(/\r?\n/).slice(1).map((line) => {
   const [, id, question, words, min, max, checked] = /^(\d+),"?(.*?)"?,([^,]*),([^,]*),([^,]*),([^,]*)$/.exec(line);
   return { id: Number(id), question, words: words === "NONE" ? null : words.split("|"), min: min ? Number(min) : null, max: max ? Number(max) : null, checked: Boolean(checked.trim()) };
-}).slice(0, limit);
+}).filter((row) => !ids || ids.includes(row.id)).slice(0, limit);
 
 const percent = (good, total) => (total ? `${((good / total) * 100).toFixed(1)}% (${good}/${total})` : "not measured");
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));

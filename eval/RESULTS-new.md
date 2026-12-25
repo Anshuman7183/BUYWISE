@@ -10,10 +10,10 @@ Gemini (gemini-3.5-flash-lite) answered 20 of 20. 0 fell back to the rules and a
 | Read the budget correctly | 100.0% (8/8) | 100.0% (8/8) |
 | Read the product correctly | 100.0% (8/8) | 100.0% (8/8) |
 | Declined when it should | 100.0% (12/12) | 100.0% (12/12) |
-| Gave an answer when it could | 87.5% (7/8) | 100.0% (8/8) |
-| Right kind of product (title check) | 100.0% (82/82) | 98.0% (99/101) |
-| Inside the expected budget | 100.0% (82/82) | 100.0% (101/101) |
-| Price and link unchanged from the source | 100.0% (82/82) | 100.0% (101/101) |
+| Gave an answer when it could | 87.5% (7/8) | 87.5% (7/8) |
+| Right kind of product (title check) | 100.0% (84/84) | 100.0% (79/79) |
+| Inside the expected budget | 100.0% (84/84) | 100.0% (79/79) |
+| Price and link unchanged from the source | 100.0% (84/84) | 100.0% (79/79) |
 
 ## Failures: Word rules
 
@@ -21,4 +21,4 @@ Gemini (gemini-3.5-flash-lite) answered 20 of 20. 0 fell back to the rules and a
 
 ## Failures: Gemini
 
-- 120. "order tracking diary under 500": 2 wrong kind
+- 120. "order tracking diary under 500": no answer
