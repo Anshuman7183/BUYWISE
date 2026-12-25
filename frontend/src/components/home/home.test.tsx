@@ -14,10 +14,10 @@ describe("homepage decision preview", () => {
     render(<HeroDecisionPreview />);
     expect(screen.getByRole("region", { name: "Example BUYWISE decision preview" })).toBeTruthy();
     expect(screen.getAllByRole("article")).toHaveLength(3);
-    expect(screen.getByRole("button", { name: /Save Lenovo LOQ/i }).getAttribute("aria-pressed")).toBe("false");
-    expect(screen.getByRole("button", { name: /Select Lenovo LOQ.*example comparison/i }).getAttribute("aria-pressed")).toBe("false");
-    fireEvent.click(screen.getByRole("button", { name: /Save Lenovo LOQ/i }));
-    expect(screen.getByRole("button", { name: /Remove Lenovo LOQ/i }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: /Save Zentro Game 16/i }).getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getByRole("button", { name: /Select Zentro Game 16.*example comparison/i }).getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(screen.getByRole("button", { name: /Save Zentro Game 16/i }));
+    expect(screen.getByRole("button", { name: /Remove Zentro Game 16/i }).getAttribute("aria-pressed")).toBe("true");
   });
 
   it("switches preview modes with selected semantics", () => {

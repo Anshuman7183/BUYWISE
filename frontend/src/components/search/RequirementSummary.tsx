@@ -15,7 +15,9 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 /** Shows what was understood from the request, and what read it. This is the live AI part. */
 export function RequirementSummary({ requirements, reader }: { requirements: ParsedRequirements; reader?: RecommendationResponse["reader"] }) {
-  const mustHaves = [...new Set([...requirements.constraints, ...requirements.intendedUses, ...requirements.priorities])];
+  // The budget has its own column, and uses nobody typed are left out.
+  const mustHaves = [...new Set([...requirements.constraints, ...requirements.priorities])]
+    .filter((value) => !/\b(under|below|above|within|upto|up to|max|min|budget|inr|rs)\b|₹/i.test(value));
   return <section aria-labelledby="requirements-heading" className="bw-overview glass-standard mt-8">
     <h2 id="requirements-heading" className="bw-section-title text-lg">How I read your request</h2>
     <dl className="mt-4 grid gap-4 sm:grid-cols-4">

@@ -23,6 +23,11 @@ describe("demo page", () => {
     expect(screen.getByText("kettle")).toBeTruthy();
     expect(screen.getByText(label)).toBeTruthy();
   });
+  it("keeps the budget and guessed uses out of must-haves", () => {
+    render(<RequirementSummary requirements={{ ...response.requirements, constraints: ["for mother", "under 5000 INR"], priorities: [], intendedUses: ["kitchen cooking"] }} />);
+    expect(screen.getByText("for mother")).toBeTruthy();
+    expect(screen.queryByText(/under 5000|kitchen cooking/)).toBeNull();
+  });
   it("labels a sample card and gives it no buy link", () => {
     render(<ProductCard product={{ ...response.products[0]!, source: "mock" }} selected={false} compareDisabled={false} onCompare={() => {}} />);
     expect(screen.getByText("Demo data")).toBeTruthy();
