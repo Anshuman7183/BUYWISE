@@ -10,7 +10,8 @@
     "notebook computer"
    ],
    "exact": [
-    "notebook"
+    "notebook",
+    "macbook"
    ],
    "products": [
     {
@@ -157,7 +158,9 @@
     "smart phone",
     "android phone"
    ],
-   "exact": [],
+   "exact": [
+    "iphone"
+   ],
    "products": [
     {
      "id": "phone-1",

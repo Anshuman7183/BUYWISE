@@ -7,6 +7,7 @@ export interface CanonicalRecommendationResult {
   products: Product[];
   rankedProductRecords: RankedProductRecord[];
   slightlyOverBudget: Product[];
+  closeMatches?: Product[];
   sources: RecommendationSource[];
   warnings: string[];
   status: "success" | "partial" | "failed";
@@ -17,7 +18,7 @@ export interface CanonicalRecommendationResult {
 }
 
 export interface CanonicalGraphExecutor {
-  invoke(input: { query: string; requirements: ParsedRequirements }, options?: { signal?: AbortSignal }): Promise<{ slightlyOverBudget?: Product[] | undefined; products?: Product[] | undefined; rankedProductRecords?: RankedProductRecord[] | undefined; sources?: RecommendationSource[] | undefined; warnings?: string[] | undefined; productPipelineStatus?: "success" | "partial" | "failed" | undefined; recommendationExplanation?: RecommendationExplanation | null | undefined; explanationProvider?: string | undefined; explanationFallbackUsed?: boolean | undefined; explanationDurationMs?: number | undefined }>;
+  invoke(input: { query: string; requirements: ParsedRequirements }, options?: { signal?: AbortSignal }): Promise<{ closeMatches?: Product[] | undefined; slightlyOverBudget?: Product[] | undefined; products?: Product[] | undefined; rankedProductRecords?: RankedProductRecord[] | undefined; sources?: RecommendationSource[] | undefined; warnings?: string[] | undefined; productPipelineStatus?: "success" | "partial" | "failed" | undefined; recommendationExplanation?: RecommendationExplanation | null | undefined; explanationProvider?: string | undefined; explanationFallbackUsed?: boolean | undefined; explanationDurationMs?: number | undefined }>;
 }
 
 export async function executeCanonicalRecommendation(query: string, requirements: ParsedRequirements, pipelineGraph: CanonicalGraphExecutor = canonicalGraph, options?: { signal?: AbortSignal }): Promise<CanonicalRecommendationResult> {
@@ -26,6 +27,7 @@ export async function executeCanonicalRecommendation(query: string, requirements
     products: Array.isArray(result.products) ? result.products : [],
     rankedProductRecords: Array.isArray(result.rankedProductRecords) ? result.rankedProductRecords : [],
     slightlyOverBudget: Array.isArray(result.slightlyOverBudget) ? result.slightlyOverBudget : [],
+    closeMatches: Array.isArray(result.closeMatches) ? result.closeMatches : [],
     sources: Array.isArray(result.sources) ? result.sources : [],
     warnings: Array.isArray(result.warnings) ? result.warnings : [],
     status: result.productPipelineStatus ?? "failed",

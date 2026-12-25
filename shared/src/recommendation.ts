@@ -38,6 +38,8 @@ export const RecommendationResponseSchema = z.object({
   products: z.array(ProductSchema),
   /** Up to 10% above the maximum budget. Never mixed into `products`. */
   slightlyOverBudget: z.array(ProductSchema).optional(),
+  /** Products in budget that miss a stated requirement. Never mixed into `products`. */
+  closeMatches: z.array(ProductSchema).optional(),
   summary: NullableString,
   /** What turned the request into requirements. */
   reader: z.enum(["gemini", "rules"]).optional(),

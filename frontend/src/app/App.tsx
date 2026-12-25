@@ -40,6 +40,7 @@ export default function App() {
   const selectedIds = useMemo(() => new Set(visibleComparison.map((product) => product.id)), [visibleComparison]);
 
   const slightlyOver = recommendation.data?.slightlyOverBudget ?? [];
+  const closeMatches = recommendation.data?.closeMatches ?? [];
 
   function submitQuery(query: string) { comparisonRequest.cancel(); setComparison([]); setSubmittedQuery(query.trim()); }
   function toggleComparison(product: Product) { comparisonRequest.cancel(); setComparison((current) => toggleComparisonSelection(current, product)); }
@@ -59,7 +60,8 @@ export default function App() {
         <div className="mt-10">
           <ResultsHeader response={recommendation.data} />
           <ResultsWarning warnings={recommendation.data.warnings} />
-          {recommendation.data.products.length > 0 ? <RecommendationGrid products={recommendation.data.products} explanations={new Map((recommendation.data.explanation?.products ?? []).map((item) => [item.productId, item]))} selectedIds={selectedIds} onCompare={toggleComparison} /> : recommendation.data.demoExamples ? <NotCovered examples={recommendation.data.demoExamples} onSelect={submitQuery} /> : <EmptyResults message={emptyMessage(recommendation.data.sources, slightlyOver.length > 0)} />}
+          {recommendation.data.products.length > 0 ? <RecommendationGrid products={recommendation.data.products} explanations={new Map((recommendation.data.explanation?.products ?? []).map((item) => [item.productId, item]))} selectedIds={selectedIds} onCompare={toggleComparison} /> : recommendation.data.demoExamples ? <NotCovered examples={recommendation.data.demoExamples} onSelect={submitQuery} /> : <EmptyResults message={emptyMessage(recommendation.data.sources, slightlyOver.length > 0, closeMatches.length > 0)} />}
+          {closeMatches.length > 0 && <section aria-labelledby="close-heading" className="mt-10"><h3 id="close-heading" className="bw-section-title text-xl">Close, but doesn’t match</h3><p className="bw-muted mb-4 mt-1 text-sm">Within your budget, but each misses something you asked for.</p><RecommendationGrid products={closeMatches} explanations={new Map()} selectedIds={selectedIds} onCompare={toggleComparison} /></section>}
           {slightlyOver.length > 0 && <section aria-labelledby="over-budget-heading" className="mt-10"><h3 id="over-budget-heading" className="bw-section-title text-xl">A little over your budget</h3><p className="bw-muted mb-4 mt-1 text-sm">Up to 10% more than your maximum. Not part of the recommendations above.</p><RecommendationGrid products={slightlyOver} explanations={new Map()} selectedIds={selectedIds} onCompare={toggleComparison} /></section>}
           {comparisonRequest.isError && comparisonRequest.error.kind !== "aborted" && <div role="alert" className="bw-notice bw-notice-error mt-6">{comparisonRequest.error.message} <button type="button" onClick={compareSelected} className="ml-2 font-semibold underline">Try comparison again</button></div>}
           {comparisonRequest.isPending && <p className="bw-notice bw-notice-info mt-6" role="status">Preparing your comparison…</p>}

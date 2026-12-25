@@ -42,23 +42,24 @@ export class ProductPipelineService {
     const sourceSummaryWarnings = sourceResult.sources.flatMap((source) => source.warnings);
     let ranked;
     try {
-      ranked = this.dependencies.rank(deduplicated.records, request.requirements);
+      ranked = this.dependencies.rank(deduplicated.records, request.requirements, request.query);
     } catch {
       return { status: "failed", records: [], slightlyOverRecords: [], sources: sourceResult.sources.map(toRecommendationSourceMetadata), warnings: [...new Set([...sourceResult.warnings, ...normalizationWarnings, ...deduplicated.warnings, "Deterministic product ranking failed."])], metrics: { candidateCount, normalizedCount, rejectedCount, duplicateCount: deduplicated.duplicateCount, rankedCount: 0, finalCount: 0, durationMs: Date.now() - started } };
     }
     if (options.signal?.aborted) throw new ProductOrchestrationError("PRODUCT_SOURCE_CANCELLED", "Product pipeline was cancelled.");
     const allowed = applyRequestRules(ranked.records, request.requirements);
-    const warnings = [...allowed.warnings, ...sourceResult.warnings, ...sourceSummaryWarnings, ...normalizationWarnings, ...deduplicated.warnings, ...ranked.warnings];
+    const warnings = [...allowed.warnings, ...(ranked.notes ?? []), ...sourceResult.warnings, ...sourceSummaryWarnings, ...normalizationWarnings, ...deduplicated.warnings, ...ranked.warnings];
     const number = (list: typeof allowed.records) => list.slice(0, finalLimit).map((record, index) => ({ ...record, ranking: { ...record.ranking, position: index + 1 } }));
     const records = number(allowed.records);
     const slightlyOverRecords = number(allowed.slightlyOver);
+    const closeRecords = number(allowed.close).slice(0, 6);
     const sources = sourceResult.sources.map(toRecommendationSourceMetadata);
     const hasSourceFailure = sourceResult.sources.some((source) => source.status === "failed" || source.status === "partial");
     const allFailed = sourceResult.sources.length > 0 && sourceResult.sources.every((source) => source.status === "failed");
     const materialRankingWarnings = ranked.warnings.filter((warning) => !warning.includes("generic scoring was used"));
     const incomplete = hasSourceFailure || rejectedCount > 0 || deduplicated.warnings.length > 0 || materialRankingWarnings.length > 0;
     const status = allFailed || (records.length === 0 && normalized.length === 0 && sourceResult.status === "failed") ? "failed" : incomplete && records.length > 0 ? "partial" : "success";
-    return { status, records, slightlyOverRecords, sources, warnings: [...new Set(warnings)], metrics: { candidateCount, normalizedCount, rejectedCount, duplicateCount: deduplicated.duplicateCount, rankedCount: ranked.records.length, finalCount: records.length, durationMs: Date.now() - started } };
+    return { status, records, slightlyOverRecords, closeRecords, sources, warnings: [...new Set(warnings)], metrics: { candidateCount, normalizedCount, rejectedCount, duplicateCount: deduplicated.duplicateCount, rankedCount: ranked.records.length, finalCount: records.length, durationMs: Date.now() - started } };
   }
 }
 

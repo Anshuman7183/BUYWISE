@@ -24,6 +24,9 @@ export const ProductState =
 
       Annotation<Product[] | undefined>(),
 
+    closeMatches:
+      Annotation<Product[] | undefined>(),
+
     products:
 
       Annotation<Product[] | undefined>(),

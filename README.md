@@ -75,10 +75,11 @@ On Windows the browser test runner can hang after it finishes; press Ctrl+C once
 
 ## Limits
 
-- Brand, size and features are not strictly enforced: "1.5 ton AC" also lists smaller sizes.
+- In the demo, clear requirements (1.5 ton, 16 GB RAM, front load) are limits. Live catalog results have
+  no comparable specs, so there brand, size and features are not strictly enforced.
 - A very specific product name can find nothing in the live catalog.
 - "Too low a budget" relies on Gemini's rough estimate, which can be wrong.
-- Detailed scoring and the buying guide cover laptops only.
+- The demo ranks on the specs you ask about. Live results and the buying guide are detailed for laptops only.
 - Laptop listings from the catalog can be poor, including used machines.
 - The backup word rules handle plain English best. They miss most Hinglish and Hindi phrasing.
 - The minimum sensible budgets (for example ₹8,000 for a laptop) are rules of thumb for a few products.

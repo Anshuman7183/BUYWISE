@@ -84,6 +84,7 @@ export function createRecommendationsRouter(parser: RequirementParsingService = 
       requirements: parsedRequirements.requirements,
       products: result.products,
       slightlyOverBudget: result.slightlyOverBudget,
+      closeMatches: result.closeMatches,
       summary: null,
       reader: parsedRequirements.provider === "gemini" ? "gemini" : "rules",
       ...(notCovered ? { demoExamples } : {}),

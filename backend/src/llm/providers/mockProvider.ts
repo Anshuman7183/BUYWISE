@@ -41,7 +41,7 @@ const isShopping = (text: string, hasBudget: boolean): boolean => !notShopping.s
 /** The words naming the product, or "" when the request names none. */
 function productPhrase(query: string): string {
   const text = readAmounts(query.toLowerCase()).rest.split(/\bfor\b|\bwith\b|[?!,]|\.(?!\d)/)[0] ?? "";
-  return text.split(/[^a-z0-9-]+/).filter((word) => word && !filler.has(word)).slice(0, 4).join(" ");
+  return text.split(/[^a-z0-9.-]+|\.(?!\d)/).filter((word) => word && !filler.has(word)).slice(0, 4).join(" ");
 }
 
 

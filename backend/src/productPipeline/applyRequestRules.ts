@@ -9,7 +9,7 @@ export const SLIGHTLY_OVER_RATIO = 0.1;
 const rupees = (value: number): string => `₹${value.toLocaleString("en-IN")}`;
 const count = (value: number, text: string): string => `${value} ${value === 1 ? "result" : "results"} ${text}`;
 
-export function applyRequestRules(ranked: RankedProductRecord[], requirements: ParsedRequirements): { records: RankedProductRecord[]; slightlyOver: RankedProductRecord[]; warnings: string[] } {
+function applyBudgetRules(ranked: RankedProductRecord[], requirements: ParsedRequirements): { records: RankedProductRecord[]; slightlyOver: RankedProductRecord[]; warnings: string[] } {
   const warnings: string[] = [];
   const tooLow = tooLowBudgetWarning(requirements);
   if (tooLow) return { records: [], slightlyOver: [], warnings: [tooLow] };
@@ -35,4 +35,17 @@ export function applyRequestRules(ranked: RankedProductRecord[], requirements: P
   if (farOver > 0) warnings.push(count(farOver, "far above your budget were left out."));
   if (matching.length > 0 && records.length === 0) warnings.push(`Nothing matching your request was found within ${rupees(max)}.`);
   return { records, slightlyOver, warnings };
+}
+
+/** Products that miss a hard requirement are kept apart, within the budget. */
+export function applyRequestRules(ranked: RankedProductRecord[], requirements: ParsedRequirements): ReturnType<typeof applyBudgetRules> & { close: RankedProductRecord[] } {
+  const misses = (record: RankedProductRecord) => Boolean(record.ranking.unmet?.length);
+  const result = applyBudgetRules(ranked.filter((record) => !misses(record)), requirements);
+  const { min, max } = requirements.budget;
+  const close = tooLowBudgetWarning(requirements) ? [] : ranked.filter((record) => misses(record)
+    && (max === null || record.product.price! <= max) && (min === null || record.product.price! >= min));
+  // "Nothing found" is wrong when close matches are about to be listed.
+  if (close.length && !result.records.length) result.warnings = result.warnings.filter((warning) => !warning.startsWith("Nothing matching"));
+  if (close.length && !result.records.length) result.warnings.push("Nothing within your budget meets every requirement.");
+  return { ...result, close };
 }

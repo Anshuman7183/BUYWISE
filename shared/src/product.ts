@@ -34,6 +34,8 @@ export const ProductSchema = z.object({
   fetchedAt: z.string().datetime({ offset: true }),
   /** A reason to ask the seller about the item's condition. Not a claim that it is used. */
   conditionNote: RequiredString.optional(),
+  /** Which stated requirement this product misses. Only on close matches. */
+  doesNotMatch: RequiredString.optional(),
 
   dataCompleteness: z.number().finite().min(0).max(1)
 });
