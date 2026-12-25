@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { ParsedRequirementsSchema, type ParsedRequirements } from "@buywise/contracts";
 import { LLMProviderError } from "../errors";
+import { takeGeminiCall } from "../geminiLimiter";
 import { buildRequirementPrompt } from "../requirementPrompt";
 import type { LLMProvider } from "../types";
 
@@ -15,9 +16,10 @@ const responseSchema = {
     category: { type: "STRING", nullable: true },
     productTerms: { type: "ARRAY", items: { type: "STRING" } },
     budget: { type: "OBJECT", properties: { min: { type: "NUMBER", nullable: true }, max: { type: "NUMBER", nullable: true }, currency: { type: "STRING", enum: ["INR"] } }, required: ["min", "max", "currency"] },
+    typicalMinimumPrice: { type: "NUMBER", nullable: true },
     intendedUses: { type: "ARRAY", items: { type: "STRING" } }, priorities: { type: "ARRAY", items: { type: "STRING" } }, constraints: { type: "ARRAY", items: { type: "STRING" }
     }
-  }, required: ["category", "productTerms", "budget", "intendedUses", "priorities", "constraints"]
+  }, required: ["category", "productTerms", "budget", "typicalMinimumPrice", "intendedUses", "priorities", "constraints"]
 };
 
 const CACHE_MS = 10 * 60 * 1000;
@@ -28,7 +30,7 @@ export class GeminiLLMProvider implements LLMProvider {
   private transport?: GeminiTransport;
   /** Identical requests are answered from memory, to save the free quota. */
   private readonly cache = new Map<string, { at: number; value: ParsedRequirements }>();
-  constructor(private readonly config: { apiKey?: string | undefined; model?: string | undefined; timeoutMs?: number | undefined } = {}, private readonly factory: GeminiTransportFactory = defaultFactory) {}
+  constructor(private readonly config: { apiKey?: string | undefined; model?: string | undefined; timeoutMs?: number | undefined } = {}, private readonly factory: GeminiTransportFactory = defaultFactory, private readonly takeCall: () => boolean = takeGeminiCall) {}
 
   private getTransport(): GeminiTransport {
     if (!this.config.apiKey?.trim()) throw new LLMProviderError("LLM_CONFIGURATION_ERROR", this.name, "Gemini API key is not configured.");
@@ -41,6 +43,7 @@ export class GeminiLLMProvider implements LLMProvider {
     const key = query.trim().toLowerCase().replace(/\s+/g, " ");
     const hit = this.cache.get(key);
     if (hit && Date.now() - hit.at < CACHE_MS) return structuredClone(hit.value);
+    if (!this.takeCall()) throw new LLMProviderError("LLM_UNAVAILABLE", this.name, "Gemini's per-minute limit is reached.");
     try {
       const request = { model: this.config.model, contents: buildRequirementPrompt(query), config: { responseMimeType: "application/json", responseSchema, temperature: 0.1, signal: options.signal } };
       const result = await Promise.race([

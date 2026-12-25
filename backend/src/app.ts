@@ -17,7 +17,7 @@ export function createApp(config: RuntimeConfiguration, dependencies: AppDepende
   app.set("trust proxy", config.trustProxy);
   app.use(cors({ origin(origin, callback) { if (!origin || config.nodeEnv !== "production" || config.corsAllowedOrigins.includes(origin)) return callback(null, true); return callback(new Error("CORS_ORIGIN_DENIED")); } }));
   app.use(express.json({ limit: config.requestBodyLimit }));
-  app.get("/", (_req, res) => res.json({ status: "Backend Running", service: "Product Recommendation Bot" }));
+  app.get("/", (_req, res) => res.json({ status: "Backend Running", service: "BUYWISE" }));
   app.get("/health", (_req, res) => res.json({ status: "ok", service: "buywise-backend" }));
   app.get("/version", (_req, res) => res.json({ version: config.releaseVersion, commit: config.commitSha, buildTime: config.buildTime }));
   app.get("/ready", (_req, res) => dependencies.ready?.() === false ? sendError(res, 503, "NOT_READY", "Service is not ready.") : res.json({ status: "ready" }));

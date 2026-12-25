@@ -53,3 +53,16 @@ describe("no product named", () => {
     expect(search).not.toHaveBeenCalled();
   });
 });
+
+describe("budget far too low for the product", () => {
+  const requirements = (max: number, typicalMinimumPrice: number | null) => ({ category: null, productTerms: ["gold ring"], budget: { min: null, max, currency: "INR" as const }, typicalMinimumPrice, intendedUses: [], priorities: [], constraints: [] });
+  it("declines using the reader's lowest realistic price, without quoting it", () => {
+    const warning = tooLowBudgetWarning(requirements(100, 2500));
+    expect(warning).toContain("too low for a gold ring");
+    expect(warning).not.toContain("2,500");
+  });
+  it("accepts a possible budget, and no estimate", () => {
+    expect(tooLowBudgetWarning(requirements(5000, 2500))).toBeNull();
+    expect(tooLowBudgetWarning(requirements(100, null))).toBeNull();
+  });
+});

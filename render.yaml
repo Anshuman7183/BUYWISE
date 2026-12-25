@@ -16,14 +16,9 @@ services:
       - key: ALLOW_MOCK_PROVIDERS_IN_PRODUCTION
         value: "true"
       - key: PRODUCT_SOURCE_PROVIDERS
-        value: shopify_catalog
-      - key: SHOPIFY_AGENT_PROFILE_URL
-        value: https://cdn.jsdelivr.net/gh/Anshuman7183/BUYWISE@b3a9123cd68f2d21237d5b23cfe842934acac703/frontend/public/ucp-agent.json
-      # Typed into Render's dashboard when the Blueprint is created. Never commit them.
-      - key: SHOPIFY_CLIENT_ID
-        sync: false
-      - key: SHOPIFY_CLIENT_SECRET
-        sync: false
+        value: mock
+      - key: RATE_LIMIT_PER_DAY
+        value: "400"
       - key: REQUIREMENT_LLM_PROVIDER
         value: gemini
       - key: GEMINI_MODEL

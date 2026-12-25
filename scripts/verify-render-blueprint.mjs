@@ -28,9 +28,8 @@ const checks = [
   [/CORS_ALLOWED_ORIGINS[\s\S]*?fromService:[\s\S]*?name: buywise-web-staging[\s\S]*?envVarKey: RENDER_EXTERNAL_URL/, "cross-service CORS"],
   [/VITE_BACKEND_URL[\s\S]*?fromService:[\s\S]*?name: buywise-api-staging[\s\S]*?envVarKey: RENDER_EXTERNAL_URL/, "cross-service backend URL"],
   [/ALLOW_MOCK_PROVIDERS_IN_PRODUCTION[\s\S]*?value: ["']?true/, "explicit smoke mock permission"],
-  [/key: PRODUCT_SOURCE_PROVIDERS\s+value: shopify_catalog\s/, "real product source only"],
-  [/key: SHOPIFY_CLIENT_ID\s+sync: false/, "Shopify client ID entered in the dashboard"],
-  [/key: SHOPIFY_CLIENT_SECRET\s+sync: false/, "Shopify client secret entered in the dashboard"],
+  [/key: PRODUCT_SOURCE_PROVIDERS\s+value: mock\s/, "labelled demo products"],
+  [/key: RATE_LIMIT_PER_DAY\s+value: "400"/, "daily limit under Gemini's free quota"],
   [/key: REQUIREMENT_LLM_PROVIDER\s+value: gemini\s/, "Gemini reads requests"],
   [/autoDeployTrigger: off/g, "auto deploy disabled"]
 ];
