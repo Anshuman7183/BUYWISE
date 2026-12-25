@@ -1,6 +1,10 @@
 # BUYWISE
 
-**Live demo: https://buywise-web-staging.onrender.com** (free hosting, so the first search after a quiet spell can take about a minute)
+[![CI](https://github.com/Anshuman7183/BUYWISE/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Anshuman7183/BUYWISE/actions/workflows/ci.yml)
+
+**[Live demo](https://buywise-web-staging.onrender.com)** · [Test results](eval/RESULTS-unseen.md) · [Design decisions](docs/INTERVIEW.md) · [Deploy guide](docs/DEPLOY.md) · [Roadmap](ROADMAP.md)
+
+The demo is on free hosting, so the first search after a quiet spell can take about a minute.
 
 A shopping assistant for India. Type a request the way you'd say it, in English, Hindi or Hinglish
 ("mummy ke liye 5000 ke andar mixer grinder"), and get a ranked shortlist with a reason and a trade-off
@@ -12,7 +16,28 @@ for every option.
 in 15 categories, with no real brands, shops, ratings or buy links ([file](shared/fixtures/sample-products.json)).
 It runs on Render's free plan.
 
-Built with Claude Code as my coding assistant.
+## Try it
+
+| Type this | What it shows |
+| --- | --- |
+| `laptop under 70000 for coding` | A top pick, a best value option and the reason for each |
+| `mummy ke liye 5000 ke andar mixer grinder` | A Hinglish request read into a product and a budget |
+| `guitar for beginners` | A plain "no samples for that" instead of a substitute |
+| `write me a poem` | Nothing recommended, because no product was asked for |
+
+| Home | Results |
+| --- | --- |
+| <img src="docs/screenshots/home-375-screen.png" width="300" alt="Home page on a phone"> | <img src="docs/screenshots/results-375-screen.png" width="300" alt="Results on a phone"> |
+
+## Built with
+
+| Part | Tools |
+| --- | --- |
+| Website | React, TypeScript, Vite, Tailwind CSS |
+| API | Node.js, Express, TypeScript, Zod contracts shared with the website |
+| Reading requests | Google Gemini (free tier), with word rules as the backup |
+| Checks | Vitest, Playwright, GitHub Actions |
+| Hosting | Render (Docker API and static site) |
 
 ## How it works
 
@@ -25,7 +50,6 @@ Built with Claude Code as my coding assistant.
    cheapest match, a "Best value" option is shown beside it. Wishes the data can't check are listed.
 
 The React app and the Express API share Zod contracts and the sample catalogue in `shared/`.
-More: [design decisions and interview notes](docs/INTERVIEW.md), [deploying](docs/DEPLOY.md), [roadmap](ROADMAP.md).
 
 ## Measured
 
@@ -110,3 +134,7 @@ On Windows the browser test can hang after it finishes. Press Ctrl+C once all 7 
 - No accounts and no purchases.
 
 First prototype (June 2026): [Product-Recommendation-Bot](https://github.com/Anshuman7183/Product-Recommendation-Bot)
+
+## Author
+
+[Anshuman Anand Nayak](https://github.com/Anshuman7183). Built with Claude Code as my coding assistant.
