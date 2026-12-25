@@ -8,7 +8,8 @@ must-haves. From there it's ordinary code. It removes anything over budget or mi
 rest on the specs you asked about, and shows a real reason and a trade-off for each one.
 
 I cared most about it being honest. If you don't ask for a product, it declines. If it can't check something,
-it says so. I wrote test questions, checked the answers by hand and published the misses.
+it says so. The project has a test set with expected answers, and the misses are published. I built it with
+Claude Code as my coding assistant.
 
 The public version is a labelled demo with sample products. I connected Shopify's real catalogue and it works on my
 computer, but Shopify requires verified access for a public site, which I don't have."
@@ -45,8 +46,10 @@ It could invent a product or a reason, and it might answer differently each time
 about the request, and the server checks that form before using it.
 
 **2. How do you know it works?**
-I scored it on 100 questions and checked the answers by hand, then on two smaller sets. I saw those questions while
-building, so the scores are development scores. A fair score needs questions I haven't seen. The ranking has unit tests.
+The project has test sets with expected answers. On 20 questions from an outside AI reviewer, not seen while
+building and run once, Gemini read all 15 products and 15 budgets and declined all 6 it should. That is a small set.
+The older scores are development scores. The ranking has unit tests, and one unseen question showed it still
+treats "more than 5 kg" as exactly 5 kg.
 
 **3. What happens when Gemini is down or the limit is reached?**
 The word rules read the request instead, and the page shows "Backup word rules". Repeated requests are kept in memory for
@@ -69,5 +72,5 @@ The free Gemini limit first. The limits and the cache are also in one server's m
 would need a shared store such as Redis.
 
 **8. What would you do next?**
-Score it on unseen questions, then get verified access to a real catalogue. Real listings have messy specs, so
+Fix limits like "more than 5 kg", then get verified access to a real catalogue. Real listings have messy specs, so
 cleaning those would be the main work.

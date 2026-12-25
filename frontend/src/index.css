@@ -120,6 +120,10 @@ button.bw-chip:hover { color: var(--bw-accent); }
 .bw-scores strong { display: block; color: var(--bw-accent); font-size: clamp(2.5rem, 4.6vw, 3.5rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
 .bw-scores span { order: 3; margin-top: .3rem; color: var(--bw-text-muted); font-size: .95rem; }
 .bw-section-note { max-width: 44rem; margin-top: 2rem; color: var(--bw-text-secondary); }
+.bw-dev-title { margin-top: 3rem; font-size: 1.15rem; font-weight: 750; }
+.bw-dev-title + .bw-section-note { margin-top: .35rem; }
+.bw-dev { margin-top: 1rem; }
+.bw-dev li { margin-top: .35rem; }
 .bw-section-note a { display: inline-flex; align-items: center; gap: .2rem; color: var(--bw-accent); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 .bw-parts { display: grid; gap: 1.25rem 3rem; margin-top: 2rem; }
 .bw-parts dt { font-weight: 750; }

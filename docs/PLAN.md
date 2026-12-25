@@ -13,7 +13,7 @@
 
 ## Stage 2: prove it
 
-- 100 real shopping questions with expected answers, checked by hand.
+- 100 real shopping questions with expected answers.
 - Measure: right kind of product, inside the budget, no made-up facts, and an honest
   "I don't know" when it should.
 - Publish the scores and failures, not the product data (catalog rules forbid redistribution).

@@ -10,6 +10,8 @@ for every option.
 in 15 categories, with no real brands, shops, ratings or buy links ([file](shared/fixtures/sample-products.json)).
 It is not deployed yet.
 
+Built with Claude Code as my coding assistant.
+
 ## How it works
 
 1. **Read.** Gemini turns the sentence into a product, a budget and must-haves. If it fails or hits its
@@ -25,12 +27,24 @@ More: [design decisions and interview notes](docs/INTERVIEW.md), [deploying](doc
 
 ## Measured
 
-Development scores: the questions were seen while the readers were being built, so they are not an
-estimate for new questions. Scored against the live Shopify catalog, not the samples.
+**Unseen questions:** 20 questions written by an outside AI reviewer and not seen while building, run once with
+Gemini in demo mode ([questions](eval/questions-unseen.csv), [every answer](eval/RESULTS-unseen.md)).
+
+| Measure | Score |
+| --- | --- |
+| Right product | 15 of 15 |
+| Right budget | 15 of 15 |
+| Declined when it should | 6 of 6 |
+
+It is a small set and scores how requests are read, not how products are ranked. One shortlist was wrong: "more
+than 5 kg" was treated as exactly 5 kg.
+
+**Development scores:** these questions were seen while the readers were being built, so they are not an estimate
+for new questions. Scored against the live Shopify catalog, not the samples.
 
 | Set | Measure | Word rules | Gemini |
 | --- | --- | --- | --- |
-| [100 questions](eval/questions.csv), checked by hand ([results](eval/RESULTS.md)) | Declined when it should | 100% (32/32) | 100% (31/31) |
+| [100 questions](eval/questions.csv) with expected answers ([results](eval/RESULTS.md)) | Declined when it should | 100% (32/32) | 100% (31/31) |
 | | Gave an answer when it could | 100% (68/68) | 95.5% (63/66) |
 | [34 Hindi, Hinglish, typo and off-topic](eval/questions-dev.csv) ([results](eval/RESULTS-dev.md)) | Read the product correctly | 68.2% (15/22) | 100% (21/21) |
 | | Gave an answer when it could | 54.5% (12/22) | 95.2% (20/21) |
