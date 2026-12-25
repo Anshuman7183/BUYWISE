@@ -1,5 +1,7 @@
 # BUYWISE
 
+**Live demo: https://buywise-web-staging.onrender.com** (free hosting, so the first search after a quiet spell can take about a minute)
+
 A shopping assistant for India. Type a request the way you'd say it, in English, Hindi or Hinglish
 ("mummy ke liye 5000 ke andar mixer grinder"), and get a ranked shortlist with a reason and a trade-off
 for every option.
@@ -8,7 +10,7 @@ for every option.
 
 **This is a labelled demo.** Gemini reads your request live. The products are samples: 150 made-up products
 in 15 categories, with no real brands, shops, ratings or buy links ([file](shared/fixtures/sample-products.json)).
-It is not deployed yet.
+It runs on Render's free plan.
 
 Built with Claude Code as my coding assistant.
 
