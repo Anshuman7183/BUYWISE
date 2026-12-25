@@ -1,3 +1,5 @@
+import { containsCatalogData } from "../productSources/catalogData";
+import { MockAdvisorProvider } from "../conversationalAdvisor/providers/mockAdvisorProvider";
 import express, { type Request, type Response } from "express";
 import { randomUUID } from "node:crypto";
 import { AdvisorRequestSchema, AdvisorResponseSchema, ApiErrorSchema } from "@buywise/contracts";
@@ -32,6 +34,7 @@ const safeWarnings = (...groups: Array<string | null | undefined>) => unique(gro
 
 export function createAdvisorRouter(service: AdvisorService = new ConversationalAdvisorService(createAdvisorProvider()), now: () => Date = () => new Date(), sessionStore: AdvisorSessionStore = createAdvisorSessionStore(), knowledgeRetriever: AdvisorKnowledgeRetriever = createAdvisorKnowledgeRetriever(new BuyingKnowledgeService()), knowledgeObserver?: AdvisorKnowledgeObserver) {
   const router = express.Router();
+  const localService = new ConversationalAdvisorService(new MockAdvisorProvider());
   router.post("/", async (req: Request, res: Response) => {
     const requestId = randomUUID();
     const parsed = AdvisorRequestSchema.safeParse(req.body);
@@ -88,7 +91,7 @@ export function createAdvisorRouter(service: AdvisorService = new Conversational
       knowledgeRetrievalAttempted = true;
       let knowledge: Awaited<ReturnType<AdvisorKnowledgeRetriever>> = { evidence: [], retrievalMode: "lexical", warning: null };
       try {
-        knowledge = await knowledgeRetriever({ originalQuery: request.originalQuery, requirements: request.requirements, products: request.products, followUpQuestion: request.message }, { signal: controller.signal });
+        knowledge = await knowledgeRetriever({ originalQuery: request.originalQuery, requirements: request.requirements, products: containsCatalogData(request.products) ? [] : request.products, followUpQuestion: request.message }, { signal: controller.signal });
       } catch (error) {
         if (controller.signal.aborted || (error instanceof DOMException && error.name === "AbortError")) throw error;
         knowledgeFailureCode = "KNOWLEDGE_RETRIEVAL_FAILED";
@@ -100,7 +103,7 @@ export function createAdvisorRouter(service: AdvisorService = new Conversational
       knowledgeFallbackUsed = knowledge.retrievalMode === "lexical_fallback" || Boolean(knowledge.warning);
       knowledgeRetrievalDurationMs = Math.max(0, Date.now() - retrievalStarted);
       const context = buildAdvisorContextFromRequest(request, { history: effectiveHistory, knowledgeEvidence: knowledge.evidence });
-      const result = await service.answer(context, request.message, { signal: controller.signal });
+      const result = await (containsCatalogData(request.products) ? localService : service).answer(context, request.message, { signal: controller.signal });
       if (controller.signal.aborted) return;
       let reply = result.reply;
       if (reply) {

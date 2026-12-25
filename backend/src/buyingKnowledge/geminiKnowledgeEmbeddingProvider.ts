@@ -1,3 +1,4 @@
+import { takeGeminiCall } from "../llm/geminiLimiter";
 import { GoogleGenAI } from "@google/genai";
 import { resolveKnowledgeEmbeddingConfiguration } from "../config/env";
 import { BuyingKnowledgeError } from "./errors";
@@ -33,7 +34,7 @@ export class GeminiKnowledgeEmbeddingProvider implements KnowledgeEmbeddingProvi
     let timer: ReturnType<typeof setTimeout> | undefined; let abortHandler: (() => void) | undefined;
     try {
       const request = { model: this.config.model, contents: texts, config: { taskType, outputDimensionality: this.config.dimensions, ...(options.signal ? { abortSignal: options.signal } : {}) } };
-      const responsePromise = transport.embedContent(request); const timeoutPromise = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new GeminiKnowledgeEmbeddingError("GEMINI_EMBEDDING_TIMEOUT", null, "request")), timeoutMs); }); const abortPromise = options.signal ? new Promise<never>((_, reject) => { abortHandler = () => reject(new DOMException("Aborted", "AbortError")); if (options.signal!.aborted) abortHandler(); else options.signal!.addEventListener("abort", abortHandler, { once: true }); }) : null;
+      if (!takeGeminiCall()) throw new Error("Gemini's per-minute limit is reached."); const responsePromise = transport.embedContent(request); const timeoutPromise = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new GeminiKnowledgeEmbeddingError("GEMINI_EMBEDDING_TIMEOUT", null, "request")), timeoutMs); }); const abortPromise = options.signal ? new Promise<never>((_, reject) => { abortHandler = () => reject(new DOMException("Aborted", "AbortError")); if (options.signal!.aborted) abortHandler(); else options.signal!.addEventListener("abort", abortHandler, { once: true }); }) : null;
       const response = await Promise.race(abortPromise ? [responsePromise, timeoutPromise, abortPromise] : [responsePromise, timeoutPromise]); const embeddings = response.embeddings; if (!embeddings || embeddings.length !== texts.length) throw new GeminiKnowledgeEmbeddingError("GEMINI_EMBEDDING_OUTPUT_INVALID", null, "response_validation");
       return embeddings.map((embedding) => normalizeVector([...(embedding.values ?? [])], this.identity.dimensions));
     } catch (error) { if (error instanceof DOMException && error.name === "AbortError") throw error; if (error instanceof GeminiKnowledgeEmbeddingError || error instanceof BuyingKnowledgeError) throw error; throw classifyGeminiEmbeddingError(error); }

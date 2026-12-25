@@ -20,6 +20,13 @@ export const ProductState =
 
       Annotation<RankedProductRecord[] | undefined>(),
 
+    slightlyOverBudget:
+
+      Annotation<Product[] | undefined>(),
+
+    closeMatches:
+      Annotation<Product[] | undefined>(),
+
     products:
 
       Annotation<Product[] | undefined>(),

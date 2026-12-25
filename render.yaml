@@ -17,8 +17,15 @@ services:
         value: "true"
       - key: PRODUCT_SOURCE_PROVIDERS
         value: mock
+      - key: RATE_LIMIT_PER_DAY
+        value: "400"
       - key: REQUIREMENT_LLM_PROVIDER
-        value: mock
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      # Typed into Render's dashboard. Never commit it.
+      - key: GEMINI_API_KEY
+        sync: false
       - key: EXPLANATION_LLM_PROVIDER
         value: mock
       - key: ADVISOR_LLM_PROVIDER
@@ -32,7 +39,7 @@ services:
       - key: REQUEST_BODY_LIMIT
         value: 100kb
       - key: TRUST_PROXY
-        value: "false"
+        value: "1"
       - key: CORS_ALLOWED_ORIGINS
         fromService:
           type: web

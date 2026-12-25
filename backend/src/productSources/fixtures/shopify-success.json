@@ -1,0 +1,23 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "structuredContent": {
+      "products": [
+        {
+          "id": "gid://shopify/p/test1",
+          "title": "Test Mixer Grinder",
+          "rating": { "value": 4, "scale_min": 1, "scale_max": 5, "count": 12 },
+          "media": [{ "type": "image", "url": "https://cdn.example.com/mixer.jpg" }],
+          "metadata": { "top_features": ["Three jars"] },
+          "variants": [
+            { "id": "v1", "url": "https://seller.example/products/mixer?variant=1", "price": { "amount": 100000, "currency": "INR" }, "availability": { "available": false }, "seller": { "name": "Test Seller" } },
+            { "id": "v2", "url": "https://seller.example/products/mixer?variant=2&_gsid=abc&utm_source=shopify", "price": { "amount": 159900, "currency": "INR" }, "list_price": { "amount": 199900, "currency": "INR" }, "availability": { "available": true }, "seller": { "name": "Test Seller", "domain": "seller.example" } }
+          ]
+        },
+        { "id": "gid://shopify/p/test2", "title": "Priced In Dollars", "variants": [{ "id": "v3", "url": "https://seller.example/x", "price": { "amount": 500, "currency": "USD" }, "seller": { "name": "Test Seller" } }] },
+        { "id": "gid://shopify/p/test3" }
+      ]
+    }
+  }
+}

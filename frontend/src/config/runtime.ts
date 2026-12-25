@@ -17,6 +17,9 @@ export function resolveFrontendRuntime(values: FrontendEnvironment, isProduction
   return { dataMode: mode, backendUrl: parsed.origin } as const;
 }
 
+/** True unless the site is built to show a live catalog (VITE_PRODUCT_DATA=live). */
+export const sampleProducts = import.meta.env.VITE_PRODUCT_DATA !== "live";
+
 export const frontendRuntime = resolveFrontendRuntime({
   VITE_DATA_MODE: import.meta.env.VITE_DATA_MODE,
   VITE_BACKEND_URL: import.meta.env.VITE_BACKEND_URL

@@ -6,5 +6,6 @@ export * from "./sourceMetadata";
 export * from "./sources/mockProductSource";
 export * from "./sources/googleShoppingSource";
 export * from "./sources/amazonProductSource";
+export * from "./sources/shopifyCatalogSource";
 export * from "./schemas/googleShoppingResponse";
 export * from "./schemas/amazonResponse";

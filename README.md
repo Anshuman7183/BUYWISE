@@ -1,181 +1,110 @@
 # BUYWISE
 
-BUYWISE helps people narrow down product choices without jumping between dozens of tabs. Describe what you need in natural language and it returns a ranked shortlist, explains the trade-offs, lets you compare finalists, and answers follow-up questions. General buying guidance can include citations to the committed BUYWISE knowledge corpus.
+A shopping assistant for India. Type a request the way you'd say it, in English, Hindi or Hinglish
+("mummy ke liye 5000 ke andar mixer grinder"), and get a ranked shortlist with a reason and a trade-off
+for every option.
 
-Purchases happen outside BUYWISE. Prices, availability, and source coverage depend on the providers that are configured.
+![Results for "laptop under 70000 for coding", with a top pick and a best value option](docs/screenshots/results-1280-screen.png)
 
-**Status:** active local development; deterministic Render staging is validated; no remote production deployment yet.
+**This is a labelled demo.** Gemini reads your request live. The products are samples: 150 made-up products
+in 15 categories, with no real brands, shops, ratings or buy links ([file](shared/fixtures/sample-products.json)).
+It is not deployed yet.
 
-## Why it exists
-
-Generic “best product” lists rarely match a particular budget or workload, and incomplete specifications make comparisons harder than they should be. BUYWISE keeps the reasoning next to the products: what matched, what is missing, and what changes when you choose one option over another.
-
-The homepage includes a deterministic preview of that journey. Its Save and Compare buttons are local demonstrations; they do not modify the real wishlist or comparison state.
+Built with Claude Code as my coding assistant.
 
 ## How it works
 
-Describe a need in the frontend and BUYWISE turns it into structured requirements. The backend gathers candidate products, normalizes and deduplicates them, ranks the best matches, and shows the reasons and trade-offs behind the result.
+1. **Read.** Gemini turns the sentence into a product, a budget and must-haves. If it fails or hits its
+   free limit, simple word rules read it instead, and the page says so.
+2. **Check.** Options over budget or missing a must-have are kept out of the ranking. If no product was
+   asked for, nothing is recommended. Demo results also link to the
+   ordinary search pages of real shops, built only from what was read. BUYWISE does not check those results.
+3. **Rank.** Plain code compares the specs you asked about. If the top pick costs more than twice the
+   cheapest match, a "Best value" option is shown beside it. Wishes the data can't check are listed.
 
-That product context carries into comparison and follow-up questions. General buying questions can use the local BUYWISE knowledge corpus and return public citations.
+The React app and the Express API share Zod contracts and the sample catalogue in `shared/`.
+More: [design decisions and interview notes](docs/INTERVIEW.md), [deploying](docs/DEPLOY.md), [roadmap](ROADMAP.md).
 
-```mermaid
-flowchart LR
-    USER["Natural-language request"] --> UI["React frontend"]
-    UI --> API["Express API"]
+## Measured
 
-    API --> PIPELINE["Recommendation pipeline"]
-    PIPELINE --> SOURCES["Product sources"]
-    PIPELINE --> RANKING["Normalize, deduplicate and rank"]
-    RANKING --> RESULTS["Ranked results with reasons and trade-offs"]
+**Unseen questions:** 20 questions written by an outside AI reviewer and not seen while building, run once with
+Gemini in demo mode ([questions](eval/questions-unseen.csv), [every answer](eval/RESULTS-unseen.md)).
 
-    RESULTS --> COMPARE["Product comparison"]
-    RESULTS --> ADVISOR["Buying advisor"]
-    ADVISOR --> KNOWLEDGE["Buying knowledge and citations"]
-
-    CONTRACTS["Shared Zod contracts"] -. validates .-> UI
-    CONTRACTS -. validates .-> API
-```
-
-- **Product sources:** deterministic mocks locally, with optional Google Shopping and Amazon SerpAPI adapters. Live sources require backend configuration.
-- **Ranking:** normalized product data is deduplicated and ranked against the user’s budget and priorities, with missing values kept visible.
-- **Comparison and advisor:** selected products stay in context for comparison and follow-up questions, with optional Redis memory for advisor sessions.
-- **Grounding:** general buying guidance can use the local corpus and return public citations without exposing retrieval metadata. Lexical retrieval works without embeddings.
-
-The frontend and backend share validated request and response schemas through `@buywise/contracts`. The backend also owns provider safeguards, health/readiness checks, graceful shutdown, CORS validation, request limits, safe errors, and grounded recommendation explanations.
-
-## Stack
-
-- **Frontend:** React, TypeScript, Vite, Tailwind CSS, TanStack Query, React Hook Form.
-- **Backend:** Node.js, TypeScript, Express, Zod, Axios, LangGraph, optional Redis.
-- **AI and retrieval:** Gemini and Ollama adapters, deterministic mocks, lexical retrieval, and an optional embedding-provider abstraction.
-- **Quality and release:** Vitest, Testing Library, Playwright, Docker, Nginx, npm verification scripts, and a Render Blueprint.
-
-## Repository layout
-
-```text
-BUYWISE/
-├── frontend/                 React app and component tests
-├── backend/                  Express API, providers, routes, and tests
-├── shared/                   @buywise/contracts and fixtures
-├── backend/knowledge/        Committed buying-guidance corpus
-├── docs/                     Runtime, security, deployment, and staging notes
-├── deploy/                   Nginx and environment examples
-├── scripts/                  Release, smoke, and Blueprint checks
-├── Dockerfile.backend        Backend image
-├── Dockerfile.frontend       Static frontend image
-├── compose.release.yml       Local production-like stack
-└── render.yaml               Render staging Blueprint
-```
-
-## Run it locally
-
-Use mock mode first. It needs no API key, Redis server, or external provider. This repository is not an npm workspace, so install the four package roots separately:
-
-```bash
-npm install
-npm --prefix shared install
-npm --prefix backend install
-npm --prefix frontend install
-npm run build:shared
-```
-
-Create `backend/.env` from [backend/.env.example](backend/.env.example) and use the following local values:
-
-```env
-NODE_ENV=development
-HOST=127.0.0.1
-PORT=5000
-CORS_ALLOWED_ORIGINS=http://localhost:5173
-PRODUCT_SOURCE_PROVIDERS=mock
-REQUIREMENT_LLM_PROVIDER=mock
-EXPLANATION_LLM_PROVIDER=mock
-ADVISOR_LLM_PROVIDER=mock
-ADVISOR_MEMORY_PROVIDER=none
-KNOWLEDGE_RETRIEVAL_MODE=lexical
-KNOWLEDGE_EMBEDDING_PROVIDER=none
-```
-
-Create `frontend/.env` from [frontend/.env.example](frontend/.env.example):
-
-```env
-VITE_DATA_MODE=api
-VITE_BACKEND_URL=http://127.0.0.1:5000
-```
-
-Start the two packages in separate terminals:
-
-```bash
-# from backend/
-npm run dev
-
-# from frontend/
-npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
-```
-
-Then open `http://127.0.0.1:5173`. For isolated UI work, the frontend also supports `VITE_DATA_MODE=mock`.
-
-## Provider choices
-
-| Capability | Local default | Optional alternative | Configuration |
-| --- | --- | --- | --- |
-| Product sources | `mock` | Google Shopping or Amazon SerpAPI | Backend provider selection and the relevant SerpAPI key |
-| Requirement parsing | `mock` | Gemini or Ollama | `REQUIREMENT_LLM_PROVIDER` and provider settings |
-| Explanations | `mock` | Gemini or Ollama | `EXPLANATION_LLM_PROVIDER` and provider settings |
-| Advisor | `mock` | Gemini or Ollama | `ADVISOR_LLM_PROVIDER` and provider settings |
-| Advisor memory | `none` | Redis | `ADVISOR_MEMORY_PROVIDER=redis`, `REDIS_URL` |
-| Knowledge embeddings | `none` with lexical retrieval | Hybrid embeddings | Knowledge mode and embedding settings |
-
-Mock mode is deterministic and is the normal path for development and controlled staging. Production rejects mock providers unless the explicit smoke-only permission is enabled. Provider credentials stay in the backend environment; frontend variables are public.
-
-## Commands
-
-Run from the repository root unless noted:
-
-| Command | Purpose |
+| Measure | Score |
 | --- | --- |
-| `npm run typecheck` | Typecheck shared, backend, and frontend. |
-| `npm run test` | Run backend and frontend tests. |
-| `npm run build` | Build all three package roots. |
-| `npm run verify:production` | Typecheck and build the production configuration. |
-| `npm run verify:release` | Build and inspect release artifacts. |
-| `npm run verify:render` | Validate `render.yaml` locally. |
-| `npm run start:backend` | Start the compiled backend. |
-| `npm run preview:frontend` | Serve the compiled frontend preview. |
-| `npm run test:e2e` | Run the seven browser acceptance scenarios. |
+| Right product | 15 of 15 |
+| Right budget | 15 of 15 |
+| Declined when it should | 6 of 6 |
 
-The recorded test layers are **212 backend tests**, **46 frontend tests**, and **7/7 browser acceptance scenarios** with zero unexpected application external requests. The seven browser scenarios pass, but the custom Windows runner can hang while shutting down its local development processes; this is tracked as `TD-E2E-WIN-001`.
+It is a small set and scores how requests are read, not how products are ranked. One shortlist was wrong: "more
+than 5 kg" was treated as exactly 5 kg.
 
-## Release and staging
+**Development scores:** these questions were seen while the readers were being built, so they are not an estimate
+for new questions. Scored against the live Shopify catalog, not the samples.
 
-Docker packaging is available for the compiled backend and static frontend, and `compose.release.yml` provides a local production-like stack without requiring Redis. `scripts/release-smoke.mjs` checks health, readiness, recommendation, comparison, and cited advisor responses using deterministic providers.
+| Set | Measure | Word rules | Gemini |
+| --- | --- | --- | --- |
+| [100 questions](eval/questions.csv) with expected answers ([results](eval/RESULTS.md)) | Declined when it should | 100% (32/32) | 100% (31/31) |
+| | Gave an answer when it could | 100% (68/68) | 95.5% (63/66) |
+| [34 Hindi, Hinglish, typo and off-topic](eval/questions-dev.csv) ([results](eval/RESULTS-dev.md)) | Read the product correctly | 68.2% (15/22) | 100% (21/21) |
+| | Gave an answer when it could | 54.5% (12/22) | 95.2% (20/21) |
+| [20 more](eval/questions-new.csv) ([results](eval/RESULTS-new.md)) | Gave an answer when it could | 87.5% (7/8) | 87.5% (7/8) |
 
-The Render Blueprint is running two deterministic mock-backed staging services for validation. The backend image builds and passes readiness; the frontend static site is live. `TD-REL-001` is closed for staging release validation after the corrected Render image passed startup and smoke checks; the original local registry-dependent build remains unverified.
+Gemini columns leave out the 4 of 154 calls that failed and fell back to the rules. The word rules score
+highly on the first set because they were adjusted to it: their first run declined only 59.4% of the
+time when it should have. The title check only looks for the product word, not whether a product is good.
 
-## Security and privacy
+The ranking and the word rules have changed since these runs, and the full set was not run again.
 
-Provider and Redis credentials stay in backend runtime variables and are never meant for the frontend bundle. Release images exclude `.env` files. Mock products use local-safe image behavior, and public advisor citations do not expose retrieval metadata. Production errors omit stacks and provider response bodies.
+## Run it (PowerShell)
 
-See [docs/production_runtime.md](docs/production_runtime.md) and [docs/dependency_security.md](docs/dependency_security.md) for the detailed runtime and audit notes.
+```powershell
+npm install; npm --prefix shared install; npm --prefix backend install; npm --prefix frontend install
+npm run build:shared
+Copy-Item backend/.env.example backend/.env
+```
 
-## Limitations
+First window:
 
-- `TD-E2E-WIN-001`: Windows npm/cmd development-server descendants can keep the custom E2E runner alive after assertions finish.
-- `TD-SEC-001`: backend optional product/LLM dependency chain with runtime-conditional exposure.
-- `TD-SEC-002`: frontend/build-tool transitive advisories with build-time exposure.
-- `TD-REL-001`: closed for staging release validation after Render image build and runtime checks passed; the original local registry-dependent build remains unverified.
-- Live providers require credentials, and their source data can change.
-- There are no user accounts, persistent cloud history, or purchase processing. Staging is validation-only and not production.
+```powershell
+npm --prefix backend run dev
+```
 
-## Further reading
+Second window:
 
-- [ROADMAP](ROADMAP.md)
-- [Production runtime](docs/production_runtime.md)
-- [Dependency security](docs/dependency_security.md)
-- [Deployment architecture](docs/deployment_architecture.md)
-- [Render staging readiness](docs/render_staging.md)
-- [Root environment example](.env.example), [backend](backend/.env.example), and [frontend](frontend/.env.example)
-- No external image URLs are embedded here.
+```powershell
+$env:VITE_DATA_MODE="api"; $env:VITE_BACKEND_URL="http://localhost:5000"
+npm --prefix frontend run dev
+```
 
-## License
+Open http://localhost:5173. With no keys, the word rules read your request. For Gemini, put `GEMINI_API_KEY`
+(free, from [Google AI Studio](https://aistudio.google.com/api-keys)) and `REQUIREMENT_LLM_PROVIDER=gemini`
+in `backend/.env`.
 
-Built by Anshuman Anand Nayak as a engineering project for learning purpose.
+Real products, on your own computer only: set `PRODUCT_SOURCE_PROVIDERS=shopify_catalog` and
+`SHOPIFY_AGENT_PROFILE_URL` in `backend/.env`, and `$env:VITE_PRODUCT_DATA="live"` for the frontend.
+
+## Checks
+
+```powershell
+npm run typecheck
+npm test                  # backend and frontend, no keys needed
+npm run test:e2e          # 7 browser scenarios; close both windows first
+node e2e/screenshots.js   # remakes docs/screenshots; needs both windows running
+```
+
+On Windows the browser test can hang after it finishes. Press Ctrl+C once all 7 have passed.
+
+## Limits
+
+- **Real products aren't on a public site.** Shopify requires authenticated access for production, and its
+  client ID needs photo ID and fingerprint checks. See [what failed](docs/INTERVIEW.md#what-failed).
+- Must-haves are strict in the demo, where every sample has comparable specs. Live listings mostly don't, so there
+  they are not strictly enforced, and listings can include used machines.
+- The word rules handle plain English best and miss most Hinglish and Hindi.
+- "Too low a budget" uses Gemini's rough estimate or a rule of thumb, and either can be wrong.
+- On the free tier, Google may use your request text to improve its products. Don't type anything private.
+  Product results are never sent to Gemini to read a request.
+- No accounts and no purchases.
+
+First prototype (June 2026): [Product-Recommendation-Bot](https://github.com/Anshuman7183/Product-Recommendation-Bot)

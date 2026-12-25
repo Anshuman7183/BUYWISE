@@ -28,6 +28,9 @@ const checks = [
   [/CORS_ALLOWED_ORIGINS[\s\S]*?fromService:[\s\S]*?name: buywise-web-staging[\s\S]*?envVarKey: RENDER_EXTERNAL_URL/, "cross-service CORS"],
   [/VITE_BACKEND_URL[\s\S]*?fromService:[\s\S]*?name: buywise-api-staging[\s\S]*?envVarKey: RENDER_EXTERNAL_URL/, "cross-service backend URL"],
   [/ALLOW_MOCK_PROVIDERS_IN_PRODUCTION[\s\S]*?value: ["']?true/, "explicit smoke mock permission"],
+  [/key: PRODUCT_SOURCE_PROVIDERS\s+value: mock\s/, "labelled demo products"],
+  [/key: RATE_LIMIT_PER_DAY\s+value: "400"/, "daily limit under Gemini's free quota"],
+  [/key: REQUIREMENT_LLM_PROVIDER\s+value: gemini\s/, "Gemini reads requests"],
   [/autoDeployTrigger: off/g, "auto deploy disabled"]
 ];
 for (const [pattern, label] of checks) if (!pattern.test(yaml)) throw new Error(`missing ${label}`);
@@ -35,7 +38,10 @@ if (/property\s*:/.test(corsBlock) || /property\s*:/.test(backendUrlBlock)) thro
 if (!/fromService:\s*\n\s+type: web\s*\n\s+name: buywise-web-staging\s*\n\s+envVarKey: RENDER_EXTERNAL_URL/.test(corsBlock)) throw new Error("CORS must use the frontend RENDER_EXTERNAL_URL reference");
 if (!/fromService:\s*\n\s+type: web\s*\n\s+name: buywise-api-staging\s*\n\s+envVarKey: RENDER_EXTERNAL_URL/.test(backendUrlBlock)) throw new Error("frontend API URL must use the backend RENDER_EXTERNAL_URL reference");
 if (/localhost|127\.0\.0\.1/i.test(yaml)) throw new Error("production Blueprint must not contain localhost URLs");
-for (const forbidden of [/onrender\.com/i, /redis/i, /postgres/i, /database/i, /:\s*\*\s*$/m, /GEMINI_API_KEY\s*:/i, /SERPAPI_API_KEY\s*:/i]) if (forbidden.test(yaml)) throw new Error(`forbidden Blueprint content matched ${forbidden}`);
+for (const forbidden of [/onrender\.com/i, /redis/i, /postgres/i, /database/i, /:\s*\*\s*$/m, /SERPAPI_API_KEY\s*:/i]) if (forbidden.test(yaml)) throw new Error(`forbidden Blueprint content matched ${forbidden}`);
+// The Gemini key may only be named, to be typed into Render's dashboard.
+const geminiMentions = [...yaml.matchAll(/GEMINI_API_KEY[^\n]*\n?[^\n]*/g)];
+if (geminiMentions.length !== 1 || !/^GEMINI_API_KEY\s*\r?\n\s+sync: false$/.test(geminiMentions[0][0].trimEnd())) throw new Error("GEMINI_API_KEY must appear once, with sync: false and no value");
 if ((yaml.match(/autoDeployTrigger: off/g) ?? []).length !== 2) throw new Error("both services must disable automatic deploys");
 if (!fs.existsSync(path.join(root, "Dockerfile.backend")) || !fs.existsSync(path.join(root, "frontend"))) throw new Error("Blueprint build paths are missing");
 console.log("Render Blueprint verification: passed");

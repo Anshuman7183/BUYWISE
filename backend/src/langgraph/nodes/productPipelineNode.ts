@@ -14,6 +14,8 @@ export function createProductPipelineNode(pipeline: ProductPipelineExecutor = pr
     return {
       rankedProductRecords: result.records,
       products: result.records.map((record) => record.product),
+      slightlyOverBudget: (result.slightlyOverRecords ?? []).map((record) => record.product),
+      closeMatches: (result.closeRecords ?? []).map((record) => record.product),
       sources: result.sources,
       warnings: result.warnings,
       productPipelineStatus: result.status

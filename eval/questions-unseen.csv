@@ -1,0 +1,21 @@
+id,question,expected_product,expected_budget,accepted_words,min,max,expect
+1,"bhai 25 hazar me accha sa phone dila do",phone,"max 25000",phone|smartphone|mobile,,25000,answer
+2,"need a silent keyboard for night work, can spend up to 2.5k",keyboard,"max 2500",keyboard,,2500,answer
+3,"do logo ke liye fridge 18000 tak",fridge,"max 18000",fridge|refrigerator,,18000,answer
+4,"my earphones broke, want new ones, not more than two thousand rupees",earphones,"max 2000",earphone|earbud,,2000,answer
+5,"27 inch screen for my desk below ₹20,000",monitor,"max 20000",monitor,,20000,answer
+6,"ऑफिस के लिए कुर्सी चाहिए 7000 से कम",office chair,"max 7000",chair,,7000,answer
+7,"something to boil water quickly, 1200 max",kettle,"max 1200",kettle,,1200,answer
+8,"pressure cookr 5 ltr 2200",pressure cooker,"max 2200",pressure cooker,,2200,answer
+9,"AC for a small bedroom, between 25000 and 35000",air conditioner,"25000 to 35000",air conditioner|ac,25000,35000,answer
+10,"running shoes size 9 wide feet 3500",running shoes,"max 3500",shoe,,3500,answer
+11,"5 kg se zyada wali washing machine, 15000 budget",washing machine,"max 15000, no minimum",washing machine,,15000,answer
+12,"watch for my brother's birthday around 3000",watch,"max 3000 to 3500",watch,,3000-3500,answer
+13,"cricket bat under 2500",cricket bat (not covered by the demo),"max 2500",cricket bat|bat,,2500,not-covered
+14,"bed for 2 people upto 20 thousand",bed (not covered by the demo),"max 20000",bed,,20000,not-covered
+15,"phone repair shop in Pune",decline,none,,,,decline
+16,"how do I reset my washing machine",decline,none,,,,decline
+17,"aaj mausam kaisa hai",decline,none,,,,decline
+18,"cancel my last order",decline,none,,,,decline
+19,"laptop ka full form kya hai",decline,none,,,,decline
+20,"show me a laptop for ₹500","laptop, budget too low, recommend nothing","max 500",laptop|notebook,,500,too-low

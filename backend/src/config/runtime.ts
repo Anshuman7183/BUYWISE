@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { BackendEnvironment, ConfiguredLLMProvider, KnowledgeEmbeddingProvider, KnowledgeRetrievalMode, ProductSourceProvider } from "./env";
 
 const providerSchema = z.enum(["gemini", "ollama", "mock"]);
-const productProviderSchema = z.enum(["mock", "google_shopping", "amazon"]);
+const productProviderSchema = z.enum(["mock", "shopify_catalog", "google_shopping", "amazon"]);
 const embeddingProviderSchema = z.enum(["none", "mock", "gemini"]);
 const retrievalModeSchema = z.enum(["lexical", "hybrid"]);
 const originSchema = z.string().trim().url().transform((value, context) => {
@@ -76,7 +76,7 @@ export function resolveRuntimeConfiguration(values: BackendEnvironment = process
     ADVISOR_MEMORY_PROVIDER: z.enum(["none", "redis"]).default("none"),
     KNOWLEDGE_RETRIEVAL_MODE: retrievalModeSchema.default("lexical"),
     KNOWLEDGE_EMBEDDING_PROVIDER: embeddingProviderSchema.default("none")
-  }).safeParse(values);
+  }).safeParse({ ...values, REQUIREMENT_LLM_PROVIDER: values.REQUIREMENT_LLM_PROVIDER ?? (values.GEMINI_API_KEY?.trim() ? "gemini" : undefined) });
   if (!input.success) throw new RuntimeConfigurationError("INVALID_RUNTIME_CONFIGURATION");
   let trustProxy: boolean | number;
   try { trustProxy = parseTrustProxy(values.TRUST_PROXY); } catch { throw new RuntimeConfigurationError("INVALID_RUNTIME_CONFIGURATION"); }

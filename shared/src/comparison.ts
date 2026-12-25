@@ -8,7 +8,9 @@ const Timestamp = z.string().datetime({ offset: true });
 
 export const ComparisonRequestSchema = z.object({
   products: z.array(ProductSchema).min(2).max(4),
-  requirements: ParsedRequirementsSchema
+  requirements: ParsedRequirementsSchema,
+  /** The original request, so a comparison ranks on the same words as the results. */
+  query: z.string().trim().min(1).max(500).optional()
 }).superRefine((request, ctx) => {
   const ids = new Set<string>();
   const keys = new Set<string>();

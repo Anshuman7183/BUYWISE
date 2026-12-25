@@ -21,7 +21,7 @@ export function HeroDecisionPreview() {
 
   return <section className="bw-preview glass-elevated" aria-label="Example BUYWISE decision preview">
     <div className="flex items-start justify-between gap-3">
-      <div><p className="bw-eyebrow">Example BUYWISE decision</p><h2 className="bw-section-title mt-1 text-xl">A clearer shortlist, in context</h2><p className="bw-muted mt-1 text-xs">Deterministic demonstration · not a live recommendation</p></div>
+      <div><p className="bw-eyebrow">Example BUYWISE decision</p><h2 className="bw-section-title mt-1 text-xl">A clearer shortlist, in context</h2><p className="bw-muted mt-1 text-xs">Demo data · not a live recommendation</p></div>
       <Sparkles className="bw-accent shrink-0" size={18} aria-hidden="true" />
     </div>
     <div className="bw-preview-modes mt-5" role="group" aria-label="Preview mode">
@@ -46,6 +46,6 @@ export function HeroDecisionPreview() {
         </article>;
       })}
     </div>
-    <p className="bw-muted mt-4 text-[11px]">Preview actions are local only. Run a search to compare real results.</p>
+    <p className="bw-muted mt-4 text-[11px]">Preview actions are local only. Run a search to see ranked sample results.</p>
   </section>;
 }

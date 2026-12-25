@@ -36,7 +36,15 @@ export const RecommendationResponseSchema = z.object({
   query: RequiredString,
   requirements: ParsedRequirementsSchema,
   products: z.array(ProductSchema),
+  /** Up to 10% above the maximum budget. Never mixed into `products`. */
+  slightlyOverBudget: z.array(ProductSchema).optional(),
+  /** Products in budget that miss a stated requirement. Never mixed into `products`. */
+  closeMatches: z.array(ProductSchema).optional(),
   summary: NullableString,
+  /** What turned the request into requirements. */
+  reader: z.enum(["gemini", "rules"]).optional(),
+  /** Set when the demo catalogue doesn't cover the product: requests it does cover. */
+  demoExamples: z.array(RequiredString).optional(),
   explanation: RecommendationExplanationSchema.nullable(),
   warnings: z.array(z.string().trim().min(1)),
   sources: z.array(RecommendationSourceSchema),

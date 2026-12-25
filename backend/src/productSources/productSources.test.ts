@@ -16,7 +16,7 @@ describe("product sources", () => {
     const source = new MockProductSource();
     const result = await source.search({ ...request, limit: 1 });
     expect(result.products).toHaveLength(1);
-    expect(result.products[0]?.merchant).toBe("Amazon");
+    expect(result.products[0]?.merchant).toBe("Sample store");
     expect(result.products.every((product) => product.imageUrl === null)).toBe(true);
   });
   it("maps Google Shopping products and preserves merchants and prices", async () => {

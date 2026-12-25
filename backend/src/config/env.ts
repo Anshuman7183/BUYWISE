@@ -43,7 +43,9 @@ export function resolveAdvisorMemoryConfiguration(values: BackendEnvironment = p
 loadBackendEnvironment();
 
 export type ConfiguredLLMProvider = "gemini" | "ollama" | "mock";
-export type ProductSourceProvider = "mock" | "google_shopping" | "amazon";
+export type ProductSourceProvider = "mock" | "shopify_catalog" | "google_shopping" | "amazon";
+/** Current free-tier model; override with GEMINI_MODEL. */
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 export type AdvisorMemoryProvider = "none" | "redis";
 export type KnowledgeRetrievalMode = "lexical" | "hybrid";
 export type KnowledgeEmbeddingProvider = "none" | "mock" | "gemini";
@@ -53,7 +55,7 @@ export function parseProductSourceProviders(value: string | undefined, legacyVal
   const warnings: string[] = [];
   const providers: ProductSourceProvider[] = [];
   for (const entry of configured.split(",").map((item) => item.trim()).filter(Boolean)) {
-    if (entry !== "mock" && entry !== "google_shopping" && entry !== "amazon") { warnings.push(`Unsupported product source '${entry}' was ignored.`); continue; }
+    if (entry !== "mock" && entry !== "shopify_catalog" && entry !== "google_shopping" && entry !== "amazon") { warnings.push(`Unsupported product source '${entry}' was ignored.`); continue; }
     if (!providers.includes(entry)) providers.push(entry);
   }
   if (providers.length === 0) providers.push("mock");
@@ -91,7 +93,8 @@ export const env = {
   SUPABASE_URL: process.env.SUPABASE_URL,
   SUPABASE_KEY: process.env.SUPABASE_KEY,
   LLM_PROVIDER: resolveLLMProvider(process.env.LLM_PROVIDER),
-  REQUIREMENT_LLM_PROVIDER: resolveLLMProvider(process.env.REQUIREMENT_LLM_PROVIDER, process.env.LLM_PROVIDER),
+  // With a Gemini key and no explicit choice, Gemini reads the request.
+  REQUIREMENT_LLM_PROVIDER: resolveLLMProvider(process.env.REQUIREMENT_LLM_PROVIDER, process.env.LLM_PROVIDER?.trim() || (process.env.GEMINI_API_KEY?.trim() ? "gemini" : undefined)),
   EXPLANATION_LLM_PROVIDER: resolveLLMProvider(process.env.EXPLANATION_LLM_PROVIDER, process.env.LLM_PROVIDER),
   ADVISOR_LLM_PROVIDER: resolveLLMProvider(process.env.ADVISOR_LLM_PROVIDER, process.env.LLM_PROVIDER),
   ADVISOR_MEMORY_PROVIDER: resolveAdvisorMemoryProvider(process.env.ADVISOR_MEMORY_PROVIDER),
@@ -105,12 +108,16 @@ export const env = {
   KNOWLEDGE_EMBEDDING_TIMEOUT_MS: parseBoundedInteger(process.env.KNOWLEDGE_EMBEDDING_TIMEOUT_MS, 15000, 1000, 60000),
   KNOWLEDGE_HYBRID_WEIGHTS: resolveKnowledgeWeights(process.env.KNOWLEDGE_HYBRID_LEXICAL_WEIGHT, process.env.KNOWLEDGE_HYBRID_VECTOR_WEIGHT),
   GEMINI_API_KEY: process.env.GEMINI_API_KEY,
-  GEMINI_MODEL: process.env.GEMINI_MODEL,
+  GEMINI_MODEL: process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL,
   OLLAMA_BASE_URL: process.env.OLLAMA_BASE_URL || "http://localhost:11434",
   OLLAMA_MODEL: process.env.OLLAMA_MODEL,
-  PRODUCT_SOURCE_PROVIDER: process.env.PRODUCT_SOURCE_PROVIDER === "google_shopping" || process.env.PRODUCT_SOURCE_PROVIDER === "amazon" ? process.env.PRODUCT_SOURCE_PROVIDER as "google_shopping" | "amazon" : "mock" as const,
+  PRODUCT_SOURCE_PROVIDER: ["shopify_catalog", "google_shopping", "amazon"].includes(process.env.PRODUCT_SOURCE_PROVIDER ?? "") ? process.env.PRODUCT_SOURCE_PROVIDER as "shopify_catalog" | "google_shopping" | "amazon" : "mock" as const,
   PRODUCT_SOURCE_PROVIDERS: parseProductSourceProviders(process.env.PRODUCT_SOURCE_PROVIDERS, process.env.PRODUCT_SOURCE_PROVIDER).providers,
   PRODUCT_SOURCE_CONFIGURATION_WARNINGS: parseProductSourceProviders(process.env.PRODUCT_SOURCE_PROVIDERS, process.env.PRODUCT_SOURCE_PROVIDER).warnings,
   PRODUCT_SOURCE_TIMEOUT_MS: Number.parseInt(process.env.PRODUCT_SOURCE_TIMEOUT_MS || "15000", 10) || 15000,
+  SHOPIFY_AGENT_PROFILE_URL: process.env.SHOPIFY_AGENT_PROFILE_URL?.trim(),
+  SHOPIFY_CLIENT_ID: process.env.SHOPIFY_CLIENT_ID?.trim(),
+  SHOPIFY_CLIENT_SECRET: process.env.SHOPIFY_CLIENT_SECRET?.trim(),
+  SHOPIFY_CATALOG_TIMEOUT_MS: parseBoundedInteger(process.env.SHOPIFY_CATALOG_TIMEOUT_MS, 12000, 1000, 30000),
   SERPAPI_TIMEOUT_MS: Number.parseInt(process.env.SERPAPI_TIMEOUT_MS || "12000", 10) || 12000
 };

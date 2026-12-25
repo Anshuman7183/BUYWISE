@@ -21,6 +21,10 @@ export interface ProductCandidate {
   delivery: string | null;
   availability?: string | null;
   snippet: string | null;
+  /** Only the demo catalogue has these today. */
+  specifications?: Record<string, string>;
+  /** When the source was asked, if that was before now (a cached result). */
+  checkedAt?: string;
 }
 
 export interface ProductSourceResult {

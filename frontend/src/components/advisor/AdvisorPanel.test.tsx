@@ -18,6 +18,16 @@ describe("AdvisorPanel", () => {
     await waitFor(() => expect(advisorMock.ask).toHaveBeenCalledTimes(1));
     const request = advisorMock.ask.mock.calls[0][0]; expect(request.originalQuery.toLowerCase()).toContain("laptop"); expect(request.products.length).toBeGreaterThan(0); expect(request.products.map((product: { id: string }) => product.id)).toEqual(response.products.slice(0, 5).map((product) => product.id)); expect(request.requirements).toBeTruthy(); expect(request.message).toBe("Is 16 GB memory enough for coding and college?"); expect(request.history).toEqual([]); expect(JSON.stringify(request)).not.toContain("citations");
   });
+  it("sends every option on the page, with a selected near miss", async () => {
+    advisorMock.ask.mockResolvedValue({ reply: null, citations: [], warning: null, sessionId: null, generatedAt: "2026-08-03T00:00:00Z" });
+    const many = Array.from({ length: 7 }, (_, index) => ({ ...response.products[0]!, id: `p${index}`, canonicalKey: `p${index}` }));
+    const near = { ...many[0]!, id: "near", canonicalKey: "near" };
+    const explanation = { overview: "x", products: many.map((product) => ({ productId: product.id, summary: "s", strengths: [], tradeoffs: [] })) };
+    render(<AppProviders><AdvisorPanel response={{ ...response, products: many, explanation }} selectedProducts={[many[6]!, near]} comparison={null} onSearch={() => undefined} onCompare={() => undefined} /></AppProviders>);
+    fireEvent.click(screen.getByRole("button", { name: "Which one is cheaper?" }));
+    await waitFor(() => expect(advisorMock.ask).toHaveBeenCalledTimes(1));
+    expect(advisorMock.ask.mock.calls[0][0].products.map((product: { id: string }) => product.id)).toEqual(["p0", "p1", "p2", "p3", "p4", "p5", "p6", "near"]);
+  });
   it("retains a returned session and sends it on the next request", async () => {
     advisorMock.ask.mockReset().mockResolvedValue({ reply: { answer: "Facts", referencedProductIds: [], nextAction: "none", suggestedQuery: null }, warning: null, sessionId: "11111111-1111-4111-8111-111111111111", generatedAt: "2026-08-03T00:00:00Z" });
     render(<AppProviders><AdvisorPanel response={response} selectedProducts={[]} comparison={null} onSearch={() => undefined} onCompare={() => undefined} /></AppProviders>);

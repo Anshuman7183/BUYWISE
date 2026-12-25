@@ -11,7 +11,7 @@ import { getMockRecommendation } from "./mockRecommendationService";
 
 export type DataMode = "mock" | "api";
 
-export type RecommendationClientErrorKind = "invalid-request" | "connection" | "aborted" | "malformed-response" | "server";
+export type RecommendationClientErrorKind = "invalid-request" | "connection" | "aborted" | "malformed-response" | "limit" | "server";
 
 export class RecommendationClientError extends Error {
   readonly kind: RecommendationClientErrorKind;
@@ -56,11 +56,12 @@ export async function fetchRecommendation(
     }
     if (error instanceof RecommendationClientError) throw error;
     if (axios.isAxiosError(error) && error.response) {
+      const kind = error.response.status === 429 ? "limit" : error.response.status >= 500 ? "server" : "invalid-request";
       const parsedError = ApiErrorSchema.safeParse(error.response.data);
       if (parsedError.success) {
-        throw new RecommendationClientError(error.response.status >= 500 ? "server" : "invalid-request", parsedError.data.error.message, { cause: error });
+        throw new RecommendationClientError(kind, parsedError.data.error.message, { cause: error });
       }
-      throw new RecommendationClientError(error.response.status >= 500 ? "server" : "invalid-request", "The backend rejected this request.", { cause: error });
+      throw new RecommendationClientError(kind, "The backend rejected this request.", { cause: error });
     }
     if (axios.isAxiosError(error)) throw new RecommendationClientError("connection", "The backend is unavailable.", { cause: error });
     throw new RecommendationClientError("server", "Unable to load recommendations.", { cause: error });

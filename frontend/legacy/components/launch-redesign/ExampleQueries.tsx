@@ -4,7 +4,7 @@ const examples = [
   "Best laptop under ₹70,000 for coding and gaming",
   "Lightweight laptop for college with long battery life",
   "Noise-cancelling headphones under ₹10,000",
-  "Best monitor for programming and content creation"
+  "mummy ke liye 5000 ke andar mixer grinder"
 ];
 
 export function ExampleQueries({ onSelect }: { onSelect: (query: string) => void }) {

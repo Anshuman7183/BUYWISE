@@ -1,3 +1,4 @@
+import { demoExamples, findSamples } from "../demo/sampleCatalogue";
 import express, { type Request, type Response } from "express";
 import { randomUUID } from "node:crypto";
 import {
@@ -72,14 +73,21 @@ export function createRecommendationsRouter(parser: RequirementParsingService = 
       durationMs: result.explanationDurationMs ?? 0
     });
     const warnings = [...result.warnings];
-    if (parsedRequirements.usedFallback) warnings.unshift("AI requirement parsing was unavailable; basic local parsing was used.");
+    if (parsedRequirements.usedFallback) warnings.unshift("Understanding is limited right now: simple rules are reading your request, so it may miss part of what you asked.");
+
+    const notCovered = result.sources.some((source) => source.name === "mock") && Boolean(parsedRequirements.requirements.productTerms?.length)
+      && findSamples(parsedRequirements.requirements.productTerms, parsedRequirements.requirements.category).length === 0;
 
     const response = RecommendationResponseSchema.safeParse({
       requestId,
       query,
       requirements: parsedRequirements.requirements,
       products: result.products,
+      slightlyOverBudget: result.slightlyOverBudget,
+      closeMatches: result.closeMatches,
       summary: null,
+      reader: parsedRequirements.provider === "gemini" ? "gemini" : "rules",
+      ...(notCovered ? { demoExamples } : {}),
       explanation: result.explanation,
       warnings: [...new Set(warnings)],
       sources: result.sources,

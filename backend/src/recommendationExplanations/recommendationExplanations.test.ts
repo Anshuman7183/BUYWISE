@@ -10,12 +10,16 @@ const context = buildExplanationContext("Best laptop", requirements, [record("on
 
 describe("recommendation explanations", () => {
   it("bounds context, preserves order, and excludes sensitive fields", () => {
-    const result = buildExplanationContext("query", requirements, Array.from({ length: 7 }, (_, i) => record(String(i), i + 1)));
+    const result = buildExplanationContext("query", requirements, Array.from({ length: 7 }, (_, i) => { const live = record(String(i), i + 1); return { ...live, product: { ...live.product, source: "shopify_catalog" } }; }));
     expect(result.products).toHaveLength(5);
     expect(result.products.map((p) => p.productId)).toEqual(["0", "1", "2", "3", "4"]);
     expect(JSON.stringify(result)).not.toContain("productUrl");
     expect(JSON.stringify(result)).not.toContain("provenance");
     expect(JSON.stringify(result)).not.toContain("breakdown");
+  });
+  it("explains every sample product, because samples cost nothing to explain", () => {
+    const samples = Array.from({ length: 7 }, (_, i) => { const item = record(String(i), i + 1); return { ...item, product: { ...item.product, source: "mock" } }; });
+    expect(buildExplanationContext("query", requirements, samples).products).toHaveLength(7);
   });
   it("does not mutate ranked records", () => { const input = [record("one", 1)]; const before = JSON.stringify(input); buildExplanationContext("q", requirements, input); expect(JSON.stringify(input)).toBe(before); });
   it("produces deterministic grounded mock output", async () => { const provider = new MockExplanationProvider(); const first = await provider.generateExplanation(context); const second = await provider.generateExplanation(context); expect(first).toEqual(second); expect(first.products[0]?.strengths).toContain("Within budget"); expect(first.products[1]?.tradeoffs).toContain("Current price is unavailable"); });

@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, LoaderCircle, Search } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useEffect } from "react";
 import {
@@ -14,45 +14,32 @@ interface SearchFormProps {
 }
 
 export function SearchForm({ onSubmit, isLoading, initialQuery = "" }: SearchFormProps) {
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors }
-  } = useForm<RecommendationRequest>({
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<RecommendationRequest>({
     resolver: zodResolver(RecommendationRequestSchema),
     defaultValues: { query: initialQuery }
   });
-  useEffect(() => { reset({ query: initialQuery }); if (initialQuery) document.getElementById("recommendation-query")?.focus(); }, [initialQuery, reset]);
+  useEffect(() => { reset({ query: initialQuery }); }, [initialQuery, reset]);
 
   return (
-    <form onSubmit={handleSubmit(({ query }) => onSubmit(query))} noValidate className="w-full">
+    <form role="search" onSubmit={handleSubmit(({ query }) => onSubmit(query))} noValidate className="w-full">
       <label htmlFor="recommendation-query" className="sr-only">What are you shopping for?</label>
-      <div className="bw-search-shell glass-elevated flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="bw-search-input-wrap">
-          <Search size={21} className="bw-muted shrink-0" aria-hidden="true" />
-          <input
-            id="recommendation-query"
-            {...register("query")}
-            placeholder="e.g. Best laptop under ₹70,000 for coding and gaming"
-            className="bw-input text-base"
-            autoComplete="off"
-          />
-        </div>
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="bw-btn bw-btn-primary glass-control glass-control-primary min-h-14 rounded-[var(--bw-radius-lg)] px-6"
-        >
-          {isLoading ? "Finding options…" : "Find my options"}
-          <ArrowRight size={18} aria-hidden="true" />
+      <div className="bw-search">
+        <Search size={21} className="bw-muted shrink-0" aria-hidden="true" />
+        <input
+          id="recommendation-query"
+          {...register("query")}
+          placeholder="What do you need?"
+          aria-invalid={errors.query ? true : undefined}
+          aria-describedby={errors.query ? "query-error" : undefined}
+          autoComplete="off"
+          enterKeyHint="search"
+        />
+        <button type="submit" disabled={isLoading} aria-label="Find my options" className="bw-btn bw-btn-primary">
+          {isLoading ? <LoaderCircle size={18} className="bw-spin" aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
+          <span className="bw-search-text">{isLoading ? "Searching" : "Find my options"}</span>
         </button>
       </div>
-      {errors.query && (
-        <p role="alert" className="mt-2 px-4 text-sm font-medium" style={{ color: "var(--bw-error)" }}>
-          {errors.query.message}
-        </p>
-      )}
+      {errors.query && <p id="query-error" role="alert" className="bw-field-error">{errors.query.message}</p>}
     </form>
   );
 }

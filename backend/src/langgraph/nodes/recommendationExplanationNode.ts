@@ -3,13 +3,16 @@ import { buildExplanationContext, RecommendationExplanationService, validateGrou
 import type { RecommendationExplanationServiceResult } from "../../recommendationExplanations";
 import { createExplanationProvider } from "../../recommendationExplanations";
 import type { State } from "../state";
+import { containsCatalogData } from "../../productSources/catalogData";
+import { MockExplanationProvider } from "../../recommendationExplanations/providers/mockExplanationProvider";
 
 export type RecommendationExplanationExecutor = Pick<RecommendationExplanationService, "generate">;
 
 const safeWarning = "Recommendation explanations are unavailable.";
 
 export function createRecommendationExplanationNode(
-  explanationService: RecommendationExplanationExecutor = new RecommendationExplanationService(createExplanationProvider())
+  explanationService: RecommendationExplanationExecutor = new RecommendationExplanationService(createExplanationProvider()),
+  localService: RecommendationExplanationExecutor = new RecommendationExplanationService(new MockExplanationProvider())
 ) {
   return async (state: State, config?: RunnableConfig) => {
     const rankedRecords = state.rankedProductRecords ?? [];
@@ -20,7 +23,7 @@ export function createRecommendationExplanationNode(
     try {
       const context = buildExplanationContext(state.query, state.requirements, rankedRecords);
       const options = config?.signal ? { signal: config.signal } : {};
-      const result: RecommendationExplanationServiceResult = await explanationService.generate(context, options);
+      const result: RecommendationExplanationServiceResult = await (containsCatalogData(rankedRecords.map((record) => record.product)) ? localService : explanationService).generate(context, options);
       const explanation = result.explanation ? validateGroundedExplanation(result.explanation, context) : null;
       return {
         recommendationExplanation: explanation,

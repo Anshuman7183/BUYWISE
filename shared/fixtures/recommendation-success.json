@@ -10,15 +10,15 @@
   },
   "products": [
     {
-      "id": "sample-laptop-lenovo-loq",
-      "canonicalKey": "lenovo-loq-15irx9",
-      "title": "Lenovo LOQ 15IRX9 Gaming Laptop",
-      "brand": "Lenovo",
-      "model": "15IRX9",
+      "id": "sample-laptop-zentro",
+      "canonicalKey": "zentro-game-16",
+      "title": "Zentro Game 16 Gaming Laptop",
+      "brand": "Zentro",
+      "model": "Game 16",
       "category": "laptop",
       "source": "mock-shopping",
-      "merchant": "Sample Electronics",
-      "seller": "Sample Electronics Pvt Ltd",
+      "merchant": "Sample store",
+      "seller": "Sample store Pvt Ltd",
       "price": 67990,
       "originalPrice": 74990,
       "currency": "INR",
@@ -26,7 +26,7 @@
       "reviewCount": 1280,
       "availability": "In stock",
       "imageUrl": null,
-      "productUrl": "https://example.com/products/lenovo-loq-15irx9",
+      "productUrl": "https://example.com/products/zentro-game-16",
       "specifications": {
         "processor": "Intel Core i7-13650HX",
         "memory": "16 GB DDR5",
@@ -37,15 +37,15 @@
       "dataCompleteness": 1
     },
     {
-      "id": "sample-laptop-asus-tuf",
-      "canonicalKey": "asus-tuf-a15-fa566",
-      "title": "ASUS TUF Gaming A15 Laptop",
-      "brand": "ASUS",
-      "model": "FA566",
+      "id": "sample-laptop-kivora-tuf",
+      "canonicalKey": "kivora-game-15",
+      "title": "Kivora Game 15 Laptop",
+      "brand": "Kivora",
+      "model": "Game 15",
       "category": "laptop",
       "source": "mock-shopping",
-      "merchant": "Demo Market",
-      "seller": "Demo Market Retail",
+      "merchant": "Sample store",
+      "seller": "Sample store Retail",
       "price": 62990,
       "originalPrice": 69990,
       "currency": "INR",
@@ -53,7 +53,7 @@
       "reviewCount": 965,
       "availability": "In stock",
       "imageUrl": null,
-      "productUrl": "https://example.com/products/asus-tuf-a15-fa566",
+      "productUrl": "https://example.com/products/kivora-game-15",
       "specifications": {
         "processor": "AMD Ryzen 7 7735HS",
         "memory": "16 GB DDR5",
@@ -64,14 +64,14 @@
       "dataCompleteness": 0.98
     },
     {
-      "id": "sample-laptop-acer-aspire",
-      "canonicalKey": "acer-aspire-7-a715",
-      "title": "Acer Aspire 7 Performance Laptop",
-      "brand": "Acer",
-      "model": "A715",
+      "id": "sample-laptop-velmi",
+      "canonicalKey": "velmi-pro-15",
+      "title": "Velmi Pro 15 Performance Laptop",
+      "brand": "Velmi",
+      "model": "Pro 15",
       "category": "laptop",
       "source": "mock-shopping",
-      "merchant": "Campus Tech Store",
+      "merchant": "Sample store",
       "seller": null,
       "price": 55990,
       "originalPrice": null,
@@ -80,7 +80,7 @@
       "reviewCount": 642,
       "availability": "In stock",
       "imageUrl": null,
-      "productUrl": "https://example.com/products/acer-aspire-7-a715",
+      "productUrl": "https://example.com/products/velmi-pro-15",
       "specifications": {
         "processor": "AMD Ryzen 5 5625U",
         "memory": "16 GB DDR4",
@@ -91,19 +91,19 @@
       "dataCompleteness": 0.9
     }
   ],
-  "summary": "The Lenovo LOQ is the strongest sample match for coding and occasional gaming under the requested budget.",
+  "summary": "The Zentro Game 16 is the strongest sample match for coding and occasional gaming under the requested budget.",
   "explanation": {
     "overview": "These options match the requested coding and gaming use within the stated budget.",
     "products": [
-      { "productId": "sample-laptop-lenovo-loq", "summary": "Ranked first with explicit 16 GB memory, SSD storage, and dedicated graphics.", "strengths": ["16 GB DDR5", "512 GB SSD", "Dedicated GPU"], "tradeoffs": [] },
-      { "productId": "sample-laptop-asus-tuf", "summary": "A balanced in-budget option with explicit memory, SSD storage, and dedicated graphics.", "strengths": ["16 GB DDR5", "512 GB SSD", "Dedicated GPU"], "tradeoffs": [] },
-      { "productId": "sample-laptop-acer-aspire", "summary": "The lowest-priced option with explicit memory, SSD storage, and dedicated graphics.", "strengths": ["16 GB DDR4", "512 GB SSD", "Dedicated GPU"], "tradeoffs": [] }
+      { "productId": "sample-laptop-zentro", "summary": "Ranked first with explicit 16 GB memory, SSD storage, and dedicated graphics.", "strengths": ["16 GB DDR5", "512 GB SSD", "Dedicated GPU"], "tradeoffs": [] },
+      { "productId": "sample-laptop-kivora-tuf", "summary": "A balanced in-budget option with explicit memory, SSD storage, and dedicated graphics.", "strengths": ["16 GB DDR5", "512 GB SSD", "Dedicated GPU"], "tradeoffs": [] },
+      { "productId": "sample-laptop-velmi", "summary": "The lowest-priced option with explicit memory, SSD storage, and dedicated graphics.", "strengths": ["16 GB DDR4", "512 GB SSD", "Dedicated GPU"], "tradeoffs": [] }
     ]
   },
   "warnings": [],
   "sources": [
-    { "name": "Sample Electronics", "status": "success", "productCount": 2, "message": null },
-    { "name": "Demo Market", "status": "success", "productCount": 1, "message": null }
+    { "name": "Sample store", "status": "success", "productCount": 2, "message": null },
+    { "name": "Sample store", "status": "success", "productCount": 1, "message": null }
   ],
   "generatedAt": "2026-08-02T10:00:05Z"
 }

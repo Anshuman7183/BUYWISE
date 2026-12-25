@@ -1,7 +1,6 @@
 node_modules/
 dist/
 build/
-ROADMAP.md
 .env
 .env.local
 backend/.env
@@ -13,3 +12,5 @@ e2e/playwright-report/
 .vscode/
 .idea
 __pycache__/
+eval/*.local.md
+eval/*.local.json
