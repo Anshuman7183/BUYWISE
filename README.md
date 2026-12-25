@@ -17,18 +17,20 @@ Not deployed yet: there is no public website.
 
 ## Measured
 
-100 shopping questions with expected answers checked by hand, using the local request parser and
-the live catalog ([questions](eval/questions.csv), [results](eval/RESULTS.md)):
+Development scores: the questions were seen while the readers were being built, so they are not an
+estimate for new questions.
 
-| Measure | First run | Now |
-| --- | --- | --- |
-| Declined when it should | 59.4% (19/32) | 100% (32/32) |
-| Gave an answer when it could | 100% | 100% |
-| Right kind of product (title check) | 99.8% | 99.8% |
-| Inside the budget | 100% | 100% |
+| Set | Measure | Word rules | Gemini |
+| --- | --- | --- | --- |
+| [100 questions](eval/questions.csv), checked by hand ([results](eval/RESULTS.md)) | Declined when it should | 100% (32/32) | 93.8% (30/32) |
+| | Gave an answer when it could | 100% (68/68) | 95.6% (65/68) |
+| [34 Hindi, Hinglish, typo and off-topic](eval/questions-dev.csv) ([results](eval/RESULTS-dev.md)) | Read the product correctly | 68.2% (15/22) | 100% (22/22) |
+| | Gave an answer when it could | 59.1% (13/22) | 95.5% (21/22) |
+| [20 more](eval/questions-new.csv) ([results](eval/RESULTS-new.md)) | Gave an answer when it could | 87.5% (7/8) | 100% (8/8) |
 
-The rules were changed after seeing the failures, so "Now" is not a fair estimate for new questions.
-The title check only looks for the product word, so it does not measure whether a product is any good.
+The word rules score highly on the first set because they were adjusted to it: their first run declined
+only 59.4% of the time when it should have. The title check only looks for the product word, so it
+does not measure whether a product is any good.
 
 ## Run it (PowerShell)
 
@@ -49,13 +51,17 @@ In `backend/.env`:
   needs a free `SHOPIFY_CLIENT_ID` and `SHOPIFY_CLIENT_SECRET`.
 - Better understanding of requests: set `GEMINI_API_KEY` from
   [Google AI Studio](https://aistudio.google.com/api-keys), and remove any
-  `REQUIREMENT_LLM_PROVIDER=mock` or `LLM_PROVIDER=mock` line.
+  `REQUIREMENT_LLM_PROVIDER=mock` or `LLM_PROVIDER=mock` line. To score it:
+  `npm run build; node eval/run.js main --gemini`.
 
 ## How it works
 
-The request is turned into requirements (Gemini, or local rules). Product sources are searched,
-results are normalised, deduplicated and ranked, and then filtered for match and budget. The React
-app and the Express API share Zod contracts in `shared/`.
+1. Gemini reads the request (English, Hindi or Hinglish) into a product, a budget and requirements.
+2. If Gemini fails or hits its limit, simple word rules read it instead, and the page says so.
+3. If no product was asked for, nothing is searched or recommended.
+4. Products are fetched, normalised, deduplicated and ranked, then filtered for match and budget.
+
+The React app and the Express API share Zod contracts in `shared/`.
 
 ## Checks
 
@@ -72,8 +78,8 @@ On Windows the browser test runner can hang after it finishes; press Ctrl+C once
 - Matching reads product titles, so brand, size and features are not strictly enforced.
 - Detailed scoring and the buying guide cover laptops only.
 - Laptop listings from the catalog can be poor, including used machines.
-- The local parser works from word lists and simple rules. It can treat a non-shopping request as a
-  product ("write me a poem", "cheap flight to Goa"), and unusual phrasing may be misread.
+- Gemini can put a broad word first ("ring" for "gold ring"), which gives wrong or empty results.
+- The backup word rules handle plain English best. They miss most Hinglish and Hindi phrasing.
 - The minimum sensible budgets (for example ₹8,000 for a laptop) are rules of thumb for a few products.
 - Signing in to Shopify is tested with a fake server only, not yet with real credentials.
 - With free-tier Gemini, Google may use your request text to improve its products. Don't type anything private.

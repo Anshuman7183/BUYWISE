@@ -13,3 +13,4 @@ e2e/playwright-report/
 .idea
 __pycache__/
 eval/*.local.md
+eval/*.local.json

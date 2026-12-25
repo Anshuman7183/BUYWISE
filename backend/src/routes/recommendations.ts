@@ -72,7 +72,7 @@ export function createRecommendationsRouter(parser: RequirementParsingService = 
       durationMs: result.explanationDurationMs ?? 0
     });
     const warnings = [...result.warnings];
-    if (parsedRequirements.usedFallback) warnings.unshift("AI requirement parsing was unavailable; basic local parsing was used.");
+    if (parsedRequirements.usedFallback) warnings.unshift("Understanding is limited right now: simple rules are reading your request, so it may miss part of what you asked.");
 
     const response = RecommendationResponseSchema.safeParse({
       requestId,

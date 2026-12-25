@@ -31,6 +31,7 @@ const checks = [
   [/key: PRODUCT_SOURCE_PROVIDERS\s+value: shopify_catalog\s/, "real product source only"],
   [/key: SHOPIFY_CLIENT_ID\s+sync: false/, "Shopify client ID entered in the dashboard"],
   [/key: SHOPIFY_CLIENT_SECRET\s+sync: false/, "Shopify client secret entered in the dashboard"],
+  [/key: REQUIREMENT_LLM_PROVIDER\s+value: gemini\s/, "Gemini reads requests"],
   [/autoDeployTrigger: off/g, "auto deploy disabled"]
 ];
 for (const [pattern, label] of checks) if (!pattern.test(yaml)) throw new Error(`missing ${label}`);
@@ -38,7 +39,10 @@ if (/property\s*:/.test(corsBlock) || /property\s*:/.test(backendUrlBlock)) thro
 if (!/fromService:\s*\n\s+type: web\s*\n\s+name: buywise-web-staging\s*\n\s+envVarKey: RENDER_EXTERNAL_URL/.test(corsBlock)) throw new Error("CORS must use the frontend RENDER_EXTERNAL_URL reference");
 if (!/fromService:\s*\n\s+type: web\s*\n\s+name: buywise-api-staging\s*\n\s+envVarKey: RENDER_EXTERNAL_URL/.test(backendUrlBlock)) throw new Error("frontend API URL must use the backend RENDER_EXTERNAL_URL reference");
 if (/localhost|127\.0\.0\.1/i.test(yaml)) throw new Error("production Blueprint must not contain localhost URLs");
-for (const forbidden of [/onrender\.com/i, /redis/i, /postgres/i, /database/i, /:\s*\*\s*$/m, /GEMINI_API_KEY\s*:/i, /SERPAPI_API_KEY\s*:/i]) if (forbidden.test(yaml)) throw new Error(`forbidden Blueprint content matched ${forbidden}`);
+for (const forbidden of [/onrender\.com/i, /redis/i, /postgres/i, /database/i, /:\s*\*\s*$/m, /SERPAPI_API_KEY\s*:/i]) if (forbidden.test(yaml)) throw new Error(`forbidden Blueprint content matched ${forbidden}`);
+// The Gemini key may only be named, to be typed into Render's dashboard.
+const geminiMentions = [...yaml.matchAll(/GEMINI_API_KEY[^\n]*\n?[^\n]*/g)];
+if (geminiMentions.length !== 1 || !/^GEMINI_API_KEY\s*\r?\n\s+sync: false$/.test(geminiMentions[0][0].trimEnd())) throw new Error("GEMINI_API_KEY must appear once, with sync: false and no value");
 if ((yaml.match(/autoDeployTrigger: off/g) ?? []).length !== 2) throw new Error("both services must disable automatic deploys");
 if (!fs.existsSync(path.join(root, "Dockerfile.backend")) || !fs.existsSync(path.join(root, "frontend"))) throw new Error("Blueprint build paths are missing");
 console.log("Render Blueprint verification: passed");

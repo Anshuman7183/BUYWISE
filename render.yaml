@@ -25,7 +25,12 @@ services:
       - key: SHOPIFY_CLIENT_SECRET
         sync: false
       - key: REQUIREMENT_LLM_PROVIDER
-        value: mock
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      # Typed into Render's dashboard. Never commit it.
+      - key: GEMINI_API_KEY
+        sync: false
       - key: EXPLANATION_LLM_PROVIDER
         value: mock
       - key: ADVISOR_LLM_PROVIDER

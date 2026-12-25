@@ -1,5 +1,6 @@
 import { Check, ShieldCheck } from "lucide-react";
 import { useState } from "react";
+import { frontendRuntime } from "../../config/runtime";
 import { ExampleQueries } from "./ExampleQueries";
 import { SearchForm } from "./SearchForm";
 import { CategoryLaunchers } from "../home/CategoryLaunchers";
@@ -26,6 +27,7 @@ export function SearchHero({ onSubmit, isLoading }: SearchHeroProps) {
         </p>
         <div className="mt-8 max-w-3xl">
           <SearchForm onSubmit={onSubmit} isLoading={isLoading} initialQuery={initialQuery} />
+          {frontendRuntime.dataMode === "api" && <p className="bw-muted mt-2 text-xs">Your request is processed by Google Gemini. Don’t type private details.</p>}
           <ExampleQueries onSelect={onSubmit} />
         </div>
         <div className="bw-muted mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs">

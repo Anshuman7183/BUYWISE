@@ -81,7 +81,7 @@ describe("canonical recommendation route", () => {
     graphMock.mockResolvedValueOnce({ products: [], rankedProductRecords: [], sources: [], warnings: ["pipeline warning", "pipeline warning"], productPipelineStatus: "failed" });
     const response = await request(app).post("/api/recommendations").send({ query: "laptop" });
     expect(response.status).toBe(200);
-    expect(response.body.warnings).toEqual(["AI requirement parsing was unavailable; basic local parsing was used.", "pipeline warning"]);
+    expect(response.body.warnings).toEqual(["Understanding is limited right now: simple rules are reading your request, so it may miss part of what you asked.", "pipeline warning"]);
   });
 
   it.each([

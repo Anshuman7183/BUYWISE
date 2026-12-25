@@ -1,13 +1,12 @@
 import { ParsedRequirementsSchema, type ParsedRequirements } from "@buywise/contracts";
 import type { LLMProvider } from "../types";
+import { readAmounts } from "./amounts";
 
 const categories: Array<[RegExp, string]> = [[/\b(laptop|notebook)\b/i, "laptop"], [/\b(smartphone|smart phone|mobile|phone)\b/i, "smartphone"], [/\b(headphones?|earbuds?)\b/i, "headphones"], [/\bmonitors?\b/i, "monitor"], [/\b(keyboards?)\b/i, "keyboard"]];
 const uses = ["coding", "gaming", "college", "editing", "travel", "office work"];
 const priorities = ["battery", "performance", "camera", "portability", "display", "comfort", "value"];
 const accessoryAfter = /^\s+(bag|sleeve|stand|case|cover|charger|table|cooler|cooling|skin|holder|strap|mount|pouch)\b/i;
 const filler = new Set("which what whats best good great top nice cheap budget new should shall can could would do does i we me my you a an the some any buy get want need looking find show suggest recommend please is are it of to in on and or something anything product products one option options".split(" "));
-const minimumPhrase = /(?:above|over|at least|more than|minimum|min)\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d+)?k?)\b(?!\s*(?:gb|tb|hz|mah|w\b|inch|star|hour))/i;
-const budgetPhrase = /(?:between|from)\s*(?:₹|rs\.?|inr)?\s*[\d,.]+k?\s*(?:and|to|-)\s*(?:₹|rs\.?|inr)?\s*[\d,.]+k?|(?:under|below|upto|up to|within|less than|around|above|over|at least|more than|minimum)\s*(?:₹|rs\.?|inr)?\s*[\d,.]+k?|₹\s*[\d,.]+k?/gi;
 
 // Polite openers carry no meaning. They are removed before deciding what was asked.
 const openers = [
@@ -41,11 +40,10 @@ const isShopping = (text: string, hasBudget: boolean): boolean => !notShopping.s
 
 /** The words naming the product, or "" when the request names none. */
 function productPhrase(query: string): string {
-  const text = query.toLowerCase().replace(budgetPhrase, " ").split(/\bfor\b|\bwith\b|[?.!,]/)[0] ?? "";
+  const text = readAmounts(query.toLowerCase()).rest.split(/\bfor\b|\bwith\b|[?.!,]/)[0] ?? "";
   return text.split(/[^a-z0-9-]+/).filter((word) => word && !filler.has(word)).slice(0, 4).join(" ");
 }
 
-function amount(value: string): number { const v = value.replace(/,/g, "").toLowerCase(); return Math.round(Number.parseFloat(v) * (v.endsWith("k") ? 1000 : 1)); }
 
 export class MockLLMProvider implements LLMProvider {
   readonly name = "mock" as const;
@@ -58,13 +56,10 @@ export class MockLLMProvider implements LLMProvider {
     const request = withoutOpeners(text);
     const words = category ? found![0].toLowerCase() : productPhrase(request);
     const named = words === "ac" ? "air conditioner" : words;
-    const phrase = isShopping(request, budgetPhrase.test(lower)) ? named : "";
-    budgetPhrase.lastIndex = 0;
+    const phrase = isShopping(request, readAmounts(lower).max !== null) ? named : "";
     const productTerms = phrase ? [phrase] : [];
-    const range = text.match(/(?:between|from)\s*₹?\s*([\d,]+(?:\.\d+)?)\s*(?:and|to|-)\s*₹?\s*([\d,]+(?:\.\d+)?)/i);
-    const upper = text.match(/(?:under|below|upto|up to|within|less than)\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d+)?k?)/i);
-    const lowest = text.match(minimumPhrase)?.[1];
-    const budget = { min: range?.[1] ? amount(range[1]) : lowest ? amount(lowest) : null, max: range?.[2] ? amount(range[2]) : upper?.[1] ? amount(upper[1]) : null, currency: "INR" as const };
+    const { min, max } = readAmounts(text);
+    const budget = { min, max, currency: "INR" as const };
     const intendedUses = uses.filter((value) => lower.includes(value));
     const foundPriorities = priorities.filter((value) => lower.includes(value));
     const constraints = [lower.includes("lightweight") || lower.includes("light weight") ? "lightweight" : null, lower.includes("long battery life") || lower.includes("all-day battery") ? "long battery life" : null, lower.includes("wireless") ? "wireless" : null].filter((value): value is string => value !== null);

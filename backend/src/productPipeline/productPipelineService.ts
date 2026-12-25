@@ -22,6 +22,9 @@ export class ProductPipelineService {
   async process(request: ProductPipelineRequest, options: ProductPipelineOptions = {}): Promise<ProductPipelineResult> {
     const started = Date.now(); const finalLimit = boundedLimit(request.limit); const candidateLimit = Math.min(finalLimit * 2, 30);
     const sourceOptions = { ...(options.signal ? { signal: options.signal } : {}), ...(options.timeoutMs !== undefined ? { timeoutMs: options.timeoutMs } : {}) };
+    if (request.requirements.productTerms?.length === 0) {
+      return { status: "success", records: [], slightlyOverRecords: [], sources: [], warnings: ["I couldn't tell which product you're looking for, so nothing is recommended. Try naming it."], metrics: { candidateCount: 0, normalizedCount: 0, rejectedCount: 0, duplicateCount: 0, rankedCount: 0, finalCount: 0, durationMs: Date.now() - started } };
+    }
     const sourceResult = await this.dependencies.orchestrator.search({ ...request, limit: candidateLimit }, sourceOptions);
     if (options.signal?.aborted) throw new ProductOrchestrationError("PRODUCT_SOURCE_CANCELLED", "Product pipeline was cancelled.");
     const clock = () => (options.now ?? (() => new Date()))().toISOString();

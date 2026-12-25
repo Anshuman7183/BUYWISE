@@ -20,9 +20,14 @@ const responseSchema = {
   }, required: ["category", "productTerms", "budget", "intendedUses", "priorities", "constraints"]
 };
 
+const CACHE_MS = 10 * 60 * 1000;
+const MAX_CACHE_ENTRIES = 200;
+
 export class GeminiLLMProvider implements LLMProvider {
   readonly name = "gemini" as const;
   private transport?: GeminiTransport;
+  /** Identical requests are answered from memory, to save the free quota. */
+  private readonly cache = new Map<string, { at: number; value: ParsedRequirements }>();
   constructor(private readonly config: { apiKey?: string | undefined; model?: string | undefined; timeoutMs?: number | undefined } = {}, private readonly factory: GeminiTransportFactory = defaultFactory) {}
 
   private getTransport(): GeminiTransport {
@@ -33,6 +38,9 @@ export class GeminiLLMProvider implements LLMProvider {
   async parseRequirements(query: string, options: { signal?: AbortSignal } = {}): Promise<ParsedRequirements> {
     const transport = this.getTransport();
     const timeout = this.config.timeoutMs ?? 15000;
+    const key = query.trim().toLowerCase().replace(/\s+/g, " ");
+    const hit = this.cache.get(key);
+    if (hit && Date.now() - hit.at < CACHE_MS) return structuredClone(hit.value);
     try {
       const request = { model: this.config.model, contents: buildRequirementPrompt(query), config: { responseMimeType: "application/json", responseSchema, temperature: 0.1, signal: options.signal } };
       const result = await Promise.race([
@@ -42,7 +50,9 @@ export class GeminiLLMProvider implements LLMProvider {
       if (!result.text) throw new LLMProviderError("LLM_INVALID_RESPONSE", this.name, "Gemini returned no requirement data.");
       const validated = ParsedRequirementsSchema.safeParse(JSON.parse(result.text));
       if (!validated.success) throw new LLMProviderError("LLM_INVALID_RESPONSE", this.name, "Gemini returned invalid requirement data.", validated.error);
-      return validated.data;
+      if (this.cache.size >= MAX_CACHE_ENTRIES) this.cache.delete(this.cache.keys().next().value!);
+      this.cache.set(key, { at: Date.now(), value: validated.data });
+      return structuredClone(validated.data);
     } catch (error) {
       if (error instanceof LLMProviderError) throw error;
       if (error instanceof SyntaxError) throw new LLMProviderError("LLM_INVALID_RESPONSE", this.name, "Gemini returned malformed JSON.", error);

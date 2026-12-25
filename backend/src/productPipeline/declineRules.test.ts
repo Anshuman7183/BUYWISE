@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { ProductPipelineService } from "./productPipelineService";
 import { MockLLMProvider } from "../llm/providers/mockProvider";
 import { tooLowBudgetWarning } from "./declineRules";
 
@@ -40,5 +41,15 @@ describe("polite openers", () => {
 describe("questions and places are not products", () => {
   it.each(["what's the weather", "best restaurant near me"])("declines %s", async (query) => {
     expect((await parse(query)).productTerms).toEqual([]);
+  });
+});
+
+describe("no product named", () => {
+  it("recommends nothing and does not search", async () => {
+    const search = vi.fn();
+    const requirements = { category: null, productTerms: [], budget: { min: null, max: null, currency: "INR" as const }, intendedUses: [], priorities: [], constraints: [] };
+    const result = await new ProductPipelineService({ orchestrator: { search } as never }).process({ query: "translate hello to french", requirements });
+    expect(result.records).toEqual([]);
+    expect(search).not.toHaveBeenCalled();
   });
 });
