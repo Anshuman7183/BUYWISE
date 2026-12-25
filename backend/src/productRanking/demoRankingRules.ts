@@ -7,7 +7,7 @@ export interface SpecRule {
   /** Words in a request that make this spec a priority. */
   asked: RegExp;
   lowerIsBetter?: boolean;
-  /** Worst to best, for specs that are not numbers. */
+  /** Worst to best, for specs that are not numbers. Matches the whole value, or its ending. */
   tiers?: string[];
   /** How a value reads in a reason: "{}" is the spec value. */
   say: string;
@@ -34,15 +34,18 @@ const durable = /durab|long lasting|warranty|reliab|sturdy/i;
 export const DEMO_RULES: Record<string, { specs: SpecRule[]; limits: LimitRule[] }> = {
   laptop: {
     specs: [
-      { key: "RAM", asked: /ram|memory|cod|program|multitask|editing|performance|fast/i, say: "{} RAM" },
+      { key: "RAM", asked: /ram|memory|cod|program|multitask|editing|performance|fast|office/i, say: "{} RAM" },
+      { key: "Battery life", asked: /battery|backup|college|travel/i, say: "{} of battery life" },
       { key: "Storage", asked: /storage|editing|cod|program|space/i, say: "{} storage" },
       { key: "Weight", asked: /portab|light ?weight|light\b|travel|carry|college/i, lowerIsBetter: true, say: "{} weight" },
-      { key: "Graphics", asked: /gam|graphic|editing|design|render/i, tiers: ["Integrated", "Dedicated 4 GB", "Dedicated 6 GB", "Dedicated 8 GB"], say: "{} graphics" }
+      { key: "Graphics", asked: /gam|graphic|editing|design|render/i, tiers: ["Integrated", "Dedicated 4 GB", "Dedicated 6 GB", "Dedicated 8 GB"], say: "{} graphics" },
+      { key: "Display", asked: /display|screen|sharp/i, tiers: ["1080p", "touch", "144 Hz", "240 Hz", "2K", "3K"], say: "{} display" }
     ],
     limits: [
       { pattern: /(\d+)\s*gb\s*(?:of\s*)?ram|(\d+)\s*gb(?!\s*(?:ssd|storage|ram))/i, key: "RAM", test: "atLeast", missing: "less than {} GB RAM" },
       { pattern: /(\d+)\s*tb/i, key: "Storage", test: "atLeast", missing: "less than {} TB storage" },
       { pattern: number("inch(?:es)?"), key: "Display", test: "equal", missing: "not {} inch" },
+      { pattern: number("hours?|hrs?"), key: "Battery life", test: "atLeast", missing: "under {} hours of battery" },
       word(/dedicated (?:graphics|gpu)/i, "Graphics", /dedicated/i, "no dedicated graphics")
     ]
   },

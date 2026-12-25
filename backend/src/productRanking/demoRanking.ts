@@ -12,7 +12,7 @@ const rupees = (value: number): string => `₹${value.toLocaleString("en-IN")}`;
 /** A spec as a number that can be compared, or null. */
 function measure(value: string | undefined, rule: Pick<SpecRule, "tiers">): number | null {
   if (value === undefined) return null;
-  if (rule.tiers) { const tier = rule.tiers.findIndex((entry) => entry.toLowerCase() === value.toLowerCase()); return tier < 0 ? null : tier; }
+  if (rule.tiers) { const text = value.toLowerCase(); const exact = rule.tiers.findIndex((entry) => entry.toLowerCase() === text); const tier = exact >= 0 ? exact : rule.tiers.findIndex((entry) => text.endsWith(entry.toLowerCase())); return tier < 0 ? null : tier; }
   const found = /(\d+(?:\.\d+)?)\s*(tb)?/i.exec(value);
   return found ? Number(found[1]) * (found[2] ? 1000 : 1) : null;
 }
@@ -31,14 +31,14 @@ function unmetLimit(spec: Record<string, string>, limit: LimitRule, text: string
 }
 
 /** Lines for what the request asks that the sample data cannot answer. */
-export function demoNotes(query: string, requirements: ParsedRequirements): string[] {
+export function demoNotes(records: NormalizedProductRecord[], query: string, requirements: ParsedRequirements): string[] {
   const text = [query, ...requirements.constraints].join(" ");
   const notes: string[] = [];
   if (text.match(REAL_BRANDS)) notes.push("The demo has no real brands, so these are samples.");
-  const rules = Object.values(DEMO_RULES);
-  const known = (value: string) => rules.some((rule) => rule.limits.some((limit) => limit.pattern.test(value)) || rule.specs.some((spec) => spec.asked.test(value)))
+  const rules = DEMO_RULES[categoryOf.get(records[0]!.product.title)!]!;
+  const known = (value: string) => rules.limits.some((limit) => limit.pattern.test(value)) || rules.specs.some((spec) => spec.asked.test(value))
     || CHEAPNESS_ASKED.test(value) || /\b(under|below|above|within|max|min|budget|inr|rs|good|best)\b|₹/i.test(value) || Boolean(value.match(REAL_BRANDS)) || Boolean(value.match(UNCHECKABLE));
-  const found = [...(text.match(UNCHECKABLE) ?? []), ...requirements.constraints.filter((value) => !known(value))].map((value) => value.toLowerCase().replace(/’/g, "'"));
+  const found = [...(text.match(UNCHECKABLE) ?? []), ...[...requirements.constraints, ...requirements.priorities].filter((value) => !known(value))].map((value) => value.toLowerCase().replace(/’/g, "'"));
   if (found.length) notes.push(`The sample data can't check: ${[...new Set(found)].join(", ")}.`);
   return notes;
 }
@@ -77,7 +77,7 @@ export function rankDemoProducts(records: NormalizedProductRecord[], requirement
   const priorities = rules.specs.filter((spec) => spec.asked.test(request));
   const wantsCheap = CHEAPNESS_ASKED.test(request);
 
-  return records.map((record) => {
+  const scored = records.map((record) => {
     const price = record.product.price!;
     const cheapness = dearest === cheapest ? 1 : Math.min(1, Math.max(0, (dearest - price) / (dearest - cheapest)));
     const overall = average(record, rules.specs);
@@ -111,7 +111,17 @@ export function rankDemoProducts(records: NormalizedProductRecord[], requirement
     const missing = unmet.get(record)!;
     const budgetFit = inBudget(price) ? 100 : 70;
     const breakdown = { relevance: 100, budgetFit, useCaseFit: priority * 100, priorityFit: priority * 100, ratingQuality: 0, reviewConfidence: 0, specificationFit: overall * 100, dataCompleteness: record.product.dataCompleteness * 100, valueScore: cheapness * 100, penalties: 0, total };
-    const product = missing.length ? { ...record.product, doesNotMatch: missing.join(", ") } : record.product;
+    const product: typeof record.product = missing.length ? { ...record.product, doesNotMatch: missing.join(", ") } : record.product;
     return { ...record, product, ranking: { position: 0, score: total, breakdown, matchedSignals: strengths.slice(0, 3), missingSignals: tradeoffs.slice(0, 2), unmet: missing } };
   });
+
+  // When the top pick costs over twice the cheapest match, point out a cheaper good choice too.
+  const matches = scored.filter((record) => inBudget(record.product.price!) && !record.ranking.unmet.length).sort((a, b) => b.ranking.score - a.ranking.score);
+  const top = matches[0];
+  if (top && top.product.price! > 2 * cheapest) {
+    const worth = (record: (typeof scored)[number]) => (priorities.length ? record.ranking.breakdown.priorityFit : record.ranking.breakdown.specificationFit) + record.ranking.breakdown.valueScore;
+    const best = matches.filter((record) => record.product.price! < top.product.price!).sort((a, b) => worth(b) - worth(a))[0]!;
+    best.product = { ...best.product, bestValue: `${rupees(top.product.price! - best.product.price!)} less than the top pick, with ${best.ranking.matchedSignals[0]!}`.replace("with The cheapest", "and the cheapest") };
+  }
+  return scored;
 }

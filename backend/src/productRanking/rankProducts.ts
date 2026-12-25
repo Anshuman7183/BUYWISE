@@ -10,7 +10,7 @@ export function rankProducts(records: NormalizedProductRecord[], requirements: P
   if (records.every(isDemoRecord)) {
     const demo = rankDemoProducts(records, requirements, query).sort((a, b) => b.ranking.score - a.ranking.score || a.product.price! - b.product.price!);
     demo.forEach((record, index) => { record.ranking.position = index + 1; });
-    return { records: demo, warnings: [], notes: demoNotes(query, requirements), inputCount: records.length, outputCount: demo.length };
+    return { records: demo, warnings: [], notes: demoNotes(records, query, requirements), inputCount: records.length, outputCount: demo.length };
   }
   const prices = records.map((record) => record.product.price).filter((price): price is number => price !== null); const context = { minPrice: prices.length ? Math.min(...prices) : null, maxPrice: prices.length ? Math.max(...prices) : null }; const warnings: string[] = [];
   if ((requirements.category ?? "").toLowerCase() !== "laptop") warnings.push("Detailed scoring is unavailable for this product type, so generic scoring was used.");

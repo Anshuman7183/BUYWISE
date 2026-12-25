@@ -86,3 +86,34 @@ describe("reasons stay honest", () => {
     expect(shoes.records.every((record) => record.ranking.matchedSignals.length > 0)).toBe(true);
   });
 });
+
+describe("laptop battery", () => {
+  it.each([["laptop under 100000 with long battery life", ["battery"]], ["laptop under 100000 for college and travel", []]])("%s", async (query, priorities) => {
+    const { top } = await ask(query as string, "laptop", 100000, priorities as string[]);
+    expect(top.specifications["Battery life"]).toBe("15 hours");
+  });
+});
+
+describe("priorities the data cannot check", () => {
+  it.each([["fridge", "quiet fridge", ["quiet"]], ["kettle", "kettle with good battery", ["battery"]]])("%s: says so", async (term, query, priorities) => {
+    const { warnings } = await ask(query as string, term as string, null, priorities as string[]);
+    expect(warnings.join(" ")).toContain(`The sample data can't check: ${(priorities as string[])[0]}.`);
+  });
+  it("stays quiet when it can", async () => {
+    expect((await ask("phone with a good camera", "phone", 20000, ["camera", "value"])).warnings.join(" ")).not.toContain("can't check");
+  });
+});
+
+describe("best value", () => {
+  it("offers a cheaper choice when the top pick costs over twice the cheapest", async () => {
+    const { records } = await ask("laptop under 70000 for coding", "laptop", 70000);
+    const best = records.filter((record) => record.product.bestValue);
+    expect(best).toHaveLength(1);
+    expect(best[0]!.product.price!).toBeLessThan(records[0]!.product.price!);
+    expect(best[0]!.product.bestValue).toMatch(/^₹14,000 less than the top pick, with 16 GB RAM/);
+  });
+  it("is left out when the top pick is not that much dearer", async () => {
+    const { records } = await ask("1.5 ton AC under 40000", "air conditioner", 40000);
+    expect(records.some((record) => record.product.bestValue)).toBe(false);
+  });
+});

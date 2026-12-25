@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { RecommendationExplanation, RecommendationExplanationContext } from "./types";
 
 const item = z.object({ productId: z.string().trim().min(1).max(160), summary: z.string().trim().min(1).max(500), strengths: z.array(z.string().trim().min(1).max(180)).max(3), tradeoffs: z.array(z.string().trim().min(1).max(180)).max(3) }).strict();
-export const RecommendationExplanationSchema = z.object({ overview: z.string().trim().min(1).max(700), products: z.array(item).max(5) }).strict();
+export const RecommendationExplanationSchema = z.object({ overview: z.string().trim().min(1).max(700), products: z.array(item).max(20) }).strict();
 
 export function validateGroundedExplanation(value: unknown, context: RecommendationExplanationContext): RecommendationExplanation {
   const parsed = RecommendationExplanationSchema.parse(value);

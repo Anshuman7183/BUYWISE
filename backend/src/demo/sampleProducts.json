@@ -23,7 +23,8 @@
       "Storage": "256 GB SSD",
       "Display": "14-inch 1080p",
       "Weight": "1.5 kg",
-      "Graphics": "Integrated"
+      "Graphics": "Integrated",
+      "Battery life": "8 hours"
      },
      "summary": "Made-up laptop sample."
     },
@@ -36,7 +37,8 @@
       "Storage": "512 GB SSD",
       "Display": "15.6-inch 1080p",
       "Weight": "1.7 kg",
-      "Graphics": "Integrated"
+      "Graphics": "Integrated",
+      "Battery life": "7 hours"
      },
      "summary": "Made-up laptop sample."
     },
@@ -49,7 +51,8 @@
       "Storage": "512 GB SSD",
       "Display": "14-inch 1080p",
       "Weight": "1.3 kg",
-      "Graphics": "Integrated"
+      "Graphics": "Integrated",
+      "Battery life": "12 hours"
      },
      "summary": "Made-up laptop sample."
     },
@@ -62,7 +65,8 @@
       "Storage": "512 GB SSD",
       "Display": "15.6-inch 1080p",
       "Weight": "1.7 kg",
-      "Graphics": "Integrated"
+      "Graphics": "Integrated",
+      "Battery life": "9 hours"
      },
      "summary": "Made-up laptop sample."
     },
@@ -75,7 +79,8 @@
       "Storage": "512 GB SSD",
       "Display": "14-inch touch",
       "Weight": "1.6 kg",
-      "Graphics": "Integrated"
+      "Graphics": "Integrated",
+      "Battery life": "10 hours"
      },
      "summary": "Made-up laptop sample."
     },
@@ -88,7 +93,8 @@
       "Storage": "1 TB SSD",
       "Display": "15.6-inch 2K",
       "Weight": "1.8 kg",
-      "Graphics": "Dedicated 4 GB"
+      "Graphics": "Dedicated 4 GB",
+      "Battery life": "8 hours"
      },
      "summary": "Made-up laptop sample."
     },
@@ -101,7 +107,8 @@
       "Storage": "512 GB SSD",
       "Display": "13.3-inch 2K",
       "Weight": "1.0 kg",
-      "Graphics": "Integrated"
+      "Graphics": "Integrated",
+      "Battery life": "15 hours"
      },
      "summary": "Made-up laptop sample."
     },
@@ -114,7 +121,8 @@
       "Storage": "1 TB SSD",
       "Display": "16-inch 144 Hz",
       "Weight": "2.3 kg",
-      "Graphics": "Dedicated 6 GB"
+      "Graphics": "Dedicated 6 GB",
+      "Battery life": "5 hours"
      },
      "summary": "Made-up laptop sample."
     },
@@ -127,7 +135,8 @@
       "Storage": "1 TB SSD",
       "Display": "14-inch 3K",
       "Weight": "1.4 kg",
-      "Graphics": "Dedicated 6 GB"
+      "Graphics": "Dedicated 6 GB",
+      "Battery life": "13 hours"
      },
      "summary": "Made-up laptop sample."
     },
@@ -140,7 +149,8 @@
       "Storage": "2 TB SSD",
       "Display": "16-inch 240 Hz",
       "Weight": "2.5 kg",
-      "Graphics": "Dedicated 8 GB"
+      "Graphics": "Dedicated 8 GB",
+      "Battery life": "4 hours"
      },
      "summary": "Made-up laptop sample."
     }
