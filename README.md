@@ -47,8 +47,8 @@ Open http://localhost:5173. With no keys it starts in demo mode.
 
 In `backend/.env`:
 
-- Real products: `PRODUCT_SOURCE_PROVIDERS=shopify_catalog`. No key is needed for local use; production
-  needs a free `SHOPIFY_CLIENT_ID` and `SHOPIFY_CLIENT_SECRET`.
+- Real products: `PRODUCT_SOURCE_PROVIDERS=shopify_catalog`. Local use also needs
+  `SHOPIFY_AGENT_PROFILE_URL` (copy it from `backend/.env.example`), but no key.
 - Better understanding of requests: set `GEMINI_API_KEY` from
   [Google AI Studio](https://aistudio.google.com/api-keys), and remove any
   `REQUIREMENT_LLM_PROVIDER=mock` or `LLM_PROVIDER=mock` line. To score it:
@@ -81,7 +81,11 @@ On Windows the browser test runner can hang after it finishes; press Ctrl+C once
 - Gemini can put a broad word first ("ring" for "gold ring"), which gives wrong or empty results.
 - The backup word rules handle plain English best. They miss most Hinglish and Hindi phrasing.
 - The minimum sensible budgets (for example ₹8,000 for a laptop) are rules of thumb for a few products.
-- Signing in to Shopify is tested with a fake server only, not yet with real credentials.
+- **Real products can't go live yet.** Shopify says production traffic must be authenticated. A client
+  ID needs photo ID and fingerprint checks, which we don't have. Signed requests did not count: in three
+  attempts the catalog accepted a deliberately broken signature just like a correct one. So in
+  production without a client ID, BUYWISE says the search isn't working.
+- The client ID sign-in code is tested with a fake server only.
 - With free-tier Gemini, Google may use your request text to improve its products. Don't type anything private.
   Catalog results are never sent to Gemini.
 - No accounts and no purchases: you buy on the seller's site.
