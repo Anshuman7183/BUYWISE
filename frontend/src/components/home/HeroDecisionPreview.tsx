@@ -46,6 +46,6 @@ export function HeroDecisionPreview() {
         </article>;
       })}
     </div>
-    <p className="bw-muted mt-4 text-[11px]">Preview actions are local only. Run a search to compare real results.</p>
+    <p className="bw-muted mt-4 text-[11px]">Preview actions are local only. Run a search to see ranked sample results.</p>
   </section>;
 }

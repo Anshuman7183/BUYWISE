@@ -1,5 +1,5 @@
 import { z } from "zod";
-import data from "./sampleCatalogue.json";
+import data from "./sampleProducts.json";
 
 const Text = z.string().trim().min(1);
 const SampleProductSchema = z.object({ id: Text, title: Text, kind: Text.optional(), price: z.number().int().positive(), specifications: z.record(z.string(), Text), summary: Text }).strict();

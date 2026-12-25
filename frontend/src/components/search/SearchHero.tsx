@@ -1,6 +1,6 @@
 import { Check, ShieldCheck } from "lucide-react";
 import { useState } from "react";
-import { frontendRuntime } from "../../config/runtime";
+import { frontendRuntime, sampleProducts } from "../../config/runtime";
 import { ExampleQueries } from "./ExampleQueries";
 import { SearchForm } from "./SearchForm";
 import { CategoryLaunchers } from "../home/CategoryLaunchers";
@@ -31,7 +31,7 @@ export function SearchHero({ onSubmit, isLoading }: SearchHeroProps) {
           <ExampleQueries onSelect={onSubmit} />
         </div>
         <div className="bw-muted mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs">
-          {["Natural-language search", "Marketplace links", "No purchase on BUYWISE"].map((item) => (
+          {["Natural-language search", sampleProducts ? "Sample products" : "Seller links", "No purchase on BUYWISE"].map((item) => (
             <span key={item} className="inline-flex items-center gap-1.5"><Check size={14} style={{ color: "var(--bw-success)" }} aria-hidden="true" />{item}</span>
           ))}
         </div>
