@@ -19,6 +19,9 @@ export function scoreProduct(record: NormalizedProductRecord, requirements: Pars
     specificationFit = [specs.ramGb, specs.storageGb, specs.cpuFamily, specs.dedicatedGpu, specs.display].filter((value) => value !== null && value !== false).length / 5 * 100;
     if (!specs.display) missing.push("Display specifications unavailable");
   }
+  const asked = [...requirements.constraints, ...requirements.priorities].map((value) => value.toLowerCase());
+  const described = Object.entries(product.specifications).filter(([, value]) => !/^no$/i.test(value)).map(([key, value]) => `${key} ${value}`.toLowerCase());
+  if (!laptop && asked.length && described.length) specificationFit = 40 + 60 * asked.filter((want) => described.some((spec) => spec.includes(want))).length / asked.length;
   let priorityFit = 60; const priorityScores = requirements.priorities.map((priority) => { const value = priority.toLowerCase(); if (value === "performance") return specs.cpuFamily || specs.ramGb ? 90 : 35; if (value === "battery") return specs.battery ? 90 : 35; if (value === "portability") return specs.weightKg === null ? 35 : specs.weightKg <= 1.7 ? 90 : 55; if (value === "display") return specs.display ? 90 : 35; if (value === "value") return product.price === null ? 35 : 80; return 60; }); if (priorityScores.length) priorityFit = priorityScores.reduce((a, b) => a + b, 0) / priorityScores.length;
   const ratingQuality = product.rating === null ? 35 : clamp(product.rating / 5 * 100); const reviewConfidence = product.reviewCount === null ? 35 : clamp(Math.log10(product.reviewCount + 1) / 5 * 100); const dataCompleteness = clamp(product.dataCompleteness * 100);
   let valueScore = 50; if (product.price !== null && context.minPrice !== null && context.maxPrice !== null && context.maxPrice > context.minPrice) valueScore = clamp(100 - ((product.price - context.minPrice) / (context.maxPrice - context.minPrice)) * 60); else if (product.price === null) valueScore = 35;

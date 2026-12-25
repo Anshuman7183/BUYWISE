@@ -18,7 +18,7 @@ export function normalizeCandidate(candidate: ProductCandidate, source: string, 
   const product: Product = {
     ...identity, title, brand: null, model: null, category: requirements.category ?? null, source: sourceName, merchant, seller: null,
     price: nonNegative(candidate.price), originalPrice: nonNegative(candidate.originalPrice), currency: "INR", rating: rating(candidate.rating), reviewCount: reviews(candidate.reviewCount), availability: candidate.availability ?? null,
-    imageUrl: url(candidate.imageUrl), productUrl, specifications: {}, fetchedAt: candidate.checkedAt ?? fetchedAt, dataCompleteness: 0
+    imageUrl: url(candidate.imageUrl), productUrl, specifications: candidate.specifications ?? {}, fetchedAt: candidate.checkedAt ?? fetchedAt, dataCompleteness: 0
   };
   const laptop = requirements.category?.toLowerCase() === "laptop" || requirements.productTerms?.some((term) => /^(laptop|notebook)s?$/i.test(term));
   if (laptop && needsConditionCheck(title, product.price)) product.conditionNote = CONDITION_NOTE;

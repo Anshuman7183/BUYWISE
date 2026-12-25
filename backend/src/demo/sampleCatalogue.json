@@ -1,0 +1,1887 @@
+{
+ "notice": "Every product here is made up, for the demo. No real brands, shops, ratings or prices.",
+ "categories": [
+  {
+   "id": "laptop",
+   "label": "Laptop",
+   "example": "laptop under 60000",
+   "terms": [
+    "laptop",
+    "notebook computer"
+   ],
+   "exact": [
+    "notebook"
+   ],
+   "products": [
+    {
+     "id": "laptop-1",
+     "title": "Zentro Lite 14 Laptop",
+     "price": 28990,
+     "specifications": {
+      "RAM": "8 GB",
+      "Storage": "256 GB SSD",
+      "Display": "14-inch 1080p",
+      "Weight": "1.5 kg",
+      "Graphics": "Integrated"
+     },
+     "summary": "Made-up laptop sample."
+    },
+    {
+     "id": "laptop-2",
+     "title": "Kivora Study 15 Laptop",
+     "price": 34990,
+     "specifications": {
+      "RAM": "8 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6-inch 1080p",
+      "Weight": "1.7 kg",
+      "Graphics": "Integrated"
+     },
+     "summary": "Made-up laptop sample."
+    },
+    {
+     "id": "laptop-3",
+     "title": "Velmi Air 14 Laptop",
+     "price": 41990,
+     "specifications": {
+      "RAM": "8 GB",
+      "Storage": "512 GB SSD",
+      "Display": "14-inch 1080p",
+      "Weight": "1.3 kg",
+      "Graphics": "Integrated"
+     },
+     "summary": "Made-up laptop sample."
+    },
+    {
+     "id": "laptop-4",
+     "title": "Dovan Work 15 Laptop",
+     "price": 48990,
+     "specifications": {
+      "RAM": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6-inch 1080p",
+      "Weight": "1.7 kg",
+      "Graphics": "Integrated"
+     },
+     "summary": "Made-up laptop sample."
+    },
+    {
+     "id": "laptop-5",
+     "title": "Prisko Flex 14 Laptop",
+     "price": 54990,
+     "specifications": {
+      "RAM": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "14-inch touch",
+      "Weight": "1.6 kg",
+      "Graphics": "Integrated"
+     },
+     "summary": "Made-up laptop sample."
+    },
+    {
+     "id": "laptop-6",
+     "title": "Quillon Create 15 Laptop",
+     "price": 62990,
+     "specifications": {
+      "RAM": "16 GB",
+      "Storage": "1 TB SSD",
+      "Display": "15.6-inch 2K",
+      "Weight": "1.8 kg",
+      "Graphics": "Dedicated 4 GB"
+     },
+     "summary": "Made-up laptop sample."
+    },
+    {
+     "id": "laptop-7",
+     "title": "Marvik Slim 13 Laptop",
+     "price": 71990,
+     "specifications": {
+      "RAM": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "13.3-inch 2K",
+      "Weight": "1.0 kg",
+      "Graphics": "Integrated"
+     },
+     "summary": "Made-up laptop sample."
+    },
+    {
+     "id": "laptop-8",
+     "title": "Ostra Game 16 Laptop",
+     "price": 84990,
+     "specifications": {
+      "RAM": "16 GB",
+      "Storage": "1 TB SSD",
+      "Display": "16-inch 144 Hz",
+      "Weight": "2.3 kg",
+      "Graphics": "Dedicated 6 GB"
+     },
+     "summary": "Made-up laptop sample."
+    },
+    {
+     "id": "laptop-9",
+     "title": "Lunaro Pro 14 Laptop",
+     "price": 104990,
+     "specifications": {
+      "RAM": "32 GB",
+      "Storage": "1 TB SSD",
+      "Display": "14-inch 3K",
+      "Weight": "1.4 kg",
+      "Graphics": "Dedicated 6 GB"
+     },
+     "summary": "Made-up laptop sample."
+    },
+    {
+     "id": "laptop-10",
+     "title": "Tessik Game Max 16 Laptop",
+     "price": 139990,
+     "specifications": {
+      "RAM": "32 GB",
+      "Storage": "2 TB SSD",
+      "Display": "16-inch 240 Hz",
+      "Weight": "2.5 kg",
+      "Graphics": "Dedicated 8 GB"
+     },
+     "summary": "Made-up laptop sample."
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "label": "Phone",
+   "example": "phone under 20000",
+   "terms": [
+    "phone",
+    "smartphone",
+    "mobile",
+    "mobile phone",
+    "smart phone",
+    "android phone"
+   ],
+   "exact": [],
+   "products": [
+    {
+     "id": "phone-1",
+     "title": "Zentro Go Phone",
+     "price": 7999,
+     "specifications": {
+      "RAM": "4 GB",
+      "Storage": "64 GB",
+      "Battery": "5000 mAh",
+      "Camera": "13 MP"
+     },
+     "summary": "Made-up phone sample."
+    },
+    {
+     "id": "phone-2",
+     "title": "Kivora Play Phone",
+     "price": 9999,
+     "specifications": {
+      "RAM": "4 GB",
+      "Storage": "128 GB",
+      "Battery": "5000 mAh",
+      "Camera": "50 MP"
+     },
+     "summary": "Made-up phone sample."
+    },
+    {
+     "id": "phone-3",
+     "title": "Velmi Plus 5G Phone",
+     "price": 12999,
+     "specifications": {
+      "RAM": "6 GB",
+      "Storage": "128 GB",
+      "Battery": "6000 mAh",
+      "Camera": "50 MP"
+     },
+     "summary": "Made-up phone sample."
+    },
+    {
+     "id": "phone-4",
+     "title": "Dovan Lens Phone",
+     "price": 15999,
+     "specifications": {
+      "RAM": "6 GB",
+      "Storage": "128 GB",
+      "Battery": "5000 mAh",
+      "Camera": "108 MP"
+     },
+     "summary": "Made-up phone sample."
+    },
+    {
+     "id": "phone-5",
+     "title": "Prisko Max 5G Phone",
+     "price": 18999,
+     "specifications": {
+      "RAM": "8 GB",
+      "Storage": "128 GB",
+      "Battery": "6000 mAh",
+      "Camera": "50 MP"
+     },
+     "summary": "Made-up phone sample."
+    },
+    {
+     "id": "phone-6",
+     "title": "Quillon Note Phone 5G",
+     "price": 23999,
+     "specifications": {
+      "RAM": "8 GB",
+      "Storage": "256 GB",
+      "Battery": "5500 mAh",
+      "Camera": "64 MP"
+     },
+     "summary": "Made-up phone sample."
+    },
+    {
+     "id": "phone-7",
+     "title": "Marvik Snap Phone",
+     "price": 29999,
+     "specifications": {
+      "RAM": "8 GB",
+      "Storage": "256 GB",
+      "Battery": "5000 mAh",
+      "Camera": "50 MP with OIS"
+     },
+     "summary": "Made-up phone sample."
+    },
+    {
+     "id": "phone-8",
+     "title": "Ostra Edge Phone",
+     "price": 39999,
+     "specifications": {
+      "RAM": "12 GB",
+      "Storage": "256 GB",
+      "Battery": "4800 mAh",
+      "Camera": "50 MP with OIS"
+     },
+     "summary": "Made-up phone sample."
+    },
+    {
+     "id": "phone-9",
+     "title": "Lunaro Ultra Phone",
+     "price": 54999,
+     "specifications": {
+      "RAM": "12 GB",
+      "Storage": "512 GB",
+      "Battery": "5200 mAh",
+      "Camera": "200 MP"
+     },
+     "summary": "Made-up phone sample."
+    },
+    {
+     "id": "phone-10",
+     "title": "Tessik Fold Phone",
+     "price": 74999,
+     "specifications": {
+      "RAM": "16 GB",
+      "Storage": "512 GB",
+      "Battery": "4500 mAh",
+      "Camera": "50 MP triple"
+     },
+     "summary": "Made-up phone sample."
+    }
+   ]
+  },
+  {
+   "id": "audio",
+   "label": "Earbuds and headphones",
+   "example": "wireless earbuds under 3000",
+   "terms": [
+    "earbud",
+    "ear bud",
+    "tws",
+    "headphone",
+    "headset",
+    "earphone",
+    "neckband"
+   ],
+   "exact": [],
+   "products": [
+    {
+     "id": "audio-1",
+     "title": "Zentro Buds Mini Earbuds",
+     "kind": "earbud",
+     "price": 799,
+     "specifications": {
+      "Battery life": "20 hours",
+      "Noise cancellation": "No",
+      "Connection": "Wireless"
+     },
+     "summary": "Made-up earbuds and headphones sample."
+    },
+    {
+     "id": "audio-2",
+     "title": "Kivora Buds Bass Earbuds",
+     "kind": "earbud",
+     "price": 1299,
+     "specifications": {
+      "Battery life": "30 hours",
+      "Noise cancellation": "No",
+      "Connection": "Wireless"
+     },
+     "summary": "Made-up earbuds and headphones sample."
+    },
+    {
+     "id": "audio-3",
+     "title": "Velmi Buds Call Earbuds",
+     "kind": "earbud",
+     "price": 1799,
+     "specifications": {
+      "Battery life": "35 hours",
+      "Noise cancellation": "Calls only",
+      "Connection": "Wireless"
+     },
+     "summary": "Made-up earbuds and headphones sample."
+    },
+    {
+     "id": "audio-4",
+     "title": "Dovan Buds ANC Earbuds",
+     "kind": "earbud",
+     "price": 2499,
+     "specifications": {
+      "Battery life": "28 hours",
+      "Noise cancellation": "Yes",
+      "Connection": "Wireless"
+     },
+     "summary": "Made-up earbuds and headphones sample."
+    },
+    {
+     "id": "audio-5",
+     "title": "Prisko Buds Pro Earbuds",
+     "kind": "earbud",
+     "price": 3499,
+     "specifications": {
+      "Battery life": "36 hours",
+      "Noise cancellation": "Yes",
+      "Connection": "Wireless"
+     },
+     "summary": "Made-up earbuds and headphones sample."
+    },
+    {
+     "id": "audio-6",
+     "title": "Quillon Wired Headset",
+     "kind": "headphone",
+     "price": 1499,
+     "specifications": {
+      "Battery life": "Wired",
+      "Noise cancellation": "No",
+      "Connection": "Wired"
+     },
+     "summary": "Made-up earbuds and headphones sample."
+    },
+    {
+     "id": "audio-7",
+     "title": "Marvik Wireless Headphones",
+     "kind": "headphone",
+     "price": 2999,
+     "specifications": {
+      "Battery life": "40 hours",
+      "Noise cancellation": "No",
+      "Connection": "Wireless"
+     },
+     "summary": "Made-up earbuds and headphones sample."
+    },
+    {
+     "id": "audio-8",
+     "title": "Ostra Studio Headphones",
+     "kind": "headphone",
+     "price": 4999,
+     "specifications": {
+      "Battery life": "50 hours",
+      "Noise cancellation": "No",
+      "Connection": "Wireless and wired"
+     },
+     "summary": "Made-up earbuds and headphones sample."
+    },
+    {
+     "id": "audio-9",
+     "title": "Lunaro ANC Headphones",
+     "kind": "headphone",
+     "price": 7999,
+     "specifications": {
+      "Battery life": "45 hours",
+      "Noise cancellation": "Yes",
+      "Connection": "Wireless"
+     },
+     "summary": "Made-up earbuds and headphones sample."
+    },
+    {
+     "id": "audio-10",
+     "title": "Tessik ANC Max Headphones",
+     "kind": "headphone",
+     "price": 12999,
+     "specifications": {
+      "Battery life": "60 hours",
+      "Noise cancellation": "Yes",
+      "Connection": "Wireless and wired"
+     },
+     "summary": "Made-up earbuds and headphones sample."
+    }
+   ]
+  },
+  {
+   "id": "monitor",
+   "label": "Monitor",
+   "example": "monitor under 15000",
+   "terms": [
+    "monitor"
+   ],
+   "exact": [],
+   "products": [
+    {
+     "id": "monitor-1",
+     "title": "Zentro View 22 Monitor",
+     "price": 6499,
+     "specifications": {
+      "Size": "21.5-inch",
+      "Resolution": "1080p",
+      "Refresh rate": "60 Hz"
+     },
+     "summary": "Made-up monitor sample."
+    },
+    {
+     "id": "monitor-2",
+     "title": "Kivora View 24 Monitor",
+     "price": 7999,
+     "specifications": {
+      "Size": "23.8-inch",
+      "Resolution": "1080p",
+      "Refresh rate": "75 Hz"
+     },
+     "summary": "Made-up monitor sample."
+    },
+    {
+     "id": "monitor-3",
+     "title": "Velmi Office 24 Monitor",
+     "price": 9499,
+     "specifications": {
+      "Size": "23.8-inch",
+      "Resolution": "1080p",
+      "Refresh rate": "100 Hz"
+     },
+     "summary": "Made-up monitor sample."
+    },
+    {
+     "id": "monitor-4",
+     "title": "Dovan Sharp 24 Monitor",
+     "price": 11999,
+     "specifications": {
+      "Size": "23.8-inch",
+      "Resolution": "1440p",
+      "Refresh rate": "75 Hz"
+     },
+     "summary": "Made-up monitor sample."
+    },
+    {
+     "id": "monitor-5",
+     "title": "Prisko Play 24 Monitor",
+     "price": 13999,
+     "specifications": {
+      "Size": "24-inch",
+      "Resolution": "1080p",
+      "Refresh rate": "165 Hz"
+     },
+     "summary": "Made-up monitor sample."
+    },
+    {
+     "id": "monitor-6",
+     "title": "Quillon Sharp 27 Monitor",
+     "price": 16999,
+     "specifications": {
+      "Size": "27-inch",
+      "Resolution": "1440p",
+      "Refresh rate": "100 Hz"
+     },
+     "summary": "Made-up monitor sample."
+    },
+    {
+     "id": "monitor-7",
+     "title": "Marvik Play 27 Monitor",
+     "price": 21999,
+     "specifications": {
+      "Size": "27-inch",
+      "Resolution": "1440p",
+      "Refresh rate": "180 Hz"
+     },
+     "summary": "Made-up monitor sample."
+    },
+    {
+     "id": "monitor-8",
+     "title": "Ostra Create 27 Monitor",
+     "price": 27999,
+     "specifications": {
+      "Size": "27-inch",
+      "Resolution": "4K",
+      "Refresh rate": "60 Hz"
+     },
+     "summary": "Made-up monitor sample."
+    },
+    {
+     "id": "monitor-9",
+     "title": "Lunaro Wide 34 Monitor",
+     "price": 36999,
+     "specifications": {
+      "Size": "34-inch",
+      "Resolution": "3440x1440",
+      "Refresh rate": "144 Hz"
+     },
+     "summary": "Made-up monitor sample."
+    },
+    {
+     "id": "monitor-10",
+     "title": "Tessik Create 32 Monitor",
+     "price": 52999,
+     "specifications": {
+      "Size": "32-inch",
+      "Resolution": "4K",
+      "Refresh rate": "144 Hz"
+     },
+     "summary": "Made-up monitor sample."
+    }
+   ]
+  },
+  {
+   "id": "keyboard",
+   "label": "Keyboard",
+   "example": "mechanical keyboard under 4000",
+   "terms": [
+    "keyboard"
+   ],
+   "exact": [],
+   "products": [
+    {
+     "id": "keyboard-1",
+     "title": "Zentro Type Keyboard",
+     "price": 399,
+     "specifications": {
+      "Type": "Membrane",
+      "Connection": "Wired"
+     },
+     "summary": "Made-up keyboard sample."
+    },
+    {
+     "id": "keyboard-2",
+     "title": "Kivora Quiet Keyboard",
+     "price": 699,
+     "specifications": {
+      "Type": "Membrane",
+      "Connection": "Wired"
+     },
+     "summary": "Made-up keyboard sample."
+    },
+    {
+     "id": "keyboard-3",
+     "title": "Velmi Wireless Keyboard",
+     "price": 999,
+     "specifications": {
+      "Type": "Membrane",
+      "Connection": "Wireless"
+     },
+     "summary": "Made-up keyboard sample."
+    },
+    {
+     "id": "keyboard-4",
+     "title": "Dovan Compact Keyboard",
+     "price": 1499,
+     "specifications": {
+      "Type": "Scissor",
+      "Connection": "Wireless"
+     },
+     "summary": "Made-up keyboard sample."
+    },
+    {
+     "id": "keyboard-5",
+     "title": "Prisko Mechanical Keyboard",
+     "price": 1999,
+     "specifications": {
+      "Type": "Mechanical",
+      "Connection": "Wired"
+     },
+     "summary": "Made-up keyboard sample."
+    },
+    {
+     "id": "keyboard-6",
+     "title": "Quillon Multi-device Keyboard",
+     "price": 2799,
+     "specifications": {
+      "Type": "Scissor",
+      "Connection": "Wireless"
+     },
+     "summary": "Made-up keyboard sample."
+    },
+    {
+     "id": "keyboard-7",
+     "title": "Marvik Mechanical TKL Keyboard",
+     "price": 3499,
+     "specifications": {
+      "Type": "Mechanical",
+      "Connection": "Wired"
+     },
+     "summary": "Made-up keyboard sample."
+    },
+    {
+     "id": "keyboard-8",
+     "title": "Ostra Wireless Mechanical Keyboard",
+     "price": 4499,
+     "specifications": {
+      "Type": "Mechanical",
+      "Connection": "Wireless"
+     },
+     "summary": "Made-up keyboard sample."
+    },
+    {
+     "id": "keyboard-9",
+     "title": "Lunaro Ergo Keyboard",
+     "price": 6499,
+     "specifications": {
+      "Type": "Scissor split",
+      "Connection": "Wireless"
+     },
+     "summary": "Made-up keyboard sample."
+    },
+    {
+     "id": "keyboard-10",
+     "title": "Tessik Custom Mechanical Keyboard",
+     "price": 8999,
+     "specifications": {
+      "Type": "Mechanical hot-swap",
+      "Connection": "Wireless and wired"
+     },
+     "summary": "Made-up keyboard sample."
+    }
+   ]
+  },
+  {
+   "id": "mixer",
+   "label": "Mixer grinder",
+   "example": "mixer grinder under 3000",
+   "terms": [
+    "mixer grinder",
+    "mixie",
+    "mixer"
+   ],
+   "exact": [],
+   "products": [
+    {
+     "id": "mixer-1",
+     "title": "Zentro Mix 500 Mixer Grinder",
+     "price": 1499,
+     "specifications": {
+      "Power": "500 W",
+      "Jars": "2",
+      "Warranty": "1 year"
+     },
+     "summary": "Made-up mixer grinder sample."
+    },
+    {
+     "id": "mixer-2",
+     "title": "Kivora Mix 550 Mixer Grinder",
+     "price": 1899,
+     "specifications": {
+      "Power": "550 W",
+      "Jars": "3",
+      "Warranty": "1 year"
+     },
+     "summary": "Made-up mixer grinder sample."
+    },
+    {
+     "id": "mixer-3",
+     "title": "Velmi Chop 600 Mixer Grinder",
+     "price": 2299,
+     "specifications": {
+      "Power": "600 W",
+      "Jars": "3",
+      "Warranty": "2 years"
+     },
+     "summary": "Made-up mixer grinder sample."
+    },
+    {
+     "id": "mixer-4",
+     "title": "Dovan Blend 750 Mixer Grinder",
+     "price": 2799,
+     "specifications": {
+      "Power": "750 W",
+      "Jars": "3",
+      "Warranty": "2 years"
+     },
+     "summary": "Made-up mixer grinder sample."
+    },
+    {
+     "id": "mixer-5",
+     "title": "Prisko Power 750 Mixer Grinder",
+     "price": 3299,
+     "specifications": {
+      "Power": "750 W",
+      "Jars": "4",
+      "Warranty": "2 years"
+     },
+     "summary": "Made-up mixer grinder sample."
+    },
+    {
+     "id": "mixer-6",
+     "title": "Quillon Juice 750 Mixer Grinder",
+     "price": 3999,
+     "specifications": {
+      "Power": "750 W",
+      "Jars": "4",
+      "Warranty": "2 years"
+     },
+     "summary": "Made-up mixer grinder sample."
+    },
+    {
+     "id": "mixer-7",
+     "title": "Marvik Power 1000 Mixer Grinder",
+     "price": 4799,
+     "specifications": {
+      "Power": "1000 W",
+      "Jars": "3",
+      "Warranty": "2 years"
+     },
+     "summary": "Made-up mixer grinder sample."
+    },
+    {
+     "id": "mixer-8",
+     "title": "Ostra Silent 750 Mixer Grinder",
+     "price": 5999,
+     "specifications": {
+      "Power": "750 W",
+      "Jars": "3",
+      "Warranty": "5 years"
+     },
+     "summary": "Made-up mixer grinder sample."
+    },
+    {
+     "id": "mixer-9",
+     "title": "Lunaro Chef 1000 Mixer Grinder",
+     "price": 7499,
+     "specifications": {
+      "Power": "1000 W",
+      "Jars": "5",
+      "Warranty": "5 years"
+     },
+     "summary": "Made-up mixer grinder sample."
+    },
+    {
+     "id": "mixer-10",
+     "title": "Tessik Chef Max Mixer Grinder",
+     "price": 9999,
+     "specifications": {
+      "Power": "1200 W",
+      "Jars": "5",
+      "Warranty": "5 years"
+     },
+     "summary": "Made-up mixer grinder sample."
+    }
+   ]
+  },
+  {
+   "id": "kettle",
+   "label": "Kettle",
+   "example": "electric kettle under 1000",
+   "terms": [
+    "kettle"
+   ],
+   "exact": [],
+   "products": [
+    {
+     "id": "kettle-1",
+     "title": "Zentro Boil Kettle",
+     "price": 499,
+     "specifications": {
+      "Capacity": "1 L",
+      "Power": "1000 W",
+      "Body": "Plastic"
+     },
+     "summary": "Made-up kettle sample."
+    },
+    {
+     "id": "kettle-2",
+     "title": "Kivora Steel Kettle",
+     "price": 649,
+     "specifications": {
+      "Capacity": "1.2 L",
+      "Power": "1350 W",
+      "Body": "Steel"
+     },
+     "summary": "Made-up kettle sample."
+    },
+    {
+     "id": "kettle-3",
+     "title": "Velmi Quick Kettle",
+     "price": 799,
+     "specifications": {
+      "Capacity": "1.5 L",
+      "Power": "1500 W",
+      "Body": "Steel"
+     },
+     "summary": "Made-up kettle sample."
+    },
+    {
+     "id": "kettle-4",
+     "title": "Dovan Family Kettle",
+     "price": 949,
+     "specifications": {
+      "Capacity": "1.8 L",
+      "Power": "1500 W",
+      "Body": "Steel"
+     },
+     "summary": "Made-up kettle sample."
+    },
+    {
+     "id": "kettle-5",
+     "title": "Prisko Cool Touch Kettle",
+     "price": 1199,
+     "specifications": {
+      "Capacity": "1.5 L",
+      "Power": "1500 W",
+      "Body": "Double wall"
+     },
+     "summary": "Made-up kettle sample."
+    },
+    {
+     "id": "kettle-6",
+     "title": "Quillon Glass Kettle",
+     "price": 1499,
+     "specifications": {
+      "Capacity": "1.7 L",
+      "Power": "2000 W",
+      "Body": "Glass"
+     },
+     "summary": "Made-up kettle sample."
+    },
+    {
+     "id": "kettle-7",
+     "title": "Marvik Keep Warm Kettle",
+     "price": 1799,
+     "specifications": {
+      "Capacity": "1.7 L",
+      "Power": "1800 W",
+      "Body": "Double wall"
+     },
+     "summary": "Made-up kettle sample."
+    },
+    {
+     "id": "kettle-8",
+     "title": "Ostra Temperature Kettle",
+     "price": 2299,
+     "specifications": {
+      "Capacity": "1.5 L",
+      "Power": "1800 W",
+      "Body": "Steel"
+     },
+     "summary": "Made-up kettle sample."
+    },
+    {
+     "id": "kettle-9",
+     "title": "Lunaro Gooseneck Kettle",
+     "price": 2999,
+     "specifications": {
+      "Capacity": "1 L",
+      "Power": "1200 W",
+      "Body": "Steel"
+     },
+     "summary": "Made-up kettle sample."
+    },
+    {
+     "id": "kettle-10",
+     "title": "Tessik Smart Kettle",
+     "price": 3999,
+     "specifications": {
+      "Capacity": "1.7 L",
+      "Power": "2000 W",
+      "Body": "Glass"
+     },
+     "summary": "Made-up kettle sample."
+    }
+   ]
+  },
+  {
+   "id": "cooker",
+   "label": "Pressure cooker",
+   "example": "pressure cooker under 2000",
+   "terms": [
+    "pressure cooker",
+    "cooker"
+   ],
+   "exact": [],
+   "products": [
+    {
+     "id": "cooker-1",
+     "title": "Zentro Daily 2L Pressure Cooker",
+     "price": 799,
+     "specifications": {
+      "Capacity": "2 L",
+      "Material": "Aluminium",
+      "Induction safe": "No"
+     },
+     "summary": "Made-up pressure cooker sample."
+    },
+    {
+     "id": "cooker-2",
+     "title": "Kivora Daily 3L Pressure Cooker",
+     "price": 1099,
+     "specifications": {
+      "Capacity": "3 L",
+      "Material": "Aluminium",
+      "Induction safe": "No"
+     },
+     "summary": "Made-up pressure cooker sample."
+    },
+    {
+     "id": "cooker-3",
+     "title": "Velmi Inner Lid Pressure Cooker",
+     "price": 1399,
+     "specifications": {
+      "Capacity": "3 L",
+      "Material": "Aluminium",
+      "Induction safe": "No"
+     },
+     "summary": "Made-up pressure cooker sample."
+    },
+    {
+     "id": "cooker-4",
+     "title": "Dovan Induction 3L Pressure Cooker",
+     "price": 1699,
+     "specifications": {
+      "Capacity": "3 L",
+      "Material": "Aluminium",
+      "Induction safe": "Yes"
+     },
+     "summary": "Made-up pressure cooker sample."
+    },
+    {
+     "id": "cooker-5",
+     "title": "Prisko Induction 5L Pressure Cooker",
+     "price": 1999,
+     "specifications": {
+      "Capacity": "5 L",
+      "Material": "Aluminium",
+      "Induction safe": "Yes"
+     },
+     "summary": "Made-up pressure cooker sample."
+    },
+    {
+     "id": "cooker-6",
+     "title": "Quillon Hard Anodised Pressure Cooker",
+     "price": 2399,
+     "specifications": {
+      "Capacity": "5 L",
+      "Material": "Hard anodised",
+      "Induction safe": "Yes"
+     },
+     "summary": "Made-up pressure cooker sample."
+    },
+    {
+     "id": "cooker-7",
+     "title": "Marvik Steel 5L Pressure Cooker",
+     "price": 2899,
+     "specifications": {
+      "Capacity": "5 L",
+      "Material": "Stainless steel",
+      "Induction safe": "Yes"
+     },
+     "summary": "Made-up pressure cooker sample."
+    },
+    {
+     "id": "cooker-8",
+     "title": "Ostra Combo Pressure Cooker",
+     "price": 3499,
+     "specifications": {
+      "Capacity": "3 L and 5 L",
+      "Material": "Aluminium",
+      "Induction safe": "Yes"
+     },
+     "summary": "Made-up pressure cooker sample."
+    },
+    {
+     "id": "cooker-9",
+     "title": "Lunaro Family 7L Pressure Cooker",
+     "price": 4299,
+     "specifications": {
+      "Capacity": "7 L",
+      "Material": "Hard anodised",
+      "Induction safe": "Yes"
+     },
+     "summary": "Made-up pressure cooker sample."
+    },
+    {
+     "id": "cooker-10",
+     "title": "Tessik Triply 5L Pressure Cooker",
+     "price": 5999,
+     "specifications": {
+      "Capacity": "5 L",
+      "Material": "Triply steel",
+      "Induction safe": "Yes"
+     },
+     "summary": "Made-up pressure cooker sample."
+    }
+   ]
+  },
+  {
+   "id": "washer",
+   "label": "Washing machine",
+   "example": "washing machine under 20000",
+   "terms": [
+    "washing machine",
+    "washer"
+   ],
+   "exact": [],
+   "products": [
+    {
+     "id": "washer-1",
+     "title": "Zentro Twin 6 Washing Machine",
+     "price": 7999,
+     "specifications": {
+      "Capacity": "6 kg",
+      "Type": "Semi-automatic",
+      "Spin speed": "1300 rpm"
+     },
+     "summary": "Made-up washing machine sample."
+    },
+    {
+     "id": "washer-2",
+     "title": "Kivora Twin 8 Washing Machine",
+     "price": 9999,
+     "specifications": {
+      "Capacity": "8 kg",
+      "Type": "Semi-automatic",
+      "Spin speed": "1300 rpm"
+     },
+     "summary": "Made-up washing machine sample."
+    },
+    {
+     "id": "washer-3",
+     "title": "Velmi Top 6 Washing Machine",
+     "price": 12499,
+     "specifications": {
+      "Capacity": "6 kg",
+      "Type": "Top load",
+      "Spin speed": "700 rpm"
+     },
+     "summary": "Made-up washing machine sample."
+    },
+    {
+     "id": "washer-4",
+     "title": "Dovan Top 7 Washing Machine",
+     "price": 14999,
+     "specifications": {
+      "Capacity": "7 kg",
+      "Type": "Top load",
+      "Spin speed": "720 rpm"
+     },
+     "summary": "Made-up washing machine sample."
+    },
+    {
+     "id": "washer-5",
+     "title": "Prisko Top 8 Washing Machine",
+     "price": 17999,
+     "specifications": {
+      "Capacity": "8 kg",
+      "Type": "Top load",
+      "Spin speed": "740 rpm"
+     },
+     "summary": "Made-up washing machine sample."
+    },
+    {
+     "id": "washer-6",
+     "title": "Quillon Front 7 Washing Machine",
+     "price": 21999,
+     "specifications": {
+      "Capacity": "7 kg",
+      "Type": "Front load",
+      "Spin speed": "1200 rpm"
+     },
+     "summary": "Made-up washing machine sample."
+    },
+    {
+     "id": "washer-7",
+     "title": "Marvik Front 8 Washing Machine",
+     "price": 26999,
+     "specifications": {
+      "Capacity": "8 kg",
+      "Type": "Front load",
+      "Spin speed": "1200 rpm"
+     },
+     "summary": "Made-up washing machine sample."
+    },
+    {
+     "id": "washer-8",
+     "title": "Ostra Front Heat 8 Washing Machine",
+     "price": 32999,
+     "specifications": {
+      "Capacity": "8 kg",
+      "Type": "Front load with heater",
+      "Spin speed": "1400 rpm"
+     },
+     "summary": "Made-up washing machine sample."
+    },
+    {
+     "id": "washer-9",
+     "title": "Lunaro Front 9 Washing Machine",
+     "price": 41999,
+     "specifications": {
+      "Capacity": "9 kg",
+      "Type": "Front load inverter",
+      "Spin speed": "1400 rpm"
+     },
+     "summary": "Made-up washing machine sample."
+    },
+    {
+     "id": "washer-10",
+     "title": "Tessik Washer Dryer 10 Washing Machine",
+     "price": 54999,
+     "specifications": {
+      "Capacity": "10 kg",
+      "Type": "Front load washer dryer",
+      "Spin speed": "1400 rpm"
+     },
+     "summary": "Made-up washing machine sample."
+    }
+   ]
+  },
+  {
+   "id": "fridge",
+   "label": "Fridge",
+   "example": "fridge under 25000",
+   "terms": [
+    "fridge",
+    "refrigerator"
+   ],
+   "exact": [],
+   "products": [
+    {
+     "id": "fridge-1",
+     "title": "Zentro Cool 180L Fridge",
+     "price": 11999,
+     "specifications": {
+      "Capacity": "180 L",
+      "Doors": "Single",
+      "Energy rating": "2 star"
+     },
+     "summary": "Made-up fridge sample."
+    },
+    {
+     "id": "fridge-2",
+     "title": "Kivora Cool 190L Fridge",
+     "price": 14499,
+     "specifications": {
+      "Capacity": "190 L",
+      "Doors": "Single",
+      "Energy rating": "3 star"
+     },
+     "summary": "Made-up fridge sample."
+    },
+    {
+     "id": "fridge-3",
+     "title": "Velmi Fresh 220L Fridge",
+     "price": 17499,
+     "specifications": {
+      "Capacity": "220 L",
+      "Doors": "Single",
+      "Energy rating": "4 star"
+     },
+     "summary": "Made-up fridge sample."
+    },
+    {
+     "id": "fridge-4",
+     "title": "Dovan Frost Free 250L Fridge",
+     "price": 21999,
+     "specifications": {
+      "Capacity": "250 L",
+      "Doors": "Double",
+      "Energy rating": "2 star"
+     },
+     "summary": "Made-up fridge sample."
+    },
+    {
+     "id": "fridge-5",
+     "title": "Prisko Frost Free 300L Fridge",
+     "price": 26999,
+     "specifications": {
+      "Capacity": "300 L",
+      "Doors": "Double",
+      "Energy rating": "3 star"
+     },
+     "summary": "Made-up fridge sample."
+    },
+    {
+     "id": "fridge-6",
+     "title": "Quillon Convert 340L Fridge",
+     "price": 32999,
+     "specifications": {
+      "Capacity": "340 L",
+      "Doors": "Double",
+      "Energy rating": "3 star"
+     },
+     "summary": "Made-up fridge sample."
+    },
+    {
+     "id": "fridge-7",
+     "title": "Marvik Bottom Freezer 320L Fridge",
+     "price": 39999,
+     "specifications": {
+      "Capacity": "320 L",
+      "Doors": "Double",
+      "Energy rating": "2 star"
+     },
+     "summary": "Made-up fridge sample."
+    },
+    {
+     "id": "fridge-8",
+     "title": "Ostra Inverter 420L Fridge",
+     "price": 49999,
+     "specifications": {
+      "Capacity": "420 L",
+      "Doors": "Double",
+      "Energy rating": "3 star"
+     },
+     "summary": "Made-up fridge sample."
+    },
+    {
+     "id": "fridge-9",
+     "title": "Lunaro Side by Side 560L Fridge",
+     "price": 68999,
+     "specifications": {
+      "Capacity": "560 L",
+      "Doors": "Side by side",
+      "Energy rating": "3 star"
+     },
+     "summary": "Made-up fridge sample."
+    },
+    {
+     "id": "fridge-10",
+     "title": "Tessik French Door 650L Fridge",
+     "price": 94999,
+     "specifications": {
+      "Capacity": "650 L",
+      "Doors": "French door",
+      "Energy rating": "3 star"
+     },
+     "summary": "Made-up fridge sample."
+    }
+   ]
+  },
+  {
+   "id": "ac",
+   "label": "Air conditioner",
+   "example": "1.5 ton AC under 40000",
+   "terms": [
+    "air conditioner",
+    "ac"
+   ],
+   "exact": [],
+   "products": [
+    {
+     "id": "ac-1",
+     "title": "Zentro Breeze 0.8T Air Conditioner",
+     "price": 24999,
+     "specifications": {
+      "Capacity": "0.8 ton",
+      "Energy rating": "3 star",
+      "Type": "Window"
+     },
+     "summary": "Made-up air conditioner sample."
+    },
+    {
+     "id": "ac-2",
+     "title": "Kivora Breeze 1T Air Conditioner",
+     "price": 28999,
+     "specifications": {
+      "Capacity": "1 ton",
+      "Energy rating": "3 star",
+      "Type": "Window"
+     },
+     "summary": "Made-up air conditioner sample."
+    },
+    {
+     "id": "ac-3",
+     "title": "Velmi Chill 1T Inverter Air Conditioner",
+     "price": 31999,
+     "specifications": {
+      "Capacity": "1 ton",
+      "Energy rating": "5 star",
+      "Type": "Split inverter"
+     },
+     "summary": "Made-up air conditioner sample."
+    },
+    {
+     "id": "ac-4",
+     "title": "Dovan Chill 1.5T Air Conditioner",
+     "price": 34999,
+     "specifications": {
+      "Capacity": "1.5 ton",
+      "Energy rating": "3 star",
+      "Type": "Split"
+     },
+     "summary": "Made-up air conditioner sample."
+    },
+    {
+     "id": "ac-5",
+     "title": "Prisko Chill 1.5T Inverter Air Conditioner",
+     "price": 37999,
+     "specifications": {
+      "Capacity": "1.5 ton",
+      "Energy rating": "3 star",
+      "Type": "Split inverter"
+     },
+     "summary": "Made-up air conditioner sample."
+    },
+    {
+     "id": "ac-6",
+     "title": "Quillon Turbo 1.5T Air Conditioner",
+     "price": 41999,
+     "specifications": {
+      "Capacity": "1.5 ton",
+      "Energy rating": "4 star",
+      "Type": "Split inverter"
+     },
+     "summary": "Made-up air conditioner sample."
+    },
+    {
+     "id": "ac-7",
+     "title": "Marvik Turbo 1.5T 5 Star Air Conditioner",
+     "price": 45999,
+     "specifications": {
+      "Capacity": "1.5 ton",
+      "Energy rating": "5 star",
+      "Type": "Split inverter"
+     },
+     "summary": "Made-up air conditioner sample."
+    },
+    {
+     "id": "ac-8",
+     "title": "Ostra Pure 1.5T Air Conditioner",
+     "price": 52999,
+     "specifications": {
+      "Capacity": "1.5 ton",
+      "Energy rating": "5 star",
+      "Type": "Split inverter"
+     },
+     "summary": "Made-up air conditioner sample."
+    },
+    {
+     "id": "ac-9",
+     "title": "Lunaro Max 2T Air Conditioner",
+     "price": 61999,
+     "specifications": {
+      "Capacity": "2 ton",
+      "Energy rating": "3 star",
+      "Type": "Split inverter"
+     },
+     "summary": "Made-up air conditioner sample."
+    },
+    {
+     "id": "ac-10",
+     "title": "Tessik Max 2T 5 Star Air Conditioner",
+     "price": 74999,
+     "specifications": {
+      "Capacity": "2 ton",
+      "Energy rating": "5 star",
+      "Type": "Split inverter"
+     },
+     "summary": "Made-up air conditioner sample."
+    }
+   ]
+  },
+  {
+   "id": "shoes",
+   "label": "Running shoes",
+   "example": "running shoes under 2000",
+   "terms": [
+    "running shoe",
+    "jogging shoe",
+    "sports shoe"
+   ],
+   "exact": [
+    "shoe",
+    "sneaker"
+   ],
+   "products": [
+    {
+     "id": "shoes-1",
+     "title": "Zentro Jog Running Shoes",
+     "price": 799,
+     "specifications": {
+      "Cushioning": "Basic",
+      "Weight": "320 g",
+      "Use": "Walking"
+     },
+     "summary": "Made-up running shoes sample."
+    },
+    {
+     "id": "shoes-2",
+     "title": "Kivora Easy Running Shoes",
+     "price": 1199,
+     "specifications": {
+      "Cushioning": "Basic",
+      "Weight": "300 g",
+      "Use": "Walking"
+     },
+     "summary": "Made-up running shoes sample."
+    },
+    {
+     "id": "shoes-3",
+     "title": "Velmi Daily Running Shoes",
+     "price": 1599,
+     "specifications": {
+      "Cushioning": "Medium",
+      "Weight": "290 g",
+      "Use": "Daily runs"
+     },
+     "summary": "Made-up running shoes sample."
+    },
+    {
+     "id": "shoes-4",
+     "title": "Dovan Mesh Running Shoes",
+     "price": 1999,
+     "specifications": {
+      "Cushioning": "Medium",
+      "Weight": "270 g",
+      "Use": "Daily runs"
+     },
+     "summary": "Made-up running shoes sample."
+    },
+    {
+     "id": "shoes-5",
+     "title": "Prisko Cushion Running Shoes",
+     "price": 2499,
+     "specifications": {
+      "Cushioning": "High",
+      "Weight": "310 g",
+      "Use": "Long runs"
+     },
+     "summary": "Made-up running shoes sample."
+    },
+    {
+     "id": "shoes-6",
+     "title": "Quillon Road Running Shoes",
+     "price": 2999,
+     "specifications": {
+      "Cushioning": "Medium",
+      "Weight": "260 g",
+      "Use": "Road"
+     },
+     "summary": "Made-up running shoes sample."
+    },
+    {
+     "id": "shoes-7",
+     "title": "Marvik Trail Running Shoes",
+     "price": 3999,
+     "specifications": {
+      "Cushioning": "Medium",
+      "Weight": "330 g",
+      "Use": "Trail"
+     },
+     "summary": "Made-up running shoes sample."
+    },
+    {
+     "id": "shoes-8",
+     "title": "Ostra Tempo Running Shoes",
+     "price": 5499,
+     "specifications": {
+      "Cushioning": "Responsive",
+      "Weight": "230 g",
+      "Use": "Speed work"
+     },
+     "summary": "Made-up running shoes sample."
+    },
+    {
+     "id": "shoes-9",
+     "title": "Lunaro Stability Running Shoes",
+     "price": 7999,
+     "specifications": {
+      "Cushioning": "High",
+      "Weight": "300 g",
+      "Use": "Support"
+     },
+     "summary": "Made-up running shoes sample."
+    },
+    {
+     "id": "shoes-10",
+     "title": "Tessik Race Running Shoes",
+     "price": 11999,
+     "specifications": {
+      "Cushioning": "Responsive",
+      "Weight": "190 g",
+      "Use": "Racing"
+     },
+     "summary": "Made-up running shoes sample."
+    }
+   ]
+  },
+  {
+   "id": "backpack",
+   "label": "Backpack",
+   "example": "backpack under 1500",
+   "terms": [
+    "backpack",
+    "rucksack",
+    "school bag"
+   ],
+   "exact": [],
+   "products": [
+    {
+     "id": "backpack-1",
+     "title": "Zentro Day Backpack",
+     "price": 399,
+     "specifications": {
+      "Capacity": "18 L",
+      "Laptop sleeve": "No",
+      "Water resistant": "No"
+     },
+     "summary": "Made-up backpack sample."
+    },
+    {
+     "id": "backpack-2",
+     "title": "Kivora School Backpack",
+     "price": 599,
+     "specifications": {
+      "Capacity": "25 L",
+      "Laptop sleeve": "No",
+      "Water resistant": "No"
+     },
+     "summary": "Made-up backpack sample."
+    },
+    {
+     "id": "backpack-3",
+     "title": "Velmi College Backpack",
+     "price": 799,
+     "specifications": {
+      "Capacity": "28 L",
+      "Laptop sleeve": "14-inch",
+      "Water resistant": "Yes"
+     },
+     "summary": "Made-up backpack sample."
+    },
+    {
+     "id": "backpack-4",
+     "title": "Dovan Laptop Backpack",
+     "price": 999,
+     "specifications": {
+      "Capacity": "30 L",
+      "Laptop sleeve": "15.6-inch",
+      "Water resistant": "Yes"
+     },
+     "summary": "Made-up backpack sample."
+    },
+    {
+     "id": "backpack-5",
+     "title": "Prisko Commute Backpack",
+     "price": 1299,
+     "specifications": {
+      "Capacity": "26 L",
+      "Laptop sleeve": "15.6-inch",
+      "Water resistant": "Yes"
+     },
+     "summary": "Made-up backpack sample."
+    },
+    {
+     "id": "backpack-6",
+     "title": "Quillon Rain Proof Backpack",
+     "price": 1599,
+     "specifications": {
+      "Capacity": "32 L",
+      "Laptop sleeve": "15.6-inch",
+      "Water resistant": "Rain cover"
+     },
+     "summary": "Made-up backpack sample."
+    },
+    {
+     "id": "backpack-7",
+     "title": "Marvik Anti-theft Backpack",
+     "price": 1999,
+     "specifications": {
+      "Capacity": "24 L",
+      "Laptop sleeve": "15.6-inch",
+      "Water resistant": "Yes"
+     },
+     "summary": "Made-up backpack sample."
+    },
+    {
+     "id": "backpack-8",
+     "title": "Ostra Travel Backpack",
+     "price": 2799,
+     "specifications": {
+      "Capacity": "40 L",
+      "Laptop sleeve": "17-inch",
+      "Water resistant": "Yes"
+     },
+     "summary": "Made-up backpack sample."
+    },
+    {
+     "id": "backpack-9",
+     "title": "Lunaro Trek Backpack",
+     "price": 3999,
+     "specifications": {
+      "Capacity": "55 L",
+      "Laptop sleeve": "No",
+      "Water resistant": "Rain cover"
+     },
+     "summary": "Made-up backpack sample."
+    },
+    {
+     "id": "backpack-10",
+     "title": "Tessik Cabin Travel Backpack",
+     "price": 5999,
+     "specifications": {
+      "Capacity": "45 L",
+      "Laptop sleeve": "15.6-inch",
+      "Water resistant": "Yes"
+     },
+     "summary": "Made-up backpack sample."
+    }
+   ]
+  },
+  {
+   "id": "watch",
+   "label": "Watch",
+   "example": "watch under 3000",
+   "terms": [
+    "watch",
+    "smartwatch",
+    "smart watch",
+    "analog watch",
+    "wrist watch",
+    "digital watch"
+   ],
+   "exact": [],
+   "products": [
+    {
+     "id": "watch-1",
+     "title": "Zentro Classic Analog Watch",
+     "kind": "analog",
+     "price": 499,
+     "specifications": {
+      "Strap": "Resin",
+      "Water resistance": "30 m"
+     },
+     "summary": "Made-up watch sample."
+    },
+    {
+     "id": "watch-2",
+     "title": "Kivora Field Analog Watch",
+     "kind": "analog",
+     "price": 899,
+     "specifications": {
+      "Strap": "Nylon",
+      "Water resistance": "50 m"
+     },
+     "summary": "Made-up watch sample."
+    },
+    {
+     "id": "watch-3",
+     "title": "Velmi Steel Analog Watch",
+     "kind": "analog",
+     "price": 1499,
+     "specifications": {
+      "Strap": "Steel",
+      "Water resistance": "30 m"
+     },
+     "summary": "Made-up watch sample."
+    },
+    {
+     "id": "watch-4",
+     "title": "Dovan Leather Analog Watch",
+     "kind": "analog",
+     "price": 2299,
+     "specifications": {
+      "Strap": "Leather",
+      "Water resistance": "30 m"
+     },
+     "summary": "Made-up watch sample."
+    },
+    {
+     "id": "watch-5",
+     "title": "Prisko Chrono Analog Watch",
+     "kind": "analog",
+     "price": 3499,
+     "specifications": {
+      "Strap": "Steel",
+      "Water resistance": "100 m"
+     },
+     "summary": "Made-up watch sample."
+    },
+    {
+     "id": "watch-6",
+     "title": "Quillon Fit Smartwatch",
+     "kind": "smart",
+     "price": 1999,
+     "specifications": {
+      "Strap": "Silicone",
+      "Water resistance": "IP68"
+     },
+     "summary": "Made-up watch sample."
+    },
+    {
+     "id": "watch-7",
+     "title": "Marvik Call Smartwatch",
+     "kind": "smart",
+     "price": 2999,
+     "specifications": {
+      "Strap": "Silicone",
+      "Water resistance": "IP67"
+     },
+     "summary": "Made-up watch sample."
+    },
+    {
+     "id": "watch-8",
+     "title": "Ostra AMOLED Smartwatch",
+     "kind": "smart",
+     "price": 4999,
+     "specifications": {
+      "Strap": "Silicone",
+      "Water resistance": "IP68"
+     },
+     "summary": "Made-up watch sample."
+    },
+    {
+     "id": "watch-9",
+     "title": "Lunaro GPS Smartwatch",
+     "kind": "smart",
+     "price": 9999,
+     "specifications": {
+      "Strap": "Silicone",
+      "Water resistance": "50 m"
+     },
+     "summary": "Made-up watch sample."
+    },
+    {
+     "id": "watch-10",
+     "title": "Tessik Automatic Analog Watch",
+     "kind": "analog",
+     "price": 17999,
+     "specifications": {
+      "Strap": "Leather",
+      "Water resistance": "50 m"
+     },
+     "summary": "Made-up watch sample."
+    }
+   ]
+  },
+  {
+   "id": "chair",
+   "label": "Office chair",
+   "example": "office chair under 8000",
+   "terms": [
+    "office chair",
+    "desk chair",
+    "computer chair",
+    "study chair"
+   ],
+   "exact": [
+    "chair"
+   ],
+   "products": [
+    {
+     "id": "chair-1",
+     "title": "Zentro Visit Office Chair",
+     "price": 1999,
+     "specifications": {
+      "Back support": "Basic",
+      "Armrests": "Fixed",
+      "Recline": "No"
+     },
+     "summary": "Made-up office chair sample."
+    },
+    {
+     "id": "chair-2",
+     "title": "Kivora Study Office Chair",
+     "price": 2999,
+     "specifications": {
+      "Back support": "Basic",
+      "Armrests": "Fixed",
+      "Recline": "No"
+     },
+     "summary": "Made-up office chair sample."
+    },
+    {
+     "id": "chair-3",
+     "title": "Velmi Mesh Office Chair",
+     "price": 3999,
+     "specifications": {
+      "Back support": "Mesh",
+      "Armrests": "Fixed",
+      "Recline": "Tilt"
+     },
+     "summary": "Made-up office chair sample."
+    },
+    {
+     "id": "chair-4",
+     "title": "Dovan Lumbar Office Chair",
+     "price": 4999,
+     "specifications": {
+      "Back support": "Lumbar",
+      "Armrests": "Fixed",
+      "Recline": "Tilt"
+     },
+     "summary": "Made-up office chair sample."
+    },
+    {
+     "id": "chair-5",
+     "title": "Prisko High Back Office Chair",
+     "price": 6499,
+     "specifications": {
+      "Back support": "Lumbar and headrest",
+      "Armrests": "Fixed",
+      "Recline": "Tilt"
+     },
+     "summary": "Made-up office chair sample."
+    },
+    {
+     "id": "chair-6",
+     "title": "Quillon Recline Office Chair",
+     "price": 7999,
+     "specifications": {
+      "Back support": "Lumbar",
+      "Armrests": "Padded",
+      "Recline": "135 degrees"
+     },
+     "summary": "Made-up office chair sample."
+    },
+    {
+     "id": "chair-7",
+     "title": "Marvik Ergo Office Chair",
+     "price": 9999,
+     "specifications": {
+      "Back support": "Adjustable lumbar",
+      "Armrests": "Adjustable",
+      "Recline": "120 degrees"
+     },
+     "summary": "Made-up office chair sample."
+    },
+    {
+     "id": "chair-8",
+     "title": "Ostra Ergo Plus Office Chair",
+     "price": 12999,
+     "specifications": {
+      "Back support": "Adjustable lumbar",
+      "Armrests": "3D adjustable",
+      "Recline": "135 degrees"
+     },
+     "summary": "Made-up office chair sample."
+    },
+    {
+     "id": "chair-9",
+     "title": "Lunaro Executive Office Chair",
+     "price": 17999,
+     "specifications": {
+      "Back support": "Padded",
+      "Armrests": "Padded",
+      "Recline": "Tilt"
+     },
+     "summary": "Made-up office chair sample."
+    },
+    {
+     "id": "chair-10",
+     "title": "Tessik Ergo Pro Office Chair",
+     "price": 27999,
+     "specifications": {
+      "Back support": "Dynamic lumbar",
+      "Armrests": "4D adjustable",
+      "Recline": "150 degrees"
+     },
+     "summary": "Made-up office chair sample."
+    }
+   ]
+  }
+ ]
+}

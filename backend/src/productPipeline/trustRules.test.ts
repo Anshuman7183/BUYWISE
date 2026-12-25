@@ -16,19 +16,20 @@ const run = (products: ProductCandidate[], productTerms: string[], max: number |
   new ProductPipelineService({ orchestrator: new ProductSourceOrchestrator([liveSource(products)]) }).process({ query: productTerms[0] ?? "something", requirements: { category: null, productTerms, budget: { min, max, currency: "INR" }, intendedUses: [], priorities: [], constraints: [] } });
 
 describe("unknown category", () => {
-  it.each(["Which mixer grinder should I buy under 3000", "Suggest something nice", "laptop bag under 2000"])("returns no products instead of laptops: %s", async (query) => {
+  it.each(["Which water bottle should I buy under 500", "Suggest something nice", "laptop bag under 2000"])("returns no products instead of laptops: %s", async (query) => {
     const body = await ask(query);
     expect(body.products).toEqual([]);
     expect(body.slightlyOverBudget ?? []).toEqual([]);
-    expect(body.warnings.join(" ")).toMatch(/demo data has no|couldn't tell/i);
+    expect(body.warnings.join(" ")).toMatch(/demo doesn't cover|couldn't tell/i);
   });
 });
 
 describe("budget is a limit", () => {
   it("never lists a product above the maximum", async () => {
     const body = await ask("Best laptop for coding under 60000");
-    expect(body.products.map((p: { price: number }) => p.price)).toEqual([52990]);
-    expect(body.slightlyOverBudget.map((p: { price: number }) => p.price)).toEqual([64990]);
+    expect(body.products.length).toBeGreaterThan(0);
+    expect(body.products.every((p: { price: number }) => p.price <= 60000)).toBe(true);
+    expect(body.slightlyOverBudget.map((p: { price: number }) => p.price)).toEqual([62990]);
   });
   it("shows up to 10% over separately and drops the rest", async () => {
     const result = await run([candidate("Power Bank A", 1000), candidate("Power Bank B", 1100), candidate("Power Bank C", 1101), candidate("Power Bank D", null)], ["power bank"], 1000);
