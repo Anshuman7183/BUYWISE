@@ -32,7 +32,7 @@ export { AdvisorCitationSchema, type AdvisorCitation } from "./advisorCitation.j
 export {
   AdvisorHistoryMessageSchema,
   type AdvisorHistoryMessage,
-  AdvisorRequestSchema,
+  ADVISOR_MAX_PRODUCTS, AdvisorRequestSchema,
   type AdvisorRequest,
   AdvisorReplySchema,
   type AdvisorReply,

@@ -15,7 +15,7 @@ export function createComparisonsRouter(executor: ProductComparisonExecutor = co
     const parsed = ComparisonRequestSchema.safeParse(req.body);
     if (!parsed.success) { console.error("[comparisons] invalid request", { comparisonId, code: "INVALID_COMPARISON_REQUEST" }); sendError(res, 400, "INVALID_COMPARISON_REQUEST", "The comparison request is invalid.", comparisonId); return; }
     try {
-      const result = ComparisonResponseSchema.parse(executor(parsed.data.products, parsed.data.requirements));
+      const result = ComparisonResponseSchema.parse(executor(parsed.data.products, parsed.data.requirements, { query: parsed.data.query }));
       console.info("[comparisons] completed", { comparisonId: result.comparisonId, productCount: result.products.length, recommendedProductId: result.recommendation.productId, criterionCount: result.criteria.length, warningCount: result.warnings.length });
       res.json(result);
     } catch {

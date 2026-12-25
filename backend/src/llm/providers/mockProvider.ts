@@ -32,6 +32,7 @@ const notShopping = [
   /^(book|order|cancel|track|renew|recharge|transfer|apply|pay) (a|an|my|for|money)\b/,
   /\b(find me a (plumber|electrician|carpenter|doctor|job)|need a job)\b/,
   /^(a )?job\b/,
+  /^(write|translate)\b/,
   /^(suggest|recommend|give me)? ?(a |some )?gifts?( ideas?)?$/
 ];
 const isShopping = (text: string, hasBudget: boolean): boolean => !notShopping.some((pattern) => pattern.test(text))

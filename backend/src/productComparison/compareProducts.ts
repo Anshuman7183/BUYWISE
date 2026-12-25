@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { ComparisonResponseSchema, type ComparisonResponse, type ParsedRequirements, type Product } from "@buywise/contracts";
 import { rankProducts } from "../productRanking";
+import { isDemoRecord, rankDemoSelection } from "../productRanking/demoRanking";
 import type { NormalizedProductRecord } from "../productNormalization";
 import { buildComparisonCriteria } from "./buildComparisonCriteria";
 import type { ComparisonOptions } from "./types";
@@ -16,7 +17,7 @@ export function compareProducts(products: Product[], requirements: ParsedRequire
   const records: NormalizedProductRecord[] = products.map((product) => ({ product, provenance: [] }));
   let recommendation: ComparisonResponse["recommendation"] = { productId: null, summary: null, reasons: [], tradeoffs: [] };
   try {
-    const ranked = rankProducts(records, requirements);
+    const ranked = records.every(isDemoRecord) ? rankDemoSelection(records, requirements, options.query ?? "") : rankProducts(records, requirements);
     const winner = ranked.records[0];
     if (winner) recommendation = { productId: winner.product.id, summary: "Best fit among the selected products for the stated requirements.", reasons: unique(winner.ranking.matchedSignals), tradeoffs: unique(winner.ranking.missingSignals) };
     warnings.push(...ranked.warnings);

@@ -33,7 +33,7 @@ describe("polite openers", () => {
   ])("do not cause a refusal: %s", async (query, term) => {
     expect((await parse(query)).productTerms).toEqual([term]);
   });
-  it.each(["help me with my homework", "can you sing a song", "thanks a lot", "good morning", "I need a job"])("still declines %s", async (query) => {
+  it.each(["help me with my homework", "can you sing a song", "thanks a lot", "good morning", "I need a job", "write me a poem"])("still declines %s", async (query) => {
     expect((await parse(query)).productTerms).toEqual([]);
   });
 });

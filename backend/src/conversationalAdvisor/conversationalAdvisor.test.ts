@@ -28,8 +28,8 @@ describe("conversational advisor", () => {
   });
 
   it("builds bounded context without URLs, provenance, metrics, or breakdowns", () => {
-    const result = buildAdvisorContext({ originalQuery: " query ", requirements, rankedRecords: Array.from({ length: 7 }, (_, index) => product(`p${index}`, index, 4)), selectedProductIds: ["p0", "unknown"], history: Array.from({ length: 8 }, (_, index) => ({ role: "user" as const, content: ` message ${index} ` })) });
-    expect(result.products).toHaveLength(5);
+    const result = buildAdvisorContext({ originalQuery: " query ", requirements, rankedRecords: Array.from({ length: 20 }, (_, index) => product(`p${index}`, index, 4)), selectedProductIds: ["p0", "unknown"], history: Array.from({ length: 8 }, (_, index) => ({ role: "user" as const, content: ` message ${index} ` })) });
+    expect(result.products).toHaveLength(14);
     expect(result.history).toHaveLength(6);
     expect(result.selectedProductIds).toEqual(["p0"]);
     expect(JSON.stringify(result)).not.toContain("example.com");

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ComparisonRequestSchema, ComparisonResponseSchema, type ParsedRequirements, type Product } from "@buywise/contracts";
 import { compareProducts } from ".";
+import { sampleCatalogue } from "../demo/sampleCatalogue";
 
 const requirements: ParsedRequirements = { category: "laptop", budget: { min: null, max: 70000, currency: "INR" }, intendedUses: ["coding"], priorities: ["performance"], constraints: [] };
 const product = (id: string, price: number | null, rating: number | null, reviewCount: number | null): Product => ({ id, canonicalKey: id, title: `Laptop ${id}`, brand: null, model: null, category: "laptop", source: "mock", merchant: id === "one" ? "Amazon" : "Flipkart", seller: null, price, originalPrice: null, currency: "INR", rating, reviewCount, availability: null, imageUrl: null, productUrl: `https://example.com/${id}`, specifications: id === "one" ? { memory: "16 GB", storage: "512 GB SSD" } : { memory: "8 GB" }, fetchedAt: "2026-08-03T00:00:00Z", dataCompleteness: 0.8 });
@@ -34,5 +35,14 @@ describe("deterministic product comparison", () => {
     const response = compareProducts([first, second], requirements, { comparisonId: () => "ties" });
     expect(response.criteria.find((criterion) => criterion.key === "price")?.bestProductIds).toEqual(["one", "two"]);
     expect(response.criteria.filter((criterion) => criterion.key.startsWith("specification:")).length).toBeLessThanOrEqual(10);
+  });
+  it("agrees with the results page on samples, and doesn't call the cheaper of two the cheapest", () => {
+    const laptops = sampleCatalogue.categories.find((category) => category.id === "laptop")!.products;
+    const pick = (name: string): Product => { const sample = laptops.find((item) => item.title.startsWith(name))!; return { ...product(name, sample.price, null, null), title: sample.title, specifications: sample.specifications }; };
+    const ask = { ...requirements, priorities: [] };
+    const response = compareProducts([pick("Dovan Work"), pick("Quillon Create")], ask, { query: "laptop under 70000 for coding" });
+    expect(response.recommendation.productId).toBe("Quillon Create");
+    expect(response.recommendation.tradeoffs).toContain("Costs ₹34,000 more than the cheapest option");
+    expect(compareProducts([pick("Dovan Work"), pick("Ostra Game")], ask, { query: "laptop under 70000 for coding" }).recommendation.productId).toBe("Dovan Work");
   });
 });

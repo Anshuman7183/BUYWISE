@@ -101,7 +101,7 @@ export function rankDemoProducts(records: NormalizedProductRecord[], requirement
       else if (share === 1) strengths.push(`${said}, the ${best} ${budgetWords}`);
       else {
         if (priorities.length) strengths.push(said);
-        tradeoffs.push(`The ${best} ${spec.key.toLowerCase()} ${budgetWords} is ${leader}`);
+        tradeoffs.push(`The ${best} ${spec.key === spec.key.toUpperCase() ? spec.key : spec.key.toLowerCase()} ${budgetWords} is ${leader}`);
       }
     }
     if (price === cheapest) strengths.push(`The cheapest option ${budgetWords}`);
@@ -124,4 +124,21 @@ export function rankDemoProducts(records: NormalizedProductRecord[], requirement
     best.product = { ...best.product, bestValue: `${rupees(top.product.price! - best.product.price!)} less than the top pick, with ${best.ranking.matchedSignals[0]!}`.replace("with The cheapest", "and the cheapest") };
   }
   return scored;
+}
+
+/**
+ * Ranks a few selected samples against their whole category, as the results page does.
+ * Otherwise "the cheapest in your budget" would only mean the cheapest of the selection.
+ */
+export function rankDemoSelection(selected: NormalizedProductRecord[], requirements: ParsedRequirements, query: string): { records: RankedProductRecord[]; warnings: string[] } {
+  const titles = new Set(selected.map((record) => record.product.title));
+  const category = sampleCatalogue.categories.find((entry) => entry.id === categoryOf.get(selected[0]!.product.title))!;
+  const kinds = new Set(category.products.filter((product) => titles.has(product.title)).map((product) => product.kind));
+  const others = category.products.filter((product) => kinds.has(product.kind) && !titles.has(product.title))
+    .map((product) => ({ ...selected[0]!, product: { ...selected[0]!.product, id: product.id, title: product.title, price: product.price, specifications: product.specifications } }));
+  const { max, min } = requirements.budget;
+  const fits = ({ product, ranking }: RankedProductRecord) => Number(!ranking.unmet?.length && (max === null || product.price! <= max) && (min === null || product.price! >= min));
+  const records = rankDemoProducts([...selected, ...others], requirements, query).filter((record) => titles.has(record.product.title))
+    .sort((a, b) => fits(b) - fits(a) || b.ranking.score - a.ranking.score || a.product.price! - b.product.price!);
+  return { records, warnings: [] };
 }
