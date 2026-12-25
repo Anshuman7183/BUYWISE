@@ -3,6 +3,7 @@ import type { Product, RecommendationResponse } from "@buywise/contracts";
 import { HOME_EXAMPLES } from "../../config/examples";
 import { RequestSummary } from "../search/RequestSummary";
 import { readRequest } from "../search/readRequest";
+import { RealSearchLinks } from "../search/RealSearchLinks";
 import { ProductCard } from "./ProductCard";
 import { resultState } from "./resultState";
 import { StateMessage } from "./StateMessage";
@@ -21,10 +22,13 @@ export function Results({ response, selectedIds, onCompare, onSearch, onRetry }:
   const state = resultState(response);
   const examples = (list: string[]) => list.map((label) => ({ label, onSelect: () => onSearch(label) }));
   const { product: productName } = readRequest(response.query, response.requirements);
+  const demo = response.sources.some((source) => source.name === "mock");
+  const tooLow = response.warnings.some((warning) => /too low/i.test(warning));
   const covered = HOME_EXAMPLES.slice(0, 4);
 
   return <>
     <RequestSummary response={response} />
+    {demo && !tooLow && ["options", "near", "none", "not-covered"].includes(state) && <RealSearchLinks response={response} />}
     {state === "declined" && <StateMessage title="Nothing to recommend for that" note="Try a request like" steps={examples(covered)}>BUYWISE couldn’t find a product to shop for in your request, so it isn’t guessing. Name the product, and a budget if you have one.</StateMessage>}
     {state === "not-covered" && <StateMessage title={productName ? `The demo has no samples for “${productName}”` : "The demo doesn’t cover this yet"} note="It does cover" steps={examples(response.demoExamples ?? [])}>Your request was understood. The demo has samples in {response.demoExamples?.length} categories, and it won’t show you something else instead.</StateMessage>}
     {state === "too-low" && <StateMessage title="That budget is too low" steps={productName ? [{ label: `See every ${productName}`, onSelect: () => onSearch(productName) }] : examples(covered)}>{response.warnings.find((warning) => /too low/i.test(warning)) ?? "Nothing fits inside your budget. Try a higher one."}</StateMessage>}

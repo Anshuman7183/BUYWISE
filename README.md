@@ -15,7 +15,8 @@ It is not deployed yet.
 1. **Read.** Gemini turns the sentence into a product, a budget and must-haves. If it fails or hits its
    free limit, simple word rules read it instead, and the page says so.
 2. **Check.** Options over budget or missing a must-have are kept out of the ranking. If no product was
-   asked for, nothing is recommended.
+   asked for, nothing is recommended. Demo results also link to the
+   ordinary search pages of real shops, built only from what was read. BUYWISE does not check those results.
 3. **Rank.** Plain code compares the specs you asked about. If the top pick costs more than twice the
    cheapest match, a "Best value" option is shown beside it. Wishes the data can't check are listed.
 

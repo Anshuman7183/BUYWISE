@@ -13,6 +13,10 @@ describe("the brief", () => {
     const reading = readRequest("best light gaming laptop under 70000", requirements({ constraints: ["light", "under 70000 INR", "gaming"], priorities: ["lightweight", "best"], intendedUses: ["gaming"] }));
     expect(reading.mustHaves).toEqual(["light", "gaming"]);
   });
+  it("leaves out a priority the reader guessed, but keeps a translated one", () => {
+    expect(readRequest("guitar for beginners", requirements({ productTerms: ["guitar"], constraints: ["for beginners"], priorities: ["easy to play"] })).mustHaves).toEqual(["for beginners"]);
+    expect(readRequest("halka laptop chahiye", requirements({ priorities: ["lightweight"] })).mustHaves).toEqual(["lightweight"]);
+  });
   it("keeps a requirement translated from Hinglish", () => {
     expect(readRequest("mummy ke liye mixer grinder", requirements({ productTerms: ["mixer grinder"], constraints: ["for mother"], intendedUses: ["kitchen grinding"] })).mustHaves).toEqual(["for mother"]);
   });

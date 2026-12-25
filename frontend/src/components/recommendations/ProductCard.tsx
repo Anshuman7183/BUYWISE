@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Product, RecommendationProductExplanation } from "@buywise/contracts";
 import { ProductExplanation } from "../explanations";
 import { CategoryIcon } from "./CategoryIcon";
+import { SampleTag } from "./SampleTag";
 import { formatProductPrice } from "./productDisplay";
 
 interface ProductCardProps {
@@ -31,7 +32,7 @@ export function ProductCard({ product, selected, compareDisabled, onCompare, exp
     </div>
     <div className="bw-card-main">
       {label && <p className="bw-badge">{label}</p>}
-      <h3>{product.title}</h3>
+      <h3>{product.title}<SampleTag product={product} /></h3>
       {!sample && <p className="bw-card-source">Sold by {product.merchant} · {product.source === "shopify_catalog" ? "Shopify Catalog" : product.source}</p>}
       {product.doesNotMatch && <p className="bw-mismatch">Doesn’t match: {product.doesNotMatch}</p>}
       {product.conditionNote && <p className="bw-mismatch">{product.conditionNote}</p>}
