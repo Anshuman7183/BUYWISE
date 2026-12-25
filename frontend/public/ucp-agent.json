@@ -30,5 +30,16 @@
       ]
     },
     "payment_handlers": {}
-  }
+  },
+  "keys": [
+    {
+      "kid": "Ym2_4srz9E3_8rwN7FRiNhbduqJMHXTBxZ4EU2gMy1I",
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "S487U7E8VmeId6YlDenTpFH3zkBtRt_yyLr61bevuG8",
+      "y": "IlKIIeSQSztwbc_2JToWU-FyL4jVh02EB4kHWf8h3CE",
+      "use": "sig",
+      "alg": "ES256"
+    }
+  ]
 }
